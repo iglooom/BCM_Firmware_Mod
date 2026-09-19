@@ -27,3 +27,5 @@ work/backups/
 
 # Bench capture logs (may contain vehicle frame data)
 work/bench/logs/
+
+work/jtag/
