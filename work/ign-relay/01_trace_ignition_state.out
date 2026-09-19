@@ -1,0 +1,815 @@
+WARNING: Final field name in class ghidra.util.charset.CharsetInfo has been mutated reflectively by class com.google.gson.internal.bind.ReflectiveTypeAdapterFactory$2 in unnamed module @28b46423 (file:/opt/ghidra/Ghidra/Framework/Generic/lib/gson-2.13.2.jar)
+WARNING: Use --enable-final-field-mutation=ALL-UNNAMED to avoid a warning
+WARNING: Mutating final fields will be blocked in a future release unless final field mutation is enabled
+# TABLE-DERIVED FRAME BINDINGS
+0x080: MB=5 CS=0xFFFC40D0 image=0x400009FD present=0xFF bytes={'d0': '0x400009FD', 'd1': '0x400009FE', 'd2': '0x400009FF', 'd3': '0x40000A00', 'd4': '0x40000A01', 'd5': '0x40000A02', 'd6': '0x40000A03', 'd7': '0x40000A04'}
+0x3A0: MB=36 CS=0xFFFC42C0 image=0x40000A69 present=0x81 bytes={'d0': '0x40000A69', 'd7': '0x40000A6A'}
+signal site=0x4c740 desc=0x1439ac dest=0x400009ff mask=0xE0 shift=5 src=0x40001d85
+signal site=0x4c7a6 desc=0x144258 dest=0x400009ff mask=0x1F shift=0 src=0x40002e3f
+signal site=0x4c7b4 desc=0x14426c dest=0x400009fe mask=0x03 shift=0 src=0x40002e40
+signal site=0x4c7c6 desc=0x14435c dest=0x40000a02 mask=0x1F shift=0 src=0x40002e41
+signal site=0x4d128 desc=0x143dd0 dest=0x40000a69 mask=0xF0 shift=4 src=0x40002f07
+
+# REFERENCE COUNTS AND EXACT WRITE SITES
+0x40002E3F refs=642 R=621 W=21 O=0
+  W 0002f064 9305 se_stb     r0 0x3(r5)                                 fn=FUN_0002ef12
+  W 0006a6a2 9353 se_stb     r5 0x3(r3)                                 fn=ign_code_commit_epilogue
+  W 0006b240 341D011F e_stb      r0 0x11f(r29)                          fn=FUN_0006b184
+  W 0006b2c6 9306 se_stb     r0 0x3(r6)                                 fn=FUN_0006b268
+  W 0006b1ee 341D011F e_stb      r0 0x11f(r29)                          fn=FUN_0006b184
+  W 0006b172 9376 se_stb     r7 0x3(r6)                                 fn=FUN_0006b0fc
+  W 0006b042 9306 se_stb     r0 0x3(r6)                                 fn=FUN_0006afea
+  W 0006afdc 9306 se_stb     r0 0x3(r6)                                 fn=UNSWEPT
+  W 0006b532 9364 se_stb     r6 0x3(r4)                                 fn=FUN_0006b3a4
+  W 0006a97e 341D011F e_stb      r0 0x11f(r29)                          fn=UNSWEPT
+  W 0006a900 9376 se_stb     r7 0x3(r6)                                 fn=UNSWEPT
+  W 0006b4ba 9364 se_stb     r6 0x3(r4)                                 fn=FUN_0006b3a4
+  W 0006a866 9346 se_stb     r4 0x3(r6)                                 fn=FUN_0006a7f6
+  W 0006aab0 9306 se_stb     r0 0x3(r6)                                 fn=UNSWEPT
+  W 0006b436 9364 se_stb     r6 0x3(r4)                                 fn=FUN_0006b3a4
+  W 0006aa00 9306 se_stb     r0 0x3(r6)                                 fn=ign_branch_emit_1_RS
+  W 0006abdc 9376 se_stb     r7 0x3(r6)                                 fn=FUN_0006ab1e
+  W 0006ac66 9376 se_stb     r7 0x3(r6)                                 fn=UNSWEPT
+  W 0006ad6a 9306 se_stb     r0 0x3(r6)                                 fn=UNSWEPT
+  W 0006ad12 9306 se_stb     r0 0x3(r6)                                 fn=FUN_0006ac90
+  W 0006ae1c 9376 se_stb     r7 0x3(r6)                                 fn=FUN_0006adbc
+0x40002E40 refs=35 R=30 W=5 O=0
+0x40002E41 refs=154 R=133 W=20 O=1
+  W 0006b5e2 9506 se_stb     r0 0x5(r6)                                 fn=FUN_0006b54a
+  W 0006b5c6 9506 se_stb     r0 0x5(r6)                                 fn=FUN_0006b54a
+  W 0006b572 9506 se_stb     r0 0x5(r6)                                 fn=FUN_0006b54a
+  W 0006b590 9506 se_stb     r0 0x5(r6)                                 fn=FUN_0006b54a
+  W 0006a6a4 9553 se_stb     r5 0x5(r3)                                 fn=ign_code_commit_epilogue
+  W 0006b2bc 9576 se_stb     r7 0x5(r6)                                 fn=FUN_0006b268
+  W 0006b170 9576 se_stb     r7 0x5(r6)                                 fn=FUN_0006b0fc
+  W 0006b044 9506 se_stb     r0 0x5(r6)                                 fn=FUN_0006afea
+  W 0006afda 9506 se_stb     r0 0x5(r6)                                 fn=UNSWEPT
+  W 0006b530 9564 se_stb     r6 0x5(r4)                                 fn=FUN_0006b3a4
+  W 0006a8fe 9576 se_stb     r7 0x5(r6)                                 fn=UNSWEPT
+  W 0006b4b8 9564 se_stb     r6 0x5(r4)                                 fn=FUN_0006b3a4
+  W 0006a864 9546 se_stb     r4 0x5(r6)                                 fn=FUN_0006a7f6
+  W 0006aab2 9506 se_stb     r0 0x5(r6)                                 fn=UNSWEPT
+  W 0006b434 9564 se_stb     r6 0x5(r4)                                 fn=FUN_0006b3a4
+  W 0006a9fe 9506 se_stb     r0 0x5(r6)                                 fn=ign_branch_emit_1_RS
+  W 0006abda 9576 se_stb     r7 0x5(r6)                                 fn=FUN_0006ab1e
+  W 0006ac64 9576 se_stb     r7 0x5(r6)                                 fn=UNSWEPT
+  W 0006ad6c 9506 se_stb     r0 0x5(r6)                                 fn=UNSWEPT
+  W 0006ad14 9506 se_stb     r0 0x5(r6)                                 fn=FUN_0006ac90
+0x40002F07 refs=60 R=59 W=1 O=0
+  W 0006b632 34E601E7 e_stb      r7 0x1e7(r6)                           fn=FUN_0006b5f2
+0x40001D85 refs=205 R=152 W=49 O=4
+0x40003D14 refs=101 R=68 W=31 O=2
+0x40003D15 refs=16 R=10 W=6 O=0
+0x40003CB1 refs=28 R=20 W=8 O=0
+  W 000aead8 9070 se_stb     r7 0x0(r0)                                 fn=FUN_000aead2
+  W 000ad268 9070 se_stb     r7 0x0(r0)                                 fn=FUN_000ad222
+  W 000ad232 9070 se_stb     r7 0x0(r0)                                 fn=FUN_000ad222
+  W 000ad1a0 9006 se_stb     r0 0x0(r6)                                 fn=APP_rs_machineA
+  W 000acdb0 9006 se_stb     r0 0x0(r6)                                 fn=APP_rs_machineA
+  W 000ad17a 9056 se_stb     r5 0x0(r6)                                 fn=APP_rs_machineA
+  W 000acd82 9006 se_stb     r0 0x0(r6)                                 fn=APP_rs_machineA
+  W 000acf90 9006 se_stb     r0 0x0(r6)                                 fn=APP_rs_machineA
+0x40003C1E refs=61 R=41 W=20 O=0
+  W 000f5e98 34E63C1E e_stb      r7 0x3c1e(r6)                          fn=FUN_000f5e40
+  W 000aeae4 34E63C1E e_stb      r7 0x3c1e(r6)                          fn=FUN_000aead2
+  W 000aec48 9070 se_stb     r7 0x0(r0)                                 fn=FUN_000aebcc
+  W 0007a140 9070 se_stb     r7 0x0(r0)                                 fn=FUN_0007a0ee
+  W 000ad2d6 90F0 se_stb     r31 0x0(r0)                                fn=FUN_000ad298
+  W 0007a700 34E63C1E e_stb      r7 0x3c1e(r6)                          fn=FUN_0007a6f4
+  W 000a6acc 377A3C1E e_stb      r27 0x3c1e(r26)                        fn=FUN_000a6a52
+  W 000a6522 34E53C1E e_stb      r7 0x3c1e(r5)                          fn=FUN_000a6504
+  W 000acdbe 9050 se_stb     r5 0x0(r0)                                 fn=APP_rs_machineA
+  W 000ad180 9050 se_stb     r5 0x0(r0)                                 fn=APP_rs_machineA
+  W 000acd8c 34BE3C1E e_stb      r5 0x3c1e(r30)                         fn=APP_rs_machineA
+  W 000ad132 34BE3C1E e_stb      r5 0x3c1e(r30)                         fn=APP_rs_machineA
+  W 0005059a 34E63C1E e_stb      r7 0x3c1e(r6)                          fn=FUN_00050586
+  W 000a719c 34E63C1E e_stb      r7 0x3c1e(r6)                          fn=FUN_000a7190
+  W 000a708c 34E53C1E e_stb      r7 0x3c1e(r5)                          fn=FUN_000a7016
+  W 0007c0f6 34E63C1E e_stb      r7 0x3c1e(r6)                          fn=FUN_0007c0e4
+  W 000bbf98 900A se_stb     r0 0x0(r26)                                fn=FUN_000bbd7c
+  W 000bbfac 900A se_stb     r0 0x0(r26)                                fn=FUN_000bbd7c
+  W 000bbfc8 907A se_stb     r7 0x0(r26)                                fn=FUN_000bbd7c
+  W 000bbe04 907A se_stb     r7 0x0(r26)                                fn=FUN_000bbd7c
+0x40004204 refs=14 R=11 W=3 O=0
+0x400075C4 refs=23 R=4 W=2 O=17
+
+# SELECTED INSTRUCTION RANGES
+
+## 0x80 composition sites [0x04C720,0x04C7D8)
+0004c720  780AF6B5 e_bl       0x000fbdd4
+0004c724  C371 se_lwz     r7 0xc(r1)
+0004c726  7060E014 e_lis      r3 0x14
+0004c72a  8447 se_lbz     r4 0x4(r7)
+0004c72c  1C633998 e_add16i   r3 r3 0x3998
+0004c730  780AF6A5 e_bl       0x000fbdd4
+0004c734  C371 se_lwz     r7 0xc(r1)
+0004c736  7060E014 e_lis      r3 0x14
+0004c73a  1C6339AC e_add16i   r3 r3 0x39ac
+0004c73e  8547 se_lbz     r4 0x5(r7)
+0004c740  780AF695 e_bl       0x000fbdd4
+0004c744  30130014 e_lbz      r0 0x14(r19)
+0004c748  7060E014 e_lis      r3 0x14
+0004c74c  1C6339E8 e_add16i   r3 r3 0x39e8
+0004c750  7404D7FF e_rlwinm   r4 r0 0x1a 0x1f 0x1f
+0004c754  780AF681 e_bl       0x000fbdd4
+0004c758  30940005 e_lbz      r4 0x5(r20)
+0004c75c  7060E014 e_lis      r3 0x14
+0004c760  1C633B14 e_add16i   r3 r3 0x3b14
+0004c764  780AF671 e_bl       0x000fbdd4
+0004c768  8D0E se_lbz     r0 0xd(r30)
+0004c76a  7060E014 e_lis      r3 0x14
+0004c76e  1C633CA4 e_add16i   r3 r3 0x3ca4
+0004c772  7404CFFF e_rlwinm   r4 r0 0x19 0x1f 0x1f
+0004c776  780AF65F e_bl       0x000fbdd4
+0004c77a  C571 se_lwz     r7 0x14(r1)
+0004c77c  7060E014 e_lis      r3 0x14
+0004c780  1C634028 e_add16i   r3 r3 0x4028
+0004c784  A747 se_lhz     r4 0xe(r7)
+0004c786  780AF5FB e_bl       0x000fbd80
+0004c78a  8B0E se_lbz     r0 0xb(r30)
+0004c78c  7060E014 e_lis      r3 0x14
+0004c790  1C634230 e_add16i   r3 r3 0x4230
+0004c794  7404EFFF e_rlwinm   r4 r0 0x1d 0x1f 0x1f
+0004c798  780AF63D e_bl       0x000fbdd4
+0004c79c  834E se_lbz     r4 0x3(r30)
+0004c79e  7060E014 e_lis      r3 0x14
+0004c7a2  1C634258 e_add16i   r3 r3 0x4258
+0004c7a6  780AF62F e_bl       0x000fbdd4
+0004c7aa  844E se_lbz     r4 0x4(r30)
+0004c7ac  7060E014 e_lis      r3 0x14
+0004c7b0  1C63426C e_add16i   r3 r3 0x426c
+0004c7b4  780AF621 e_bl       0x000fbdd4
+0004c7b8  854E se_lbz     r4 0x5(r30)
+0004c7ba  7060E014 e_lis      r3 0x14
+0004c7be  1C634348 e_add16i   r3 r3 0x4348
+0004c7c2  D331 se_stw     r3 0xc(r1)
+0004c7c4  2133 se_addi    r3 0x14
+0004c7c6  780AF60F e_bl       0x000fbdd4
+0004c7ca  C301 se_lwz     r0 0xc(r1)
+0004c7cc  30940004 e_lbz      r4 0x4(r20)
+0004c7d0  18608050 e_addi     r3 r0 0x50
+0004c7d4  780AF601 e_bl       0x000fbdd4
+instructions=53
+
+## 0x3A0 composition site [0x04D118,0x04D140)
+0004d11a  780AECBB e_bl       0x000fbdd4
+0004d11e  8B4A se_lbz     r4 0xb(r26)
+0004d120  7060E014 e_lis      r3 0x14
+0004d124  1C633DD0 e_add16i   r3 r3 0x3dd0
+0004d128  780AECAD e_bl       0x000fbdd4
+0004d12c  30940002 e_lbz      r4 0x2(r20)
+0004d130  7060E014 e_lis      r3 0x14
+0004d134  1C633DE4 e_add16i   r3 r3 0x3de4
+0004d138  780AEC9D e_bl       0x000fbdd4
+0004d13c  834E se_lbz     r4 0x3(r30)
+0004d13e  7060E014 e_lis      r3 0x14
+instructions=11
+
+## Ignition_Status derivation instructions [0x06B5F2,0x06B638)
+0006b5f2  70C8E000 e_lis      r6 0x4000
+0006b5f6  1CC62D20 e_add16i   r6 r6 0x2d20
+0006b5fa  1CE6011C e_add16i   r7 r6 0x11c
+0006b5fe  8407 se_lbz     r0 0x4(r7)
+0006b600  2A30 se_cmpi    r0 0x3
+0006b602  E217 se_bne     cr0 0x0006b630
+0006b604  8307 se_lbz     r0 0x3(r7)
+0006b606  2230 se_cmpli   r0 0x4
+0006b608  E003 se_bge     cr0 0x0006b60e
+0006b60a  4817 se_li      r7 0x1
+0006b60c  E813 se_b       0x0006b632
+0006b60e  18E084FC e_addi     r7 r0 -0x4
+0006b612  2217 se_cmpli   r7 0x2
+0006b614  E003 se_bge     cr0 0x0006b61a
+0006b616  4827 se_li      r7 0x2
+0006b618  E80D se_b       0x0006b632
+0006b61a  18E084FA e_addi     r7 r0 -0x6
+0006b61e  2217 se_cmpli   r7 0x2
+0006b620  E003 se_bge     cr0 0x0006b626
+0006b622  4847 se_li      r7 0x4
+0006b624  E807 se_b       0x0006b632
+0006b626  4807 se_li      r7 0x0
+0006b628  2A90 se_cmpi    r0 0x9
+0006b62a  E204 se_bne     cr0 0x0006b632
+0006b62c  4887 se_li      r7 0x8
+0006b62e  E802 se_b       0x0006b632
+0006b630  48F7 se_li      r7 0xf
+0006b632  34E601E7 e_stb      r7 0x1e7(r6)
+0006b636  0004 se_blr     
+instructions=29
+
+## ign-code wake-output gate [0x0B7C0A,0x0B7C50)
+000b7c0a  70E8E000 e_lis      r7 0x4000
+000b7c0e  30E72E3F e_lbz      r7 0x2e3f(r7)
+000b7c12  2257 se_cmpli   r7 0x6
+000b7c14  E00E se_bge     cr0 0x000b7c30
+000b7c16  8073 se_lbz     r7 0x0(r3)
+000b7c18  67F7 se_btsti   r7 0x1f
+000b7c1a  E20B se_bne     cr0 0x000b7c30
+000b7c1c  C37F se_lwz     r7 0xc(r31)
+000b7c1e  C43F se_lwz     r3 0x10(r31)
+000b7c20  18E7C4F0 e_andi     r7 r7 -0x10
+000b7c24  D37F se_stw     r7 0xc(r31)
+000b7c26  1863C6F5 e_andi     r3 r3 -0xa0001
+000b7c2a  D43F se_stw     r3 0x10(r31)
+000b7c2c  78000118 e_b        0x000b7d44
+000b7c30  C37F se_lwz     r7 0xc(r31)
+000b7c32  2E37 se_andi    r7 0x3
+000b7c34  2207 se_cmpli   r7 0x1
+000b7c36  E65C se_beq     cr0 0x000b7cee
+000b7c38  2217 se_cmpli   r7 0x2
+000b7c3a  E258 se_bne     cr0 0x000b7cea
+000b7c3c  C37F se_lwz     r7 0xc(r31)
+000b7c3e  74E7F7BF e_rlwinm   r7 r7 0x1e 0x1e 0x1f
+000b7c42  2207 se_cmpli   r7 0x1
+000b7c44  E430 se_blt     cr0 0x000b7ca4
+000b7c46  E605 se_beq     cr0 0x000b7c50
+000b7c48  2227 se_cmpli   r7 0x3
+000b7c4a  E416 se_blt     cr0 0x000b7c76
+000b7c4c  E651 se_beq     cr0 0x000b7cee
+000b7c4e  E82B se_b       0x000b7ca4
+instructions=29
+
+## two actuator/timer sweeps [0x038570,0x038656)
+00038570  1A210814 e_lmw      r17 0x14(r1)
+00038574  18218050 e_addi     r1 r1 0x50
+00038578  0090 se_mtlr    r0
+0003857a  0004 se_blr     
+0003857c  7068E000 e_lis      r3 0x4000
+00038580  30637212 e_lbz      r3 0x7212(r3)
+00038584  79FFF1DF e_bl       0x00037762
+00038588  013F se_mr      r31 r3
+0003858a  79FFF141 e_bl       0x000376ca
+0003858e  013E se_mr      r30 r3
+00038590  189EA864 e_cmpli    cr0 r30 0x64
+00038594  4893 se_li      r3 0x9
+00038596  E032 se_bge     cr0 0x000385fa
+00038598  7108E000 e_lis      r8 0x4000
+0003859c  31087212 e_lbz      r8 0x7212(r8)
+000385a0  70EAE1EC e_lis      r7 0x51ec
+000385a4  1CE7851F e_add16i   r7 r7 -0x7ae1
+000385a8  7D08F050 subf       r8 r8 r30
+000385ac  7088A382 e_mull2i.  r8 0x2382
+000385b0  7C074016 mulhwu     r0 r7 r8
+000385b4  6850 se_srwi    r0 0x5
+000385b6  7C042070 e_slwi     r4 r0 0x4
+000385ba  0740 se_subf    r0 r4
+000385bc  6C20 se_slwi    r0 0x2
+000385be  1C80FA24 e_add16i   r4 r0 -0x5dc
+000385c2  78003049 e_bl       0x0003b60a
+000385c6  307D41E6 e_lbz      r3 0x41e6(r29)
+000385ca  71600007 e_li       r11 0x7
+000385ce  7108E000 e_lis      r8 0x4000
+000385d2  357C7211 e_stb      r11 0x7211(r28)
+000385d6  37C87212 e_stb      r30 0x7212(r8)
+000385da  01F4 se_mr      r4 r31
+000385dc  79FFE681 e_bl       0x00036c5c
+000385e0  79FFEC45 e_bl       0x00037224
+000385e4  01F3 se_mr      r3 r31
+000385e6  79FFF2F5 e_bl       0x000378da
+000385ea  50010054 e_lwz      r0 0x54(r1)
+000385ee  1A210814 e_lmw      r17 0x14(r1)
+000385f2  18218050 e_addi     r1 r1 0x50
+000385f6  0090 se_mtlr    r0
+000385f8  0004 se_blr     
+000385fa  7168E000 e_lis      r11 0x4000
+000385fe  316B7212 e_lbz      r11 0x7212(r11)
+00038602  718AE1EC e_lis      r12 0x51ec
+00038606  1D8C851F e_add16i   r12 r12 -0x7ae1
+0003860a  62C0 se_bgeni   r0 0xc
+0003860c  1C004C9C e_add16i   r0 r0 0x4c9c
+00038610  708BA382 e_mull2i.  r11 0x2382
+00038614  7C8C5816 mulhwu     r4 r12 r11
+00038618  6854 se_srwi    r4 0x5
+0003861a  7C8C2070 e_slwi     r12 r4 0x4
+0003861e  7C846050 subf       r4 r4 r12
+00038622  6C24 se_slwi    r4 0x2
+00038624  0704 se_subf    r4 r0
+00038626  78002FE5 e_bl       0x0003b60a
+0003862a  307D41E6 e_lbz      r3 0x41e6(r29)
+0003862e  71600000 e_li       r11 0x0
+00038632  7108E000 e_lis      r8 0x4000
+00038636  357C7211 e_stb      r11 0x7211(r28)
+0003863a  37C87212 e_stb      r30 0x7212(r8)
+0003863e  01F4 se_mr      r4 r31
+00038640  79FFE61D e_bl       0x00036c5c
+00038644  79FFEBE1 e_bl       0x00037224
+00038648  01F3 se_mr      r3 r31
+0003864a  79FFF291 e_bl       0x000378da
+0003864e  50010054 e_lwz      r0 0x54(r1)
+00038652  1A210814 e_lmw      r17 0x14(r1)
+instructions=67
+
+## pad-124 wrapper [0x042F50,0x042F58)
+00042f50  0134 se_mr      r4 r3
+00042f52  4FC3 se_li      r3 0x7c
+00042f54  79FF857E e_b        0x0003b4d2
+instructions=3
+
+# DECOMPILES
+
+## ign_code commit epilogue @0x06A69A function=ign_code_commit_epilogue entry=0006a69a
+
+void ign_code_commit_epilogue
+               (undefined8 param_1,undefined8 param_2,undefined1 param_3,int param_4,uint param_5)
+
+{
+  byte bVar1;
+  
+  ign_code_status = param_3;
+  ign_code_mirror = param_3;
+  *(uint *)(param_4 + 0x4c) = param_5 & 0xcfffffff | 0x20000000;
+  DAT_40003f91 = 0xff;
+  DAT_40003f83 = 0xff;
+  DAT_40003f84 = 0xff;
+  DAT_40003f85 = 0xff;
+  DAT_40003f86 = 0xff;
+  DAT_40003f87 = 0xff;
+  DAT_40003f88 = 0xff;
+  DAT_40003f89 = 0xff;
+  DAT_40003f8a = 0xff;
+  DAT_40003f8b = 0xff;
+  DAT_40003f8c = 0xff;
+  DAT_40003f8d = 0xff;
+  DAT_40003f8e = 0xff;
+  DAT_40003f8f = 0xff;
+  DAT_40003f90 = 0xff;
+  DAT_40003f93 = 0xff;
+  DAT_40003f92 = 0xff;
+  *(undefined4 *)(param_4 + 0x28) = 0;
+  bVar1 = DAT_400054ab;
+  *(uint *)(param_4 + 8) = (uint)bVar1 * 1000;
+  return;
+}
+
+
+
+## ignition supervisor dispatch @0x06A7AE function=ign_supervisor_dispatch entry=0006a7ae
+decompile_chars=26794 (target-bearing lines + context omitted)
+
+## Ignition_Status derivation @0x06B5F2 function=FUN_0006b5f2 entry=0006b5f2
+
+void FUN_0006b5f2(void)
+
+{
+  byte bVar1;
+  char cVar2;
+  undefined1 uVar3;
+  
+  cVar2 = DAT_40002e40;
+  if (cVar2 == '\x03') {
+    bVar1 = ign_code_status;
+    if (bVar1 < 4) {
+      uVar3 = 1;
+    }
+    else if (bVar1 - 4 < 2) {
+      uVar3 = 2;
+    }
+    else if (bVar1 - 6 < 2) {
+      uVar3 = 4;
+    }
+    else {
+      uVar3 = 0;
+      if (bVar1 == 9) {
+        uVar3 = 8;
+      }
+    }
+  }
+  else {
+    uVar3 = 0xf;
+  }
+  DAT_40002f07 = uVar3;
+  return;
+}
+
+
+
+## ign_code to PCM-wakeup shadow @0x0B7C0A function=FUN_000b7c0a entry=000b7c0a
+
+void FUN_000b7c0a(byte *param_1,char *param_2,byte *param_3,byte *param_4)
+
+{
+  char cVar1;
+  ushort uVar2;
+  byte bVar3;
+  byte *in_r0;
+  uint uVar4;
+  undefined1 uVar5;
+  char cVar6;
+  uint unaff_r29;
+  char *unaff_r30;
+  int unaff_r31;
+  
+  bVar3 = ign_code_status;
+  if ((bVar3 < 6) && ((*param_1 & 1) == 0)) {
+    *(uint *)(unaff_r31 + 0xc) = *(uint *)(unaff_r31 + 0xc) & 0xfffffff0;
+    *(uint *)(unaff_r31 + 0x10) = *(uint *)(unaff_r31 + 0x10) & 0xfff5ffff;
+    uVar4 = *(uint *)(unaff_r31 + 0xc);
+    *in_r0 = *in_r0 & 0x7f;
+    cVar6 = *param_2;
+    *(uint *)(unaff_r31 + 0xc) = uVar4 & 0xffffffcf | 0x20;
+    if (-1 < cVar6) {
+      *param_4 = *param_4 & 0x7f;
+    }
+    *param_3 = *param_3 | 1;
+    cVar6 = *(char *)(unaff_r31 + 0xe);
+    if (((cVar6 != '\x02') && (cVar6 != '\x01')) && (cVar6 != '\0')) {
+      return;
+    }
+    uVar5 = 3;
+    goto LAB_000b7d72;
+  }
+  uVar4 = *(uint *)(unaff_r31 + 0xc) & 3;
+  if (uVar4 != 1) {
+    if (uVar4 == 2) {
+      uVar4 = *(uint *)(unaff_r31 + 0xc) >> 2 & 3;
+      if (uVar4 == 0) {
+LAB_000b7ca4:
+        uVar4 = *(uint *)(unaff_r31 + 0xc);
+        *in_r0 = *in_r0 | 0x80;
+        cVar6 = *param_2;
+        *(uint *)(unaff_r31 + 0xc) = uVar4 & 0xfffffff3 | 4;
+        if (-1 < cVar6) {
+          *param_4 = *param_4 | 0x80;
+        }
+        *(undefined2 *)(unaff_r31 + 0xc) = 0;
+        *(uint *)(unaff_r31 + 0x10) = *(uint *)(unaff_r31 + 0x10) & 0xf7ffffff;
+LAB_000b7c6c:
+        uVar2 = *(ushort *)(unaff_r31 + 0xc);
+        if (299 < uVar2) {
+          cVar6 = '\0';
+LAB_000b7c94:
+          cVar1 = *param_2;
+          *in_r0 = cVar6 << 7 | *in_r0 & 0x7f;
+          if (-1 < cVar1) {
+            *param_4 = *in_r0 & 0x80 | *param_4 & 0x7f;
+          }
+          uVar4 = *(uint *)(unaff_r31 + 0x10) | 0x8000000;
+LAB_000b7c88:
+          *(uint *)(unaff_r31 + 0x10) = uVar4;
+          goto LAB_000b7cee;
+        }
+      }
+      else {
+        if (uVar4 != 1) {
+          if (2 < uVar4) {
+            if (uVar4 == 3) goto LAB_000b7cee;
+            goto LAB_000b7ca4;
+          }
+          if ((*(uint *)(unaff_r31 + 0x10) >> 0x1b & 1) == 0) goto LAB_000b7c8c;
+          *(uint *)(unaff_r31 + 0xc) = *(uint *)(unaff_r31 + 0xc) | 0xc;
+          uVar4 = *(uint *)(unaff_r31 + 0x10) & 0xf7ffffff;
+          goto LAB_000b7c88;
+        }
+        if ((*(uint *)(unaff_r31 + 0x10) >> 0x1b & 1) == 0) goto LAB_000b7c6c;
+        *(uint *)(unaff_r31 + 0xc) = *(uint *)(unaff_r31 + 0xc) & 0xfffffff3 | 8;
+        *(undefined2 *)(unaff_r31 + 0xc) = 0;
+        *(uint *)(unaff_r31 + 0x10) = *(uint *)(unaff_r31 + 0x10) & 0xf7ffffff;
+LAB_000b7c8c:
+        uVar2 = *(ushort *)(unaff_r31 + 0xc);
+        if (unaff_r29 <= uVar2) {
+          cVar6 = '\x01';
+          goto LAB_000b7c94;
+        }
+      }
+      *(ushort *)(unaff_r31 + 0xc) = uVar2 + 5;
+    }
+    else {
+      FUN_000b7b34();
+    }
+  }
+LAB_000b7cee:
+  uVar5 = 1;
+  if (*unaff_r30 == '\0') {
+    uVar5 = 2;
+  }
+LAB_000b7d72:
+  *(undefined1 *)(unaff_r31 + 0xe) = uVar5;
+  return;
+}
+
+
+
+## indirect actuator dispatcher @0x0378DA function=FUN_000378da entry=000378da
+
+void FUN_000378da(uint param_1)
+
+{
+  longlong lVar1;
+  uint uVar2;
+  byte *pbVar3;
+  
+  lVar1 = 2;
+  uVar2 = 0;
+  pbVar3 = &UNK_00016a18;
+  do {
+    if (((pbVar3[0x40] & 4) != 0) && ((param_1 & 1 << (uVar2 & 0x3f) & 0xffffU) != 0)) {
+      (*(code *)(*(uint *)(pbVar3 + 0x44) & 0xfffffffe))(0);
+    }
+    if (((pbVar3[0x48] >> 2 & 1) != 0) && ((param_1 & 1 << (uVar2 + 1 & 0x3f) & 0xffffU) != 0)) {
+      (*(code *)(*(uint *)(pbVar3 + 0x4c) & 0xfffffffe))(0);
+    }
+    if (((pbVar3[0x50] & 4) != 0) && ((param_1 & 1 << (uVar2 + 2 & 0x3f) & 0xffffU) != 0)) {
+      (*(code *)(*(uint *)(pbVar3 + 0x54) & 0xfffffffe))(0);
+    }
+    if (((pbVar3[0x58] >> 2 & 1) != 0) && ((param_1 & 1 << (uVar2 + 3 & 0x3f) & 0xffffU) != 0)) {
+      (*(code *)(*(uint *)(pbVar3 + 0x5c) & 0xfffffffe))(0);
+    }
+    if (((pbVar3[0x60] >> 2 & 1) != 0) && ((param_1 & 1 << (uVar2 + 4 & 0x3f) & 0xffffU) != 0)) {
+      (*(code *)(*(uint *)(pbVar3 + 100) & 0xfffffffe))(0);
+    }
+    if (((pbVar3[0x68] & 4) != 0) && ((param_1 & 1 << (uVar2 + 5 & 0x3f) & 0xffffU) != 0)) {
+      (*(code *)(*(uint *)(pbVar3 + 0x6c) & 0xfffffffe))(0);
+    }
+    if (((pbVar3[0x70] >> 2 & 1) != 0) && ((param_1 & 1 << (uVar2 + 6 & 0x3f) & 0xffffU) != 0)) {
+      (*(code *)(*(uint *)(pbVar3 + 0x74) & 0xfffffffe))(0);
+    }
+    if (((pbVar3[0x78] & 4) != 0) && ((param_1 & 1 << (uVar2 + 7 & 0x3f) & 0xffffU) != 0)) {
+      (*(code *)(*(uint *)(pbVar3 + 0x7c) & 0xfffffffe))(0);
+    }
+    uVar2 = uVar2 + 8;
+    lVar1 = lVar1 + -1;
+    pbVar3 = pbVar3 + 0x40;
+  } while (lVar1 != 0);
+  return;
+}
+
+
+
+## pad-124/PH12 wrapper @0x042F50 function=FUN_00042f50 entry=00042f50
+
+void FUN_00042f50(undefined8 param_1)
+
+{
+  FUN_0003b4d2(0x7c,param_1);
+  return;
+}
+
+
+
+## generic GPDO write HAL @0x03B4D2 function=FUN_0003b4d2 entry=0003b4d2
+
+void FUN_0003b4d2(int param_1,undefined1 param_2)
+
+{
+  (&SIUL_GPDO_PA0)[param_1] = param_2;
+  return;
+}
+
+
+
+## timer channel arm @0x03B60A function=FUN_0003b60a entry=0003b60a
+
+void FUN_0003b60a(undefined8 param_1,undefined8 param_2)
+
+{
+  undefined8 uVar1;
+  
+  uVar1 = FUN_0010df6a();
+  FUN_000402c2(1,0);
+  FUN_0003beec(uVar1,param_2);
+  (&DAT_40007544)[(int)uVar1] = 3;
+  FUN_000402ee(1,0);
+  return;
+}
+
+
+
+## timer channel clear @0x03B63E function=FUN_0003b63e entry=0003b63e
+
+void FUN_0003b63e(void)
+
+{
+  int iVar1;
+  
+  iVar1 = FUN_0010df6a();
+  FUN_0003c078();
+  (&DAT_40007544)[iVar1] = 2;
+  return;
+}
+
+
+
+## timer channel service @0x03B65C function=FUN_0003b65c entry=0003b65c
+
+void FUN_0003b65c(int param_1)
+
+{
+  (&DAT_400075c4)[param_1 * 8] = (&DAT_400075c4)[param_1 * 8] | 1;
+  FUN_0003c358();
+  return;
+}
+
+
+
+## channel to timer-hardware dispatcher @0x03BEEC function=FUN_0003beec entry=0003beec
+
+void FUN_0003beec(undefined8 param_1,uint param_2)
+
+{
+  byte bVar1;
+  uint uVar2;
+  byte *pbVar3;
+  int iVar4;
+  int iVar5;
+  undefined4 *puVar6;
+  undefined4 *puVar7;
+  
+  iVar5 = FUN_0010df36();
+  iVar4 = DAT_40004204;
+  pbVar3 = (byte *)(iVar4 + iVar5 * 0x1c);
+  bVar1 = *pbVar3;
+  if (bVar1 < 0x40) {
+    puVar6 = &DAT_c3fa0020;
+    uVar2 = (uint)bVar1;
+    if (bVar1 < 0x20) {
+      puVar7 = &DAT_c3fa002c;
+    }
+    else {
+      puVar7 = (undefined4 *)&DAT_c3fa3c2c;
+    }
+    puVar7[uVar2 * 8] = puVar7[uVar2 * 8] & 0xfffffe80 | 0x100;
+    if (bVar1 < 0x20) {
+      puVar7 = &DAT_c3fa002c;
+    }
+    else {
+      puVar7 = (undefined4 *)&DAT_c3fa3c2c;
+    }
+    puVar7[uVar2 * 8] = puVar7[uVar2 * 8] | 0x2000000;
+    if (0x1f < bVar1) {
+      puVar6 = (undefined4 *)&DAT_c3fa3c20;
+    }
+    puVar6[uVar2 * 8] = param_2;
+    if (bVar1 < 0x20) {
+      puVar6 = &DAT_c3fa002c;
+    }
+    else {
+      puVar6 = (undefined4 *)&DAT_c3fa3c2c;
+    }
+    puVar6[uVar2 * 8] = puVar6[uVar2 * 8] & 0xffffff80 | 0x50;
+    if (((*(uint *)(pbVar3 + 4) >> 1 & 1) != 0) || (((&DAT_400075c4)[iVar5 * 8] & 1) != 0)) {
+      if (bVar1 < 0x20) {
+        puVar6 = &DAT_c3fa0030;
+      }
+      else {
+        puVar6 = (undefined4 *)&DAT_c3fa3c30;
+      }
+      puVar6[uVar2 * 8] = 1;
+      if (bVar1 < 0x20) {
+        puVar6 = &DAT_c3fa002c;
+      }
+      else {
+        puVar6 = (undefined4 *)&DAT_c3fa3c2c;
+      }
+      puVar6[uVar2 * 8] = puVar6[uVar2 * 8] | 0x20000;
+      return;
+    }
+  }
+  else if (bVar1 < 0x48) {
+    uVar2 = (bVar1 - 0x40) * 0x10 & 0xff0;
+    *(uint *)(&DAT_c3ff0108 + uVar2) = *(uint *)(&DAT_c3ff0108 + uVar2) & 0xfffffffe;
+    *(uint *)(&DAT_c3ff0100 + uVar2) = param_2;
+    *(uint *)(&DAT_c3ff0108 + uVar2) = *(uint *)(&DAT_c3ff0108 + uVar2) | 1;
+    if (((*(uint *)(pbVar3 + 4) >> 1 & 1) != 0) || (((&DAT_400075c4)[iVar5 * 8] & 1) != 0)) {
+      *(undefined4 *)((int)&DAT_c3ff010c + uVar2) = 1;
+      *(uint *)(&DAT_c3ff0108 + uVar2) = *(uint *)(&DAT_c3ff0108 + uVar2) | 2;
+      return;
+    }
+  }
+  else {
+    if (bVar1 < 0x4c) {
+      uVar2 = (bVar1 - 0x48) * 0x10 & 0xff0;
+      *(undefined4 *)((int)&DAT_fff3c014 + uVar2) = 1;
+      iVar4 = DAT_fff3c004;
+      *(uint *)((int)&DAT_fff3c018 + uVar2) = iVar4 + param_2;
+      *(undefined4 *)((int)&DAT_fff3c010 + uVar2) = 1;
+      (&DAT_400075c0)[iVar5 * 2] = param_2;
+      return;
+    }
+    uVar2 = DAT_c3fec004;
+    DAT_c3fec004 = uVar2 | 0x80000000;
+    uVar2 = DAT_c3fec004;
+    DAT_c3fec004 = uVar2 & 0xffff7fff;
+    uVar2 = DAT_c3fec004;
+    DAT_c3fec004 = param_2 & 0x3ff | uVar2 & 0xfffffc00;
+    uVar2 = DAT_c3fec004;
+    DAT_c3fec004 = uVar2 | 0x8000;
+    uVar2 = DAT_c3fec00c;
+    (&DAT_400075c0)[iVar5 * 2] = uVar2 & 0x3ff;
+    if (((*(uint *)(pbVar3 + 4) >> 1 & 1) != 0) || (((&DAT_400075c4)[iVar5 * 8] & 1) != 0)) {
+      DAT_c3fec008 = 0x2000;
+      uVar2 = DAT_c3fec004;
+      DAT_c3fec004 = uVar2 | 0x4000;
+    }
+  }
+  return;
+}
+
+
+
+# DIRECT IGN-CODE READER / HARDWARE-CALL INTERSECTION
+ign_reader_functions=374 hw_caller_functions=42 intersection=0
+NOTE: empty intersection proves only no same-function direct call; indirect/table/state-shadow paths remain.
+
+# CALLERS / REFERENCES OF OUTPUT CHOKE POINTS
+
+GPDO_write target=0x03B4D2 entry=0003b4d2 refs=35
+  0004136a UNCONDITIONAL_CALL fn=FUN_00041350 ins=79FFA169 e_bl       0x0003b4d2
+  00041378 UNCONDITIONAL_CALL fn=FUN_00041350 ins=79FFA15B e_bl       0x0003b4d2
+  0004138a UNCONDITIONAL_CALL fn=FUN_00041350 ins=79FFA149 e_bl       0x0003b4d2
+  0004139c UNCONDITIONAL_CALL fn=FUN_00041350 ins=79FFA137 e_bl       0x0003b4d2
+  000413c4 UNCONDITIONAL_CALL fn=FUN_00041350 ins=79FFA10F e_bl       0x0003b4d2
+  000413d6 UNCONDITIONAL_CALL fn=FUN_00041350 ins=79FFA0FD e_bl       0x0003b4d2
+  000413e4 UNCONDITIONAL_CALL fn=FUN_00041350 ins=79FFA0EF e_bl       0x0003b4d2
+  000413f2 UNCONDITIONAL_CALL fn=FUN_00041350 ins=79FFA0E1 e_bl       0x0003b4d2
+  00041400 UNCONDITIONAL_CALL fn=FUN_00041350 ins=79FFA0D3 e_bl       0x0003b4d2
+  00041410 UNCONDITIONAL_CALL fn=FUN_00041350 ins=79FFA0C3 e_bl       0x0003b4d2
+  00041420 UNCONDITIONAL_CALL fn=FUN_00041350 ins=79FFA0B3 e_bl       0x0003b4d2
+  00041434 UNCONDITIONAL_CALL fn=FUN_00041350 ins=79FFA09F e_bl       0x0003b4d2
+  00041444 UNCONDITIONAL_CALL fn=FUN_00041350 ins=79FFA08F e_bl       0x0003b4d2
+  00041454 UNCONDITIONAL_CALL fn=FUN_00041350 ins=79FFA07F e_bl       0x0003b4d2
+  00041464 UNCONDITIONAL_CALL fn=FUN_00041350 ins=79FFA06F e_bl       0x0003b4d2
+  00041474 UNCONDITIONAL_CALL fn=FUN_00041350 ins=79FFA05F e_bl       0x0003b4d2
+  0004134c UNCONDITIONAL_CALL fn=FUN_00041346 ins=79FFA186 e_b        0x0003b4d2
+  00042f1c UNCONDITIONAL_CALL fn=FUN_00042f18 ins=79FF85B6 e_b        0x0003b4d2
+  00042f24 UNCONDITIONAL_CALL fn=FUN_00042f20 ins=79FF85AE e_b        0x0003b4d2
+  00042ef8 UNCONDITIONAL_CALL fn=FUN_00042ef0 ins=79FF85DA e_b        0x0003b4d2
+  00042f04 UNCONDITIONAL_CALL fn=FUN_00042efc ins=79FF85CE e_b        0x0003b4d2
+  00042f0c UNCONDITIONAL_CALL fn=FUN_00042f08 ins=79FF85C6 e_b        0x0003b4d2
+  00042f14 UNCONDITIONAL_CALL fn=FUN_00042f10 ins=79FF85BE e_b        0x0003b4d2
+  00042f74 UNCONDITIONAL_CALL fn=FUN_00042f70 ins=79FF855E e_b        0x0003b4d2
+  00042f38 UNCONDITIONAL_CALL fn=FUN_00042f30 ins=79FF859A e_b        0x0003b4d2
+  00042f44 UNCONDITIONAL_CALL fn=FUN_00042f3c ins=79FF858E e_b        0x0003b4d2
+  00042f54 UNCONDITIONAL_CALL fn=FUN_00042f50 ins=79FF857E e_b        0x0003b4d2
+  00042f4c UNCONDITIONAL_CALL fn=FUN_00042f48 ins=79FF8586 e_b        0x0003b4d2
+  00042f64 UNCONDITIONAL_CALL fn=FUN_00042f60 ins=79FF856E e_b        0x0003b4d2
+  00042f5c UNCONDITIONAL_CALL fn=FUN_00042f58 ins=79FF8576 e_b        0x0003b4d2
+  00042f6c UNCONDITIONAL_CALL fn=FUN_00042f68 ins=79FF8566 e_b        0x0003b4d2
+  00042f82 UNCONDITIONAL_CALL fn=FUN_00042f7e ins=79FF8550 e_b        0x0003b4d2
+  00042fd2 UNCONDITIONAL_CALL fn=FUN_00042fa4 ins=79FF8501 e_bl       0x0003b4d2
+  00032c4c UNCONDITIONAL_CALL fn=FUN_00032c48 ins=78008886 e_b        0x0003b4d2
+  00032c44 UNCONDITIONAL_CALL fn=FUN_00032c40 ins=7800888E e_b        0x0003b4d2
+
+pad124_wrapper target=0x042F50 entry=00042f50 refs=2
+  00037a16 COMPUTED_CALL      fn=FUN_000378da ins=0007 se_bctrl   
+  00016ad4 DATA               fn=UNSWEPT ins=<no instruction>
+
+actuator_dispatch target=0x0378DA entry=000378da refs=2
+  000385e6 UNCONDITIONAL_CALL fn=UNSWEPT ins=79FFF2F5 e_bl       0x000378da
+  0003864a UNCONDITIONAL_CALL fn=UNSWEPT ins=79FFF291 e_bl       0x000378da
+
+timer_arm target=0x03B60A entry=0003b60a refs=31
+  00040f4a UNCONDITIONAL_CALL fn=FUN_00040f2a ins=79FFA6C1 e_bl       0x0003b60a
+  00040f52 UNCONDITIONAL_CALL fn=FUN_00040f2a ins=79FFA6B9 e_bl       0x0003b60a
+  000371c2 UNCONDITIONAL_CALL fn=FUN_0003709a ins=78004449 e_bl       0x0003b60a
+  0004071c UNCONDITIONAL_CALL fn=FUN_00040698 ins=79FFAEEF e_bl       0x0003b60a
+  00040ce6 UNCONDITIONAL_CALL fn=FUN_00040ca6 ins=79FFA925 e_bl       0x0003b60a
+  00040d2a UNCONDITIONAL_CALL fn=FUN_00040ca6 ins=79FFA8E1 e_bl       0x0003b60a
+  00043214 UNCONDITIONAL_CALL fn=FUN_00043206 ins=79FF83F7 e_bl       0x0003b60a
+  0004321e UNCONDITIONAL_CALL fn=FUN_00043206 ins=79FF83ED e_bl       0x0003b60a
+  00043228 UNCONDITIONAL_CALL fn=FUN_00043206 ins=79FF83E3 e_bl       0x0003b60a
+  00043232 UNCONDITIONAL_CALL fn=FUN_00043206 ins=79FF83D9 e_bl       0x0003b60a
+  0004323c UNCONDITIONAL_CALL fn=FUN_00043206 ins=79FF83CF e_bl       0x0003b60a
+  00043244 UNCONDITIONAL_CALL fn=FUN_00043206 ins=79FF83C7 e_bl       0x0003b60a
+  00057804 UNCONDITIONAL_CALL fn=FUN_000577d4 ins=79FE3E07 e_bl       0x0003b60a
+  00040c10 UNCONDITIONAL_CALL fn=FUN_00040bea ins=79FFA9FB e_bl       0x0003b60a
+  00037ac6 UNCONDITIONAL_CALL fn=UNSWEPT ins=78003B45 e_bl       0x0003b60a
+  0003811c UNCONDITIONAL_CALL fn=UNSWEPT ins=780034EF e_bl       0x0003b60a
+  000381ce UNCONDITIONAL_CALL fn=UNSWEPT ins=7800343D e_bl       0x0003b60a
+  00038280 UNCONDITIONAL_CALL fn=UNSWEPT ins=7800338B e_bl       0x0003b60a
+  00038332 UNCONDITIONAL_CALL fn=UNSWEPT ins=780032D9 e_bl       0x0003b60a
+  000383e6 UNCONDITIONAL_CALL fn=UNSWEPT ins=78003225 e_bl       0x0003b60a
+  000384c0 UNCONDITIONAL_CALL fn=UNSWEPT ins=7800314B e_bl       0x0003b60a
+  000384e4 UNCONDITIONAL_CALL fn=UNSWEPT ins=78003127 e_bl       0x0003b60a
+  000385c2 UNCONDITIONAL_CALL fn=UNSWEPT ins=78003049 e_bl       0x0003b60a
+  00038626 UNCONDITIONAL_CALL fn=UNSWEPT ins=78002FE5 e_bl       0x0003b60a
+  00048688 UNCONDITIONAL_CALL fn=FUN_00048646 ins=79FF2F83 e_bl       0x0003b60a
+  00060fe2 UNCONDITIONAL_CALL fn=FUN_00060fc6 ins=79FDA629 e_bl       0x0003b60a
+  00060d70 UNCONDITIONAL_CALL fn=FUN_00060d6c ins=79FDA89A e_b        0x0003b60a
+  0004875a UNCONDITIONAL_CALL fn=FUN_000486e6 ins=79FF2EB1 e_bl       0x0003b60a
+  00032d8a UNCONDITIONAL_CALL fn=FUN_00032d70 ins=78008881 e_bl       0x0003b60a
+  00032dca UNCONDITIONAL_CALL fn=FUN_00032da0 ins=78008841 e_bl       0x0003b60a
+  00032c8c UNCONDITIONAL_CALL fn=FUN_00032c68 ins=7800897F e_bl       0x0003b60a
+
+timer_clear target=0x03B63E entry=0003b63e refs=8
+  00040d3e UNCONDITIONAL_CALL fn=FUN_00040ca6 ins=79FFA901 e_bl       0x0003b63e
+  00040d62 UNCONDITIONAL_CALL fn=FUN_00040ca6 ins=79FFA8DD e_bl       0x0003b63e
+  00040bfc UNCONDITIONAL_CALL fn=FUN_00040bea ins=79FFAA43 e_bl       0x0003b63e
+  00040754 UNCONDITIONAL_CALL fn=FUN_0004072a ins=79FFAEEB e_bl       0x0003b63e
+  0004075a UNCONDITIONAL_CALL fn=FUN_0004072a ins=79FFAEE5 e_bl       0x0003b63e
+  000371e8 UNCONDITIONAL_CALL fn=FUN_000371e0 ins=78004457 e_bl       0x0003b63e
+  00032e86 UNCONDITIONAL_CALL fn=UNSWEPT ins=780087B9 e_bl       0x0003b63e
+  00061008 UNCONDITIONAL_CALL fn=FUN_00061000 ins=79FDA637 e_bl       0x0003b63e
+
+timer_service target=0x03B65C entry=0003b65c refs=9
+  000371b6 UNCONDITIONAL_CALL fn=FUN_0003709a ins=780044A7 e_bl       0x0003b65c
+  00040706 UNCONDITIONAL_CALL fn=FUN_00040698 ins=79FFAF57 e_bl       0x0003b65c
+  0004070c UNCONDITIONAL_CALL fn=FUN_00040698 ins=79FFAF51 e_bl       0x0003b65c
+  000577f6 UNCONDITIONAL_CALL fn=FUN_000577d4 ins=79FE3E67 e_bl       0x0003b65c
+  0004851a UNCONDITIONAL_CALL fn=FUN_00048518 ins=79FF3142 e_b        0x0003b65c
+  00040c02 UNCONDITIONAL_CALL fn=FUN_00040bea ins=79FFAA5B e_bl       0x0003b65c
+  0004861e UNCONDITIONAL_CALL fn=FUN_000485d8 ins=79FF303F e_bl       0x0003b65c
+  00060fd4 UNCONDITIONAL_CALL fn=FUN_00060fc6 ins=79FDA689 e_bl       0x0003b65c
+  00032e5e UNCONDITIONAL_CALL fn=FUN_00032e56 ins=780087FF e_bl       0x0003b65c
+
+timer_hw_dispatch target=0x03BEEC entry=0003beec refs=1
+  0003b620 UNCONDITIONAL_CALL fn=FUN_0003b60a ins=780008CD e_bl       0x0003beec

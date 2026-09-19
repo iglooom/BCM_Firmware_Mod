@@ -1,0 +1,306 @@
+WARNING: Final field name in class ghidra.util.charset.CharsetInfo has been mutated reflectively by class com.google.gson.internal.bind.ReflectiveTypeAdapterFactory$2 in unnamed module @28b46423 (file:/opt/ghidra/Ghidra/Framework/Generic/lib/gson-2.13.2.jar)
+WARNING: Use --enable-final-field-mutation=ALL-UNNAMED to avoid a warning
+WARNING: Mutating final fields will be blocked in a future release unless final field mutation is enabled
+# POSITIVE CONTROLS
+PASS IGN read @0x0B7C0E 30E72E3F  e_lbz      r7 0x2e3f(r7) refs=['0x40002E3F']
+PASS RS set A @0x0ACDB0 9006  se_stb     r0 0x0(r6) refs=['0x40003CB1']
+PASS RS set B @0x0ACDBE 9050  se_stb     r5 0x0(r0) refs=['0x40003C1E']
+PASS DSPI1 PUSHR @0x007248 54EC0034  e_stw      r7 0x34(r12) refs=['0xFFF94034']
+
+# DSPI REGISTER CENSUS
+DSPI0 base=0xFFF90000 refs=4
+  0x006EAA MCR    WRITE                  FUN_00006e6e@0x006E6E                  D073  se_stw     r7 0x0(r3)
+  0x006EAE RSER   WRITE                  FUN_00006e6e@0x006E6E                  DC73  se_stw     r7 0x30(r3)
+  0x006EB2 SR     WRITE                  FUN_00006e6e@0x006E6E                  DB73  se_stw     r7 0x2c(r3)
+  0x115E18 MCR    DATA                   UNSWEPT                                <none>
+DSPI1 base=0xFFF94000 refs=48
+  0x006E90 MCR    DATA                   FUN_00006e6e@0x006E6E                  70684800  e_li       r3 -0x6c000
+  0x006EAA MCR    WRITE                  FUN_00006e6e@0x006E6E                  D073  se_stw     r7 0x0(r3)
+  0x006EAE RSER   WRITE                  FUN_00006e6e@0x006E6E                  DC73  se_stw     r7 0x30(r3)
+  0x006EB2 SR     WRITE                  FUN_00006e6e@0x006E6E                  DB73  se_stw     r7 0x2c(r3)
+  0x006EEC CTAR0  DATA                   FUN_00006e6e@0x006E6E                  D074  se_stw     r7 0x0(r4)
+  0x006EEE MCR    READ                   FUN_00006e6e@0x006E6E                  C073  se_lwz     r7 0x0(r3)
+  0x006EF2 MCR    WRITE                  FUN_00006e6e@0x006E6E                  D073  se_stw     r7 0x0(r3)
+  0x00721A SR     READ                   FUN_000071ee@0x0071EE                  50EC002C  e_lwz      r7 0x2c(r12)
+  0x007248 PUSHR  WRITE                  FUN_000071ee@0x0071EE                  54EC0034  e_stw      r7 0x34(r12)
+  0x00724C SR     READ                   FUN_000071ee@0x0071EE                  50EC002C  e_lwz      r7 0x2c(r12)
+  0x007252 SR     WRITE                  FUN_000071ee@0x0071EE                  54EC002C  e_stw      r7 0x2c(r12)
+  0x00725E SR     READ                   FUN_000071ee@0x0071EE                  50EC002C  e_lwz      r7 0x2c(r12)
+  0x007274 POPR   READ                   FUN_000071ee@0x0071EE                  50EC0038  e_lwz      r7 0x38(r12)
+  0x00727C SR     READ                   FUN_000071ee@0x0071EE                  50EC002C  e_lwz      r7 0x2c(r12)
+  0x007282 SR     WRITE                  FUN_000071ee@0x0071EE                  54EC002C  e_stw      r7 0x2c(r12)
+  0x110ED6 MCR    WRITE                  APP_dspi1_pads_init@0x110ED2           D006  se_stw     r0 0x0(r6)
+  0x110EDA RSER   WRITE                  APP_dspi1_pads_init@0x110ED2           DC06  se_stw     r0 0x30(r6)
+  0x110EE0 SR     WRITE                  APP_dspi1_pads_init@0x110ED2           DB06  se_stw     r0 0x2c(r6)
+  0x110EEA CTAR0  WRITE                  APP_dspi1_pads_init@0x110ED2           D376  se_stw     r7 0xc(r6)
+  0x110EEC MCR    READ                   APP_dspi1_pads_init@0x110ED2           C006  se_lwz     r0 0x0(r6)
+  0x110EF8 MCR    WRITE                  APP_dspi1_pads_init@0x110ED2           D006  se_stw     r0 0x0(r6)
+  0x110F30 PUSHR  WRITE                  FUN_00110f22@0x110F22                  DD76  se_stw     r7 0x34(r6)
+  0x110F3A SR     READ                   FUN_00110f22@0x110F22                  CB06  se_lwz     r0 0x2c(r6)
+  0x110F44 POPR   READ                   FUN_00110f22@0x110F22                  CE06  se_lwz     r0 0x38(r6)
+  0x110F4A SR     WRITE                  FUN_00110f22@0x110F22                  DB06  se_stw     r0 0x2c(r6)
+  0x110F4C MCR    READ                   FUN_00110f22@0x110F22                  C006  se_lwz     r0 0x0(r6)
+  0x110F50 MCR    WRITE                  FUN_00110f22@0x110F22                  D006  se_stw     r0 0x0(r6)
+  0x1112E4 MCR    WRITE                  APP_dspi1_pads_init_full@0x1112E0      D006  se_stw     r0 0x0(r6)
+  0x1112E8 RSER   WRITE                  APP_dspi1_pads_init_full@0x1112E0      DC06  se_stw     r0 0x30(r6)
+  0x1112EE SR     WRITE                  APP_dspi1_pads_init_full@0x1112E0      DB56  se_stw     r5 0x2c(r6)
+  0x1112F0 CTAR0  WRITE                  APP_dspi1_pads_init_full@0x1112E0      D3F6  se_stw     r31 0xc(r6)
+  0x1112F2 MCR    READ                   APP_dspi1_pads_init_full@0x1112E0      C006  se_lwz     r0 0x0(r6)
+  0x1112F8 MCR    WRITE                  APP_dspi1_pads_init_full@0x1112E0      D006  se_stw     r0 0x0(r6)
+  0x11133E PUSHR  WRITE                  APP_dspi1_pads_init_full@0x1112E0      DD06  se_stw     r0 0x34(r6)
+  0x111346 SR     READ                   APP_dspi1_pads_init_full@0x1112E0      CB06  se_lwz     r0 0x2c(r6)
+  0x111350 POPR   READ                   APP_dspi1_pads_init_full@0x1112E0      CE06  se_lwz     r0 0x38(r6)
+  0x111352 SR     WRITE                  APP_dspi1_pads_init_full@0x1112E0      DB56  se_stw     r5 0x2c(r6)
+  0x11136A PUSHR  WRITE                  APP_dspi1_pads_init_full@0x1112E0      DD76  se_stw     r7 0x34(r6)
+  0x111372 SR     READ                   APP_dspi1_pads_init_full@0x1112E0      CB06  se_lwz     r0 0x2c(r6)
+  0x11137C POPR   READ                   APP_dspi1_pads_init_full@0x1112E0      CE06  se_lwz     r0 0x38(r6)
+  0x11137E SR     WRITE                  APP_dspi1_pads_init_full@0x1112E0      DB56  se_stw     r5 0x2c(r6)
+  0x111382 PUSHR  WRITE                  APP_dspi1_pads_init_full@0x1112E0      DD06  se_stw     r0 0x34(r6)
+  0x11138A SR     READ                   APP_dspi1_pads_init_full@0x1112E0      CB06  se_lwz     r0 0x2c(r6)
+  0x111394 POPR   READ                   APP_dspi1_pads_init_full@0x1112E0      CE36  se_lwz     r3 0x38(r6)
+  0x111396 SR     WRITE                  APP_dspi1_pads_init_full@0x1112E0      DB56  se_stw     r5 0x2c(r6)
+  0x111398 MCR    READ                   APP_dspi1_pads_init_full@0x1112E0      C006  se_lwz     r0 0x0(r6)
+  0x11139E MCR    WRITE                  APP_dspi1_pads_init_full@0x1112E0      D006  se_stw     r0 0x0(r6)
+  0x115E1C MCR    DATA                   UNSWEPT                                <none>
+DSPI2 base=0xFFF98000 refs=1
+  0x115E20 MCR    DATA                   UNSWEPT                                <none>
+DSPI owner functions=5 ['0x006E6E', '0x0071EE', '0x110ED2', '0x110F22', '0x1112E0']
+
+# REFERENCES/CALLERS OF DSPI OWNER FUNCTIONS
+FUN_00006e6e@0x006E6E refs=3
+  0x006F7C UNCONDITIONAL_CALL     PBL_pad_pulse@0x006F70                   79FFFEF3  e_bl       0x00006e6e
+  0x006FA8 UNCONDITIONAL_CALL     PBL_spi_read_reg@0x006F98                79FFFEC7  e_bl       0x00006e6e
+  0x006FD6 UNCONDITIONAL_CALL     PBL_transceiver_config@0x006FCC          79FFFE99  e_bl       0x00006e6e
+FUN_000071ee@0x0071EE refs=3
+  0x006F88 UNCONDITIONAL_CALL     PBL_pad_pulse@0x006F70                   78000267  e_bl       0x000071ee
+  0x006FBA UNCONDITIONAL_CALL     PBL_spi_read_reg@0x006F98                78000235  e_bl       0x000071ee
+  0x007076 UNCONDITIONAL_CALL     FUN_00007054@0x007054                    78000179  e_bl       0x000071ee
+APP_dspi1_pads_init@0x110ED2 refs=0
+FUN_00110f22@0x110F22 refs=0
+APP_dspi1_pads_init_full@0x1112E0 refs=0
+IGN reader_functions=374
+RS_CB1 reader_functions=10
+RS_C1E reader_functions=30
+
+# TARGET READER -> DSPI OWNER RESOLVED PATHS depth<=8
+resolved_path_rows=0
+CONTROL graph has DSPI ownership and PUSHR functions: PASS
+
+# COMPUTED CALLS IN TARGET READERS (holes)
+IGN FUN_00047704@0x047704 site=0x047754 0006  se_bctr    
+IGN FUN_00050504@0x050504 site=0x050544 0007  se_bctrl   
+IGN FUN_000a5ca2@0x0A5CA2 site=0x0A5CC2 0006  se_bctr    
+IGN FUN_000bd926@0x0BD926 site=0x0BD9C4 0006  se_bctr    
+IGN APP_did_dispatch_switch@0x0DBD34 site=0x0DBD80 0006  se_bctr    
+IGN APP_did_dispatch_switch@0x0DBD34 site=0x0DC190 0007  se_bctrl   
+IGN APP_did_dispatch_switch@0x0DBD34 site=0x0DC1B4 0007  se_bctrl   
+IGN APP_did_dispatch_switch@0x0DBD34 site=0x0DC1D8 0007  se_bctrl   
+IGN APP_did_dispatch_switch@0x0DBD34 site=0x0DC1FE 0007  se_bctrl   
+IGN APP_did_dispatch_switch@0x0DBD34 site=0x0DC280 0007  se_bctrl   
+IGN APP_did_dispatch_switch@0x0DBD34 site=0x0DC8BA 0007  se_bctrl   
+IGN APP_did_dispatch_switch@0x0DBD34 site=0x0DCAFA 0007  se_bctrl   
+IGN APP_did_dispatch_switch@0x0DBD34 site=0x0DCBE0 0007  se_bctrl   
+IGN APP_did_dispatch_switch@0x0DBD34 site=0x0DCCFA 0007  se_bctrl   
+IGN APP_did_dispatch_switch@0x0DBD34 site=0x0DCEF0 0007  se_bctrl   
+IGN APP_did_dispatch_switch@0x0DBD34 site=0x0DCF36 0007  se_bctrl   
+IGN APP_did_dispatch_switch@0x0DBD34 site=0x0DCFDC 0007  se_bctrl   
+IGN APP_did_dispatch_switch@0x0DBD34 site=0x0DDBC6 0007  se_bctrl   
+IGN APP_did_dispatch_switch@0x0DBD34 site=0x0DE0F6 0007  se_bctrl   
+computed_calls_in_target_reader_functions=19
+
+# DECOMPILES
+
+## DECOMP FUN_00006e6e@0x006E6E
+
+void FUN_00006e6e(int param_1)
+
+{
+  uint *puVar1;
+  
+  if ((&DAT_00006c80)[param_1 * 0x14] == '\0') {
+    puVar1 = &DAT_fff90000;
+  }
+  else {
+    puVar1 = &DAT_fff94000;
+  }
+  *puVar1 = *(uint *)(&DAT_00006c84 + param_1 * 0x14);
+  puVar1[0xc] = 0;
+  puVar1[0xb] = 0xffffffff;
+  puVar1[(byte)(&DAT_00006c88)[param_1 * 0x14] + 3] = *(uint *)(&DAT_00006c8c + param_1 * 0x14);
+  *puVar1 = *puVar1 & 0xfffffffe;
+  return;
+}
+
+
+
+## DECOMP FUN_000071ee@0x0071EE
+
+void FUN_000071ee(int param_1,uint param_2,undefined2 *param_3)
+
+{
+  char cVar1;
+  undefined4 *puVar2;
+  
+  if ((&DAT_00006c80)[param_1 * 0x14] == '\0') {
+    puVar2 = &DAT_fff90000;
+  }
+  else {
+    puVar2 = &DAT_fff94000;
+  }
+  for (cVar1 = -1; ((puVar2[0xb] & 0x2000000) == 0 && (cVar1 != '\0')); cVar1 = cVar1 + -1) {
+  }
+  if (cVar1 != '\0') {
+    puVar2[0xd] = (uint)(&PTR_APP_RCHW_00006c90)[param_1 * 5] | param_2;
+    puVar2[0xb] = puVar2[0xb] | 0x2000000;
+    for (cVar1 = -1; ((puVar2[0xb] & 0x20000) == 0 && (cVar1 != '\0')); cVar1 = cVar1 + -1) {
+    }
+    if (cVar1 != '\0') {
+      *param_3 = (short)puVar2[0xe];
+      puVar2[0xb] = puVar2[0xb] | 0x20000;
+    }
+  }
+  return;
+}
+
+
+
+## DECOMP APP_dspi1_pads_init@0x110ED2
+
+/* PAD INITIALISATION (layer 17)
+   Configures 5 SIUL pad(s):
+     pad  63  PD[15] PCR=0x0600 PA=1 out = CS2_1
+     pad 112   PH[0] PCR=0x0100 PA=0  in = (input: PSMI)
+     pad 113   PH[1] PCR=0x0A00 PA=2 out = SOUT_1
+     pad 114   PH[2] PCR=0x0A00 PA=2 out = SCK_1
+     pad 115   PH[3] PCR=0x0A00 PA=2 out = CS0_1
+   
+   PA field = PCR bits 11:10 (RM0037 Fig.179, MSB-first numbering).
+   PA muxes OUTPUTS only; peripheral INPUTS are selected in PSMI
+   (SIUL+0x500..0x53C) and just need IBE set here. See docs/owner_flash_layers.md Sec.28. */
+
+void APP_dspi1_pads_init(void)
+
+{
+  ushort uVar1;
+  uint uVar2;
+  undefined4 uVar3;
+  undefined4 in_r0;
+  int iVar4;
+  
+  DAT_fff94000 = in_r0;
+  DAT_fff94030 = 0;
+  DAT_fff9402c = 0x9a0a0000;
+  DAT_fff9400c = 0x7a011101;
+  uVar2 = DAT_fff94000;
+  DAT_fff94000 = uVar2 & 0xfffffffe;
+  SIUL_PCR_PH0 = 0x100;
+  SIUL_PCR_PH1 = 0xa00;
+  SIUL_PCR_PH2 = 0xa00;
+  SIUL_PCR_PH3 = 0xa00;
+  SIUL_PADSEL8_SIN_1 = 2;
+  SIUL_PCR_PD15 = 0x600;
+  uVar1 = DAT_40000072;
+  DAT_fff94034 = uVar1 | 0x10000;
+  for (iVar4 = 1000000; (uVar2 = DAT_fff9402c, (uVar2 >> 0x11 & 1) == 0 && (iVar4 != 0));
+      iVar4 = iVar4 + -1) {
+  }
+  uVar3 = DAT_fff94038;
+  DAT_fff9402c = 0x9a0a0000;
+  uVar2 = DAT_fff94000;
+  DAT_fff94000 = uVar2 | 1;
+  return;
+}
+
+
+
+## DECOMP FUN_00110f22@0x110F22
+
+void FUN_00110f22(void)
+
+{
+  ushort uVar1;
+  int iVar2;
+  uint *in_r6;
+  
+  uVar1 = DAT_40000072;
+  in_r6[0xd] = uVar1 | 0x10000;
+  for (iVar2 = 1000000; ((in_r6[0xb] >> 0x11 & 1) == 0 && (iVar2 != 0)); iVar2 = iVar2 + -1) {
+  }
+  in_r6[0xb] = 0x9a0a0000;
+  *in_r6 = *in_r6 | 1;
+  return;
+}
+
+
+
+## DECOMP APP_dspi1_pads_init_full@0x1112E0
+
+/* PAD INITIALISATION (layer 17)
+   Configures 5 SIUL pad(s):
+     pad  63  PD[15] PCR=0x0600 PA=1 out = CS2_1
+     pad 112   PH[0] PCR=0x0100 PA=0  in = (input: PSMI)
+     pad 113   PH[1] PCR=0x0A00 PA=2 out = SOUT_1
+     pad 114   PH[2] PCR=0x0A00 PA=2 out = SCK_1
+     pad 115   PH[3] PCR=0x0A00 PA=2 out = CS0_1
+   
+   PA field = PCR bits 11:10 (RM0037 Fig.179, MSB-first numbering).
+   PA muxes OUTPUTS only; peripheral INPUTS are selected in PSMI
+   (SIUL+0x500..0x53C) and just need IBE set here. See docs/owner_flash_layers.md Sec.28. */
+
+ulonglong APP_dspi1_pads_init_full(int param_1,uint param_2)
+
+{
+  undefined4 uVar1;
+  undefined4 in_r0;
+  uint uVar2;
+  ulonglong uVar3;
+  int iVar4;
+  int iVar5;
+  undefined4 unaff_r31;
+  
+  DAT_fff94000 = in_r0;
+  DAT_fff94030 = 0;
+  DAT_fff9402c = 0x9a0a0000;
+  DAT_fff9400c = unaff_r31;
+  uVar2 = DAT_fff94000;
+  DAT_fff94000 = uVar2 & 0xfffffffe;
+  SIUL_PCR_PH0 = 0x100;
+  SIUL_PCR_PH1 = 0xa00;
+  SIUL_PCR_PH2 = 0xa00;
+  SIUL_PCR_PD15 = 0x600;
+  SIUL_PCR_PH3 = 0xa00;
+  SIUL_PADSEL8_SIN_1 = 2;
+  iVar5 = 1000000;
+  DAT_fff94034 = 0x80040003;
+  for (iVar4 = iVar5; (uVar2 = DAT_fff9402c, (uVar2 >> 0x11 & 1) == 0 && (iVar4 != 0));
+      iVar4 = iVar4 + -1) {
+  }
+  uVar1 = DAT_fff94038;
+  DAT_fff9402c = 0x9a0a0000;
+  if ((param_2 < 0x1e) && (param_1 != 0)) {
+    uVar2 = 4;
+  }
+  else {
+    uVar2 = 0xa8;
+  }
+  DAT_fff94034 = uVar2 | 0x80040000;
+  for (iVar4 = iVar5; (uVar2 = DAT_fff9402c, (uVar2 >> 0x11 & 1) == 0 && (iVar4 != 0));
+      iVar4 = iVar4 + -1) {
+  }
+  uVar1 = DAT_fff94038;
+  DAT_fff9402c = 0x9a0a0000;
+  DAT_fff94034 = 0x40000;
+  for (; (uVar2 = DAT_fff9402c, (uVar2 >> 0x11 & 1) == 0 && (iVar5 != 0)); iVar5 = iVar5 + -1) {
+  }
+  uVar1 = DAT_fff94038;
+  DAT_fff9402c = 0x9a0a0000;
+  uVar2 = DAT_fff94000;
+  DAT_fff94000 = uVar2 | 1;
+  uVar3 = (ulonglong)(byte)uVar1;
+  if (param_2 < 0x1e) {
+    uVar3 = ~uVar3;
+  }
+  return uVar3;
+}
+
+

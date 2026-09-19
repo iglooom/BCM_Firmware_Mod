@@ -1,0 +1,127 @@
+WARNING: Final field name in class ghidra.util.charset.CharsetInfo has been mutated reflectively by class com.google.gson.internal.bind.ReflectiveTypeAdapterFactory$2 in unnamed module @28b46423 (file:/opt/ghidra/Ghidra/Framework/Generic/lib/gson-2.13.2.jar)
+WARNING: Use --enable-final-field-mutation=ALL-UNNAMED to avoid a warning
+WARNING: Mutating final fields will be blocked in a future release unless final field mutation is enabled
+
+========== FUN_000ae6f8 @ 000ae6f8  [BCM_OwnerFlash] ==========
+
+void FUN_000ae6f8(int *param_1,int param_2,int param_3,undefined8 param_4,int param_5)
+
+{
+  byte bVar1;
+  int in_r0;
+  uint uVar2;
+  
+  bVar1 = DAT_40003cb5;
+  if ((bVar1 >> 3 & 1) == 0) {
+    *param_1 = in_r0 + 10;
+  }
+  else {
+    uVar2 = *(uint *)(param_3 + 0x8c);
+    *(uint *)(param_3 + 0x94) = *(uint *)(param_3 + 0x94) & 0x7fffffff;
+    *param_1 = 0;
+    *(uint *)(param_3 + 0x8c) = uVar2 & 0xffffffe7 | 0x10;
+  }
+  uVar2 = *(uint *)(param_3 + 0x8c) >> 5 & 3;
+  if (uVar2 == 0) {
+LAB_000ae80e:
+    *(uint *)(param_3 + 0x8c) = *(uint *)(param_3 + 0x8c) & 0xffffff9f | 0x40;
+  }
+  else {
+    if (uVar2 == 1) {
+      bVar1 = DAT_40003cb5;
+      if ((((bVar1 >> 3 & 1) == 0) && ((*(uint *)(param_3 + 0x94) >> 0x10 & 1) == 0)) &&
+         (*(char *)(param_5 + 0x271) != '\x01')) {
+        return;
+      }
+      bVar1 = DAT_40003cb5;
+      DAT_40003cb5 = bVar1 & 0xf7;
+      *(uint *)(param_3 + 0x8c) = *(uint *)(param_3 + 0x8c) | 0x60;
+      bVar1 = DAT_40003ce5;
+      DAT_40003ce5 = bVar1 & 0xdf;
+      DAT_40003e91 = 0xff;
+      uVar2 = *(uint *)(param_3 + 0x94) & 0xfffeffff;
+    }
+    else {
+      if (2 < uVar2) {
+        if (uVar2 == 3) {
+          if (-1 < *(int *)(param_3 + 0x94)) {
+            return;
+          }
+          *(uint *)(param_3 + 0x94) = *(uint *)(param_3 + 0x94) & 0xefffffff;
+          *(uint *)(param_3 + 0x8c) = *(uint *)(param_3 + 0x8c) & 0xffffff9f | 0x20;
+          bVar1 = DAT_40003ce5;
+          DAT_40003ce5 = bVar1 | 0x20;
+          DAT_40003e91 = 0xff;
+          return;
+        }
+        goto LAB_000ae80e;
+      }
+      if (*(char *)(param_2 + 0xf3) != '\x02') {
+        return;
+      }
+      *(uint *)(param_3 + 0x8c) = *(uint *)(param_3 + 0x8c) | 0x60;
+      bVar1 = DAT_40003ce5;
+      DAT_40003ce5 = bVar1 & 0xdf;
+      DAT_40003e91 = 0xff;
+      uVar2 = *(uint *)(param_3 + 0x94);
+    }
+    *(uint *)(param_3 + 0x94) = uVar2 | 0x10000000;
+  }
+  return;
+}
+
+
+
+========== FUN_000ae7a6 @ 000ae7a6  [BCM_OwnerFlash] ==========
+
+void FUN_000ae7a6(undefined8 param_1,undefined8 param_2,int param_3)
+
+{
+  byte bVar1;
+  uint in_r0;
+  
+  *(uint *)(param_3 + 0x8c) = in_r0 | 0x60;
+  bVar1 = DAT_40003ce5;
+  DAT_40003ce5 = bVar1 & 0xdf;
+  DAT_40003e91 = 0xff;
+  *(uint *)(param_3 + 0x94) = *(uint *)(param_3 + 0x94) | 0x10000000;
+  return;
+}
+
+
+
+========== FUN_000ae7e4 @ 000ae7e4  [BCM_OwnerFlash] ==========
+
+void FUN_000ae7e4(undefined8 param_1,undefined8 param_2,int param_3,undefined8 param_4,uint param_5)
+
+{
+  byte bVar1;
+  uint in_r0;
+  
+  *(uint *)(param_3 + 0x94) = in_r0 & 0xefffffff;
+  *(uint *)(param_3 + 0x8c) = param_5 & 0xffffff9f | 0x20;
+  bVar1 = DAT_40003ce5;
+  DAT_40003ce5 = bVar1 | 0x20;
+  DAT_40003e91 = 0xff;
+  return;
+}
+
+
+
+========== FUN_000a8892 @ 000a8892  [BCM_OwnerFlash] ==========
+
+void FUN_000a8892(void)
+
+{
+  byte bVar1;
+  
+  bVar1 = DAT_40003ce5;
+  DAT_40003ce5 = bVar1 | 0x10;
+  bVar1 = DAT_40003c42;
+  DAT_40003c42 = bVar1 & 0xdf;
+  return;
+}
+
+
+no function at 0xB3340 in BCM_OwnerFlash/cflash.bin (unswept block?)
+no function at 0xB331A in BCM_OwnerFlash/cflash.bin (unswept block?)

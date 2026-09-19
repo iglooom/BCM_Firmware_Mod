@@ -1,0 +1,14 @@
+  peek hook        @0x10B764  4B  (guard OK)
+  peek cave        @0x118000  438B  (guard OK)
+  peek->rs chain   @0x1181B2  4B  (guard OK)
+  rs/poke cave     @0x119000  1878B  (guard OK)
+  pad71 hook       @0x042F4C  4B  (guard OK)
+  pad71 cave       @0x11A000  52B  (guard OK)
+
+  sum8 0x7572 -> 0x58CB
+  crc16 block 0x10020 -> 0xDF5C
+  crc16 block 0x10000 -> 0x52E7
+  crc32 file -> 0x062D40BD
+
+WROTE /home/gl/Projects/ford/BCM/Research/work/ign-relay/JV6T-14C094-AD_pad71-ignrelay-bench.VBF 
+  sha256 77f0741d461dd43bed4db228f0cf430a6dca1687983244860728ce9f79abd810

@@ -1,0 +1,40 @@
+WARNING: Final field name in class ghidra.util.charset.CharsetInfo has been mutated reflectively by class com.google.gson.internal.bind.ReflectiveTypeAdapterFactory$2 in unnamed module @28b46423 (file:/opt/ghidra/Ghidra/Framework/Generic/lib/gson-2.13.2.jar)
+WARNING: Use --enable-final-field-mutation=ALL-UNNAMED to avoid a warning
+WARNING: Mutating final fields will be blocked in a future release unless final field mutation is enabled
+=== integrity ===
+  blk 0x010020 crc16 OK
+  blk 0x010000 crc16 OK
+  file crc32 OK
+  sum8 OK
+
+=== diff vs OEM: 7 clusters, 2343 bytes ===
+  file 0x0005BF..0x0005C7 (8B)  header file_checksum
+  file 0x0334FF..0x03350B (12B)  mem 0x042F4C  PE7 hook
+  file 0x0FBD17..0x0FBD1B (4B)  mem 0x10B764  peek hook
+  file 0x1085B3..0x108769 (438B)  mem 0x118000  peek cave
+  file 0x1095B3..0x109D09 (1878B)  mem 0x119000  rs cave
+  file 0x10A5B3..0x10A5E7 (52B)  mem 0x11A000  dual cave
+  file 0x1305B1..0x1305B5 (4B)  mem 0x13FFFE  sum8
+
+=== dual cave (rebuilt image) ===
+  0011a000 e_stwu r1,-0x10(r1)
+  0011a004 e_stw r5,0x8(r1)
+  0011a008 e_lis r5,0x4001
+  0011a00c e_add16i r5,r5,0x1060
+  0011a010 e_lbz r5,0x0(r5)
+  0011a014 se_cmpi r5,0x1
+  0011a016 e_beq cr0,0x0011a026
+  0011a01a se_cmpi r5,0x2
+  0011a01c e_bne cr0,0x0011a028
+  0011a020 se_li r4,0x0
+  0011a022 e_b 0x0011a028
+  0011a026 se_li r4,0x1
+  0011a028 e_lwz r5,0x8(r1)
+  0011a02c e_add16i r1,r1,0x10
+  0011a030 e_b 0x0003b4d2
+PE7 hook 0x042F4C -> e_b 0x0011a000 OK
+PH12 hook 0x042F54 -> e_b 0x0011a000 OK
+cave tail -> e_b 0x0003b4d2 OK (replays HAL)
+
+=== VERDICT: ALL PASS ===
+sha256: 533f634eaa8cada5453d1d8e984120aca842d79f95c535be08e86b920bfaa190

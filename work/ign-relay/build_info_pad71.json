@@ -1,0 +1,10 @@
+{
+ "vbf": "/home/gl/Projects/ford/BCM/Research/work/ign-relay/JV6T-14C094-AD_pad71-ignrelay-bench.VBF",
+ "sha256": "77f0741d461dd43bed4db228f0cf430a6dca1687983244860728ce9f79abd810",
+ "relay_arm": 1073811552,
+ "gpdo": 3287877191,
+ "cave": 1155072,
+ "hook": 274252,
+ "sum8": 22731,
+ "crc32": 103628989
+}

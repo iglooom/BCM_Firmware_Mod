@@ -1,0 +1,10 @@
+WARNING: Final field name in class ghidra.util.charset.CharsetInfo has been mutated reflectively by class com.google.gson.internal.bind.ReflectiveTypeAdapterFactory$2 in unnamed module @28b46423 (file:/opt/ghidra/Ghidra/Framework/Generic/lib/gson-2.13.2.jar)
+WARNING: Use --enable-final-field-mutation=ALL-UNNAMED to avoid a warning
+WARNING: Mutating final fields will be blocked in a future release unless final field mutation is enabled
+IGN starts=374 reachable_unique=1577 depth<=12 computed_sites=105 resolved=60 unresolved=45 target_dests=0
+  unresolved_sites=02333E:023362,050504:050544,0A5CA2:0A5CC2,0BD926:0BD9C4,0CB432:0CB44E,0CB4D2:0CB4EE,0CB5D0:0CB5EC,0CB664:0CB680,0CB704:0CB720,0CB7A4:0CB7C0,0CB936:0CB952,0CBD1C:0CBD3C,0CC124:0CC144,0CC52C:0CC54C,0CC934:0CC954,0CCFE2:0CCFFE,0CD0D4:0CD0F0,0CD1C6:0CD1E2,0CD2B8:0CD2D4,0CD3AA:0CD3C6,0CD53C:0CD558,0CD5DC:0CD5F8,0CD6CE:0CD6EA,0CD7C0:0CD7DC,0CD94C:0CD968,0CDDC6:0CDDE2,0CDF74:0CDF90,0CE18C:0CE1A8,0CE28E:0CE2AA,0CE32E:0CE34A,0CE3CE:0CE3EA,0CE50E:0CE52A,0DBD34:0DBD80,0E11C4:0E123C,0E1E8A:0E1EDE,0E4518:0E4540,0E493A:0E49B2,0E4B3A:0E4B96,0FBB88:0FBBA8,10DEFE:10DF0A,10DF1A:10DF26,10DF36:10DF42,10DF50:10DF5C,10DF6A:10DF76,10DF84:10DF8A
+RS_CB1 starts=10 reachable_unique=14 depth<=12 computed_sites=0 resolved=0 unresolved=0 target_dests=0
+  unresolved_sites=
+RS_C1E starts=30 reachable_unique=50 depth<=12 computed_sites=1 resolved=0 unresolved=1 target_dests=0
+  unresolved_sites=10DF6A:10DF76
+CONTROL computed-call resolution -> PBL_spi_read_reg@0x6F98: PASS sites=['0x000F64', '0x000F82', '0x000FEA', '0x001080', '0x0010A6', '0x0010C8', '0x0010E6']

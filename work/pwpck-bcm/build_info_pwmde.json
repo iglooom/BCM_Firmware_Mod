@@ -1,0 +1,9 @@
+{
+ "vbf": "/home/gl/Projects/ford/BCM/Research/work/pwpck-bcm/JV6T-14C094-AD_pwmde-bench.VBF",
+ "sha256": "0fa03060532a9910d2b3c54331e6ae5ba4e4ab4fc62d193bc61c977ef81507fe",
+ "sum8": 56970,
+ "crc32": 3619722830,
+ "pin_arm": 1073811552,
+ "sup_arm": 1073811553,
+ "pwmde_arm": 1073811554
+}

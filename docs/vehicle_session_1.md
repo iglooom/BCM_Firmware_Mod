@@ -874,3 +874,616 @@ to wave through.
 
 ⇒ **Next on the vehicle:** flash this same build and fire depth 5. Success criterion is the **run
 timers** (§5.1), not `power_mode` (§3 refuted it). The bench cannot answer it.
+
+---
+
+## 12. VEHICLE RESULT — the chain fires, the engine does NOT start (a)
+
+Vehicle module (`ident`: serial `000690014659`, HW `F1DT-14F119-EC`, PBL V014), depth-5 build,
+`accept` ALL PASS before and after. Car locked, PARK, brake set, open air.
+Script `356_vehicle_depth5.py`, bus log `logs/d5_vehicle_bus.log` (40,655 frames).
+
+| | pre-fire | post-fire |
+|---|---|---|
+| code `0x40002DA0` | `00000000` | **`00001808`** — our write landed |
+| gate `0x40009680` | `34007FFF` (bit27 **0**) | **`3C007FFF` / `38007FFF` (bit27 1)** for ~200 ms |
+| run timer `0x40009620` | `00000000` | `00000000` — **no movement** |
+| run timer `0x40009658` | `00000000` | `00000000` — **no movement** |
+| `power_mode` | `0x04` | `0x04` (refuted cell anyway, §3) |
+
+**The chain fired on the vehicle exactly as on the bench** — bit 27 rose within 65 ms of the
+trigger, with no fob press anywhere near it. **No engine start.**
+
+### 12.1 ⚠ The announce read-back is NOT evidence on this vehicle
+
+`0x40003F53` read **`0x9F` both before and after** the fire. On bench #1 it rose `0x00 → 0x9F`, which
+is what made the cleared-bits argument work. Here `0x9F` is the module's **resting** value — real fob
+traffic has already left bits 1 and 2 consumed — so `0xFF → 0x9F` is indistinguishable from "no write
+happened" (rule 8 / the write-side baseline rule). **The proof our write landed is the command code
+`0x0000 → 0x1808`**, which has an unambiguous baseline. Recorded because the tempting read is the
+invalid one.
+
+### 12.2 "No start" is confirmed by an independent channel
+
+The whole bus went **silent for 7.55 s** at t=36.3 and then carried only tester frames — the network
+went to sleep, as expected on a locked car (operator). **A running engine cannot coexist with a
+sleeping network**, so the negative does not rest on the peek instrument at all. The same sleep
+explains the `PeekError: timeout at 0x40009620` that ended the watch: the module slept, it did not
+fault — `accept` was ALL PASS immediately afterwards.
+
+### 12.3 ⇒ The announce is NECESSARY but NOT SUFFICIENT
+
+§11 proved the announce is what makes the consumer act; §12 proves acting is not the same as
+starting. The gap is now precisely bounded: everything up to **bit 27** is reproducible by injection,
+and something downstream of it still refuses.
+
+The leading candidate is already documented — `remote_start.md` §7.1: **`FUN_000ADE12`'s state-8 arm
+requires enum 8 *plus a fob-identity match*** against an ID stored by the **enum-1 (LOCK)** arm. That
+is exactly why the human sequence is *LOCK, then RemoteStart twice*: the LOCK press registers the
+fob, and the identity check is a term depth 5 does not supply. Two further candidates: the outer gate
+`DAT_40002F3C == 3` (§7, value 3 reachable only via the pointer-escape writer), and the **two-press**
+requirement itself.
+
+⚠ Note the asymmetry that makes this tractable: bit 27 is *not* the discriminator (§1), so its rise
+tells us the announce plumbing works and nothing about authorisation. The identity term is where the
+next static work belongs — and unlike the announce, it may not be forgeable without the fob's rolling
+code, in which case the honest answer is that a CAN-only remote start is not achievable on this
+module.
+
+---
+
+## 15. THE STAGE MAP — machine A, and why the engine starves (a)
+
+Delegation `deleg_5bb9eec3`. sa-1 completed; sa-0 (fuel-pump relay driver)
+**failed** on an HTTP 429 rate limit after 65 calls, leaving no report — but
+its nine script logs survive in `logs/41*.out` (~580 KB).
+
+### 15.1 MACHINE A — the sequencer every earlier scan missed
+
+`FUN_000ACCD4`, entered by **fallthrough** from `FUN_000ACCC8` at `0x0ACCC8`.
+It has **zero references** (sweep-split block), which is exactly why
+reference-based scans never found it. Entry proven by byte-adjacency:
+`0x0ACCD0 e_add16i r7,r7,0x2d20` falls through into `0x0ACCD4`.
+
+State = `(0x40009674 >> 2) & 7`, selector proven from
+`e_rlwinm r0,r0,0x1e,0x1d,0x1f` at `0x0ACCD8`.
+
+Machine A owns ignition, the prime dwell, and the real crank.
+
+### 15.2 TWO CORRECTIONS to §14
+
+1. **The "crank arm" at `0x0AEAA6` is a TEARDOWN.** It clears `0x40003CB1 b7`
+   and `0x40003C1E b3` and writes `0x40002F91 = 2` (abort). The genuine crank
+   is `0x40002F91 = 1` at `0x0ACE68` in machine A.
+2. **`0x40003CB0` word `0x80800000` is two cells**, not two bits of one:
+   byte `0x40003CB0 = 0x80` (stage-0 session latch) and byte
+   `0x40003CB1 = 0x80` (stage-3 ignition). A byte-lane misread, the same class
+   of error as the press-counter mistake in §14.
+
+### 15.3 The genuine sequence (abridged)
+
+| # | stage | key cells |
+|---|---|---|
+| 0 | RS session latch | `0x40003CB0 \|= 0x80` — only set site image-wide is `0x0A9490` in `FUN_000A947A` |
+| 1 | announce accepted | edge on `0x40003FF1` idx 2 → `(0x40009678>>9)&3` 1→2, gate bit23 |
+| 2 | machine A arms | `(0x40009674>>2)&7` 0→1→2 |
+| 3 | **IGNITION + relay PAIR** | `0x40003CB1 \|= 0x80` **and** `0x40003C1E \|= 0x08`, written together at `0x0ACDB0`/`0x0ACDBE` |
+| 4 | **PRIME DWELL** | `0x40009624`/`0x40009634` += 10/tick — the window the operator hears |
+| 5 | CRANK | `0x40002F91 = 1` at `0x0ACE68` |
+| 7 | run confirmed | needs `PwPck==8` **and** gate bit23 |
+| 8 | attempt count | `0x4000966C += 1` |
+| 11 | run timer | advances only while `0x4000966C != 0` |
+
+### 15.4 THE KILL CHAIN — why our start starves
+
+```
+run timer advances only while 0x4000966C != 0
+  ← incremented only by stage 8
+  ← stage 8 needs gate bit17
+  ← set only by stage 7
+  ← stage 7 needs gate bit23   (PwPck==8 we DO reach)
+  ← set only by stage 1, the announce edge
+```
+
+We never ran stage 1, so the firmware never believed a remote start was in
+progress and the else-branch zeroed the timer every tick.
+
+**The relay pair explains the starvation directly.** Machine A asserts
+`0x40003CB1 b7` and `0x40003C1E b3` as an inseparable pair at every site in
+the image. Our path set the first and never the second — a relay state the
+firmware itself never produces. **`0x40003C1E` bit 3 is the leading
+fuel-pump-relay candidate** (alternate: `0x40003C26` bit 7, stage 9).
+
+Independent byte check of the load-bearing claim: `0x0A9490 = 34E63CB0` =
+`e_stb r7,0x3CB0(r6)`, displacement literally `0x3CB0`. Confirmed.
+
+### 15.5 What was tried after the stage map, and what happened
+
+**`416_native_entry.py`** — poke the stage-0 latch + stage-1 state directly.
+FAILED: the firmware **reverted** `0x40009678` within ~4 s
+(`0x4A87E4E4 → 0x4A87E2E4`) because that field is re-derived every tick from
+the dirty flag. Gate bit23 likewise self-toggles on a ~4 s cycle. *You cannot
+poke a cell that has a live driver* — the same lesson as `0x40003CB0`.
+What DID stick: the session latch, uncontested for 40 s.
+
+**`417_combo.py`** — session latch (poke) + announce edge (cave, DID `0xDE5C`).
+The edge was **delivered and consumed**: `0x40003FF1` read back `0xDF`
+(bit `0x20` test-and-cleared by index 2), rke code `0x1818` present, latch
+held 45 s. But gate bit23 never rose and machine A never left state 2.
+
+Hypothesis, untested: stage 1 requires `(0x40009678>>9)&3 == 1` *at the moment
+the edge arrives*, and that field self-toggles ~4 s. A single one-shot edge has
+roughly even odds of landing on the wrong phase. Firing repeatedly would test
+this — prediction: gate bit23 rises.
+
+### 15.6 sa-0: instruments failed their own controls
+
+Three of sa-0's control arms FAILED and it correctly declared them
+INCONCLUSIVE rather than reporting through a broken instrument:
+
+```
+410.out  CAN0 window by raw sweep          FAIL
+412.out  pad writes 16, expected 17        FAIL
+415.out  known e_add16i control absent     FAIL
+```
+
+Those were the arms that would have identified the relay driver, so the
+**fuel-pump relay mechanism remains unresolved**.
+
+What survived with a PASSING control (`417.out`, 35/35 branch sites):
+`0x40003D14` is written through escaped pointers from at least five functions
+(`FUN_000F2764`, `FUN_000EEFE4`, `FUN_000B7BB0`, `FUN_000B7B40`, plus unswept
+`0x0530CA`), ancestry reaching `APP_feature_init@0625FC`, in `|= 0x80` patterns
+gated on `DAT_40006415`. `0x40003D14` also moved in the real fob start
+(`08000000 → 88800000`). Suggestive, not established.
+
+### 15.7 The 21.60 s PCM-power window
+
+> ⚠ **The "timing table" reading below is REFUTED — see §15.10.** The six
+> misaligned hits are byte pairs straddling adjacent VLE instructions, not
+> table entries. The 21.60 s measurement itself stands.
+
+Every front-door opening powers the PCM for **exactly 21.60 s** — eight
+intervals across four captures, identical to the centisecond, so a firmware
+timeout rather than anything analog. `21600` appears only **7 times** in the
+whole 1.4 MB image; six are misaligned (not instruction immediates) and sit in
+`0x0AAxxx–0x0B0xxx` amid other 16-bit values (`0x1054`, `0x0754`, `0x20D8`) —
+the shape of a **timing table** beside the remote-start code. Lead, not a
+finding: the region has not been disassembled.
+
+### 15.8 Instrument lessons from this session
+
+- **An audible observable can be unavailable.** Four door-prime captures were
+  filed as null because no pump was heard. The operator then established that
+  the BCM only POWERS the pump module; the PCM decides whether to prime. Those
+  four runs had captured the BCM acting correctly all along. The right proxy
+  was on the wire: `0x280` presence.
+- **Count correlation is not timestamp correlation.** `414` scored
+  `0x40003CE4` and `0x40003D04` as matching PCM power (1 cluster vs 1
+  interval). `415`, with 6 real edges and per-sample timestamps, gave
+  `hits=0, strays=6, missed=6` for both. **Refuted.** With n=1 any cell that
+  changes once "matches".
+- **A false-positive banner fired on a baseline value.** `405` credited a
+  crank whenever `0x40004005 == 0xFF` — that cell reads `0xFF` at idle. Same
+  tautology as depth 4.
+- **An inverted test.** `405` treated `0x40002F91 == 1` as the crank output;
+  it is an input precondition. The output is `== 2`. A real crank would have
+  printed REFUSING.
+- **Running an interactive script in the background.** `407` used `input()`;
+  backgrounded, it hit EOFError and swept an idle car. Those idle values were
+  then reported as a running-engine reference. Bus log showed zero `0x280` —
+  no start had occurred. Retracted.
+- **Five "blockers" were pre-satisfied at idle**: depth-4 sub-state, the outer
+  gate `0x40002F3C`, the fob-identity slot bytes, `DAT_40002E51 = 0x3F`, and
+  gate bit 20. A guard already true at rest looks identical on paper to one
+  that refuses. Baseline first, always.
+
+### 15.9 Status
+
+**Achieved:** the engine genuinely starts from firmware injection —
+operator-confirmed, dash shows "remote start", PATS passes with a real
+challenge on `0x150` d3..d7 and the PCM powering up and transmitting `0x280`.
+
+**Not achieved:** prime-before-crank, and sustained running. The engine fires
+on residual rail pressure and starves in 1–2 s.
+
+**Blocking:** machine A will not leave state 2. Its documented stage-2 guard
+(`DAT_000081F3 == 2`) is a ROM build constant, already satisfied — so the real
+trigger is unresolved.
+
+---
+
+### 15.10 THE CALIBRATION BLOCK — found in flash, vehicle-confirmed (a)
+
+Delegation `deleg_d23b8281`.
+
+**My "timing table" hypothesis (§15.7) is REFUTED**, cleanly and with a passing
+control. All six misaligned `0x5460` hits are byte pairs straddling adjacent
+VLE instructions — `se_stw`/`e_lwz` with displacement `0x54` ends in byte
+`0x54`, and `se_bclri`/`se_bseti` begins with `0x60`/`0x64`/`0x65`, so `54 60`
+recurs structurally. No stride, no records, no data block. The one aligned hit
+`0x11266C` is inside `e_add16i r26,r26,0x5460` building the RAM **pointer**
+`0x40005460` — an address low-half, not a duration.
+
+**But the calibration source WAS found**, which is the bigger prize.
+
+An **NVM descriptor table at `0x01B7CC`**, 28 records × 16 bytes:
+
+```
+[+0x00] RAM working copy   [+0x04] RAM shadow
+[+0x08] FLASH default src  [+0x0C] length
+```
+
+Record #13 at `0x01B89C`, verified byte-for-byte from the image:
+
+```
+40001E60 400059C0 000120F4 00000020
+```
+
+So the remote-start calibration `0x40001E60`+0x20 is copied at startup from
+**flash `0x000120F4`** by `FUN_000503CC` (loop over 28 records → memcpy
+`FUN_0010DB0C`), with per-block commit `FUN_0005049C` (block id `0x0D` = 13).
+
+Block contents: `C003003C001400003C0300320875031000C80000000000C9001E070000010000`
+
+| offset | cell | raw | ×mult | duration | stage |
+|---|---|---|---|---|---|
+| +0x04 | `0x40001E64` | 20 | ×1000 | **20.00 s** | top dwell → `0x40009618` |
+| +0x0A | `0x40001E6A` | 50 | ×10 | **0.50 s** | prime dwell B → `0x40009608` |
+| +0x10 | `0x40001E70` | 200 | ×10 | **2.00 s** | prime dwell A → `0x400095F8` |
+| +0x16 | `0x40001E76` | 201 | ×10 | **2.01 s** | crank window → `0x40009664` |
+
+**Control PASSES against the vehicle**: the flash default predicts a 2010 ms
+crank window, and the vehicle measured `0x40009664 = 0x07DA = 2010 ms` exactly.
+
+⚠ **My verification error, recorded**: I first read these as single BYTES and
+got `flash[+0x16] = 0`, and briefly concluded sa-0 was wrong. The firmware
+reads them as **big-endian halfwords** — `0x00C9` = 201. Re-reading as
+halfwords makes three independent identities land exactly (20→20000,
+200→2000, 201→2010). The subagent was right; my instrument was one byte wide.
+Note the opcode-width check I attempted was inconclusive (my VLE opcode table
+was incomplete); the numeric agreement is what carries this.
+
+**So prime dwell A = 2.00 s** — matching the operator's "1–2 s of pump priming"
+observation directly. That is the stage our injection skips.
+
+### 15.11 The 21.60 s timeout — clean negative
+
+**Nothing in the application image computes 21600 ms.** Five instruments, each
+with a control covering the same code range and addressing form, **all controls
+PASSED, all returned zero**: bidirectional timer-idiom sweep over task periods
+1–1000 ms (control: the documented 50 ms RKE debounce at `0x0AE952`); every
+byte/halfword of all 28 NVM default blocks × every multiplier used image-wide;
+`e_mulli` and `se_mullw`/`mullw` product enumerators (controls: the three
+identities above); and a scalar enumerator over all 346,049 instructions.
+
+Leading unproven candidate: `0x40009660 = DAT_400058DC * 10` at `0x0AC45E`,
+which would be exactly 21600 ms **if** `DAT_400058DC == 2160`. That cell has
+**no writer anywhere in `0x10000–0x140000`** and is not covered by the NVM
+descriptor table, so its value cannot be established statically — it may come
+from the PBL below `0xC000`, from DFlash restore, or via a `CALLOTHER`-style
+access these scans cannot see.
+
+**Cheap next test: read `0x400058DC` on the vehicle.** If it is 2160 the
+question is answered; otherwise the 21.6 s timeout lives outside the BCM
+application image. Note also that nothing links the door-open trigger to
+`0x40009660` — that association is assumed, not established.
+
+### 15.12 21.60 s — candidate REFUTED on the vehicle, question closed for the BCM app
+
+Vehicle read: **`DAT_400058DC = 6`**, not 2160.
+
+```
+DAT_400058DC          = 6
+predicted 0x40009660  = 6 × 10 = 60
+ACTUAL    0x40009660  = 60          ✓
+```
+
+The arithmetic sa-0 identified is **correct** — `0x40009660 = DAT_400058DC*10`
+at `0x0AC45E` — but it yields a **60 ms** limit, not 21.6 s. The instrument was
+right; the candidate value was wrong.
+
+Combined with sa-0's five all-controls-passing negatives, the conclusion is now
+solid: **the 21.60 s window is not computed anywhere in the BCM application
+image.** Remaining possibilities, in rough order of likelihood:
+
+1. **It is the PCM's own timer, not the BCM's.** We inferred "the BCM powers
+   the PCM for 21.6 s" from `0x280` frame presence — but that only measures
+   *when the PCM transmits*. If the PCM stays awake for a fixed period after a
+   wake event and powers itself down, the constant lives in PCM firmware and no
+   amount of BCM analysis will ever find it. ⚠ This reading fits every
+   observation we have and was not distinguished by any test performed.
+2. The PBL below `0xC000`, outside every scan run so far.
+3. A DFlash/EEPROM value not covered by the 28-record descriptor table.
+
+To distinguish (1) from (2)/(3): find a BCM-side output that changes state at
+the 21.6 s boundary. If nothing in BCM RAM moves when `0x280` stops, the
+timeout is the PCM's.
+
+---
+
+### 15.13 PHASE HYPOTHESIS REFUTED — and the "toggle" was my own poke (a)
+
+`418_phase_test.py`, with the control running BEFORE the stimulus.
+
+**Control A (8 s, no edges):** `(0x40009678>>9)&3` = `[1]` — it does **not**
+toggle. It sits stable at `1`, which is exactly the value stage 1 requires.
+
+**Where the "~4 s toggle" came from:** in `416` I watched the whole word
+alternate `0x4A87E2E4 ↔ 0x4A87E4E4` and read it as a self-toggling field. It
+was **my own poke fighting the firmware** — I wrote field=2, the firmware drove
+it back to 1, repeatedly. An artifact of the instrument, not a property of the
+system. With no poke, the field is stable.
+
+**The test result:**
+
+```
+14 edges fired, 14 consumed  (0x40003FF1 = 0xDF every time)
+field (0x40009678>>9)&3 = 1  throughout
+gate bit23              = 0  never rose
+machine A               = 2  never moved
+```
+
+So: the announce edge is delivered and consumed reliably, the documented
+stage-1 precondition is **already satisfied**, and stage 1 still refuses.
+The blocker is neither phase nor that field — it is something else in the
+stage-1 arm (`0x0AE8F0`–`0x0AE958`) that sa-1 did not fully resolve.
+
+**Six pre-satisfied "blockers" this session** (depth-4 sub-state, outer gate
+`0x40002F3C`, fob-identity slot bytes, `DAT_40002E51`, gate bit 20, and now the
+`0x40009678` field), plus **two "dynamics" that were my own instrument** (the
+140 ms code lifetime, and this toggle). The recurring failure mode is testing a
+hypothesis without first baselining what the system does when left alone.
+
+**Next step is a decompile, not another poke:** read `0x0AE8F0`–`0x0AE958`
+instruction by instruction and enumerate every condition between the
+`VOL_test_and_clear_dirty(&DAT_40003FF1, 2)` call and the write of gate bit23.
+
+---
+
+## 14. RFA SEQUENCE INJECTION — mechanically proven, still refused (a)
+
+Build `9aff2177…` adds a third cave at `0x11A100`, hooked at `0x0628FC`
+(the per-tick `e_bl` to `APP_rs_announce_consumer`, OEM `7804C5CB`).  While
+armed by DID `0xDE5C` it synthesises a command arrival every tick:
+`0x40003F53=0xFF`, `0x40002DA2=0x1818`, `0x40003FF1=0xFF`.
+
+`0x1818` not `0x1808`: the test at `0x0ADAFE` is `se_btsti r6,0x1b` → mask
+`0x10`, which every earlier depth failed.
+
+### 14.1 Tick rate — the 60-tick budget lasted 0.60 s
+
+Measured 100 ticks/s (30 transitions, 2 ticks per 20 ms sample).  The first
+live run therefore released the injection long before any firmware timer could
+advance.  Fixed without a reflash: each `0xDE5C` re-arms to 60, so re-arming
+at 10 Hz holds it indefinitely (`405_hold_sequence.py`).  Held runs show
+`armed=1 ticks=48` sustained across a 3 s press.
+
+### 14.2 THE ANNOUNCE IS CONSUMED — the injection is not the problem
+
+Read-back of `0x40003F53` while armed gives **`0xDF` and `0x9F`**, never
+`0xFF`.  `0xFF & ~0x20 = 0xDF` is Volcano index **2** — the remote-start
+consumer at `0x0AEEDA` — test-and-cleared.  `0x9F` adds index 1.
+
+So the firmware really is reading our synthesised arrival, every tick, through
+its own `VOL_test_and_clear_dirty` path.  The mechanism works end to end.
+
+### 14.3 What still refuses
+
+Unmoved across held 2×3 s sequences, locked and unlocked:
+press counter `0x4000966C`, fob-id verdict `0x40002F7A`, `0x40003CB0` bit 7,
+START REQUEST `0x40002F91`, both run timers.  Locking the car changed nothing.
+
+`0x150` payload stays `9F A1 50 00 00 00 00 00` — **d3..d7 all zero**, so the
+PATS challenge is never composed.
+
+### 14.4 ⚠ The PCM observable is worthless right now
+
+`0x280` appears **zero times** in the captures: the PCM is not transmitting,
+because it is not powered.  `0x40002F5A` reading `0x01` is therefore a stale
+decoded cell, not a live powertrain answer.  Any future run must verify
+`0x280` is present before treating `0x40002F5A` as evidence.
+
+Conclusion: the consumer runs and *rejects*.  The refusal is inside the
+remote-start state machine's own acceptance logic, not in the delivery path.
+
+---
+
+### 14.5 THE COUNTER SELF-DEFEAT — our own cave was the blocker (a)
+
+`FUN_000AE8DC` state 2:
+
+```c
+if (test_and_clear(0x40003FF1) == 1)  counter = 0;    // 0x40009674 byte1
+else                                  counter += 10;  // limit 0x32
+```
+
+The cave wrote `0x40003FF1 = 0xFF` **every tick**, so the flag was always
+dirty, the test always returned 1, and the counter was reset every tick.
+Holding the injection harder suppressed it harder.
+
+Vehicle proof, both directions:
+
+| condition | counters observed |
+|---|---|
+| armed continuously (pre-fix) | `[0]` — pinned |
+| arm once then stop (pre-fix) | `0, 10, 20, 30` |
+| armed continuously (post-fix) | `[0,10,20,30,40,50]` — **reaches 0x32** |
+
+Fix: assert the second announce only on the FIRST tick of an arming
+(`ticks == 0x3C`), leaving intervening ticks clean.  Build
+`8db67da28d0847d45b393aa261cd9e0400fde834e12fefac133bb7be1f28f53a`.
+
+Same class as `336`: for edge-triggered logic, continuous assertion is
+suppression, not strength.
+
+### 14.6 Where it now stops — gate bit 20
+
+> ⚠ **RETRACTED by §15.** The arm analysed below (`0x0AEAA6`–`0x0AEB0C`) is a
+> **teardown**, not the crank: it CLEARS both relay bits and writes
+> `0x40002F91 = 2` (an abort code). The real crank is `0x40002F91 = 1` at
+> `0x0ACE68` inside `FUN_000ACCD4` ("machine A"), a function with zero
+> references that every scan up to this point missed. Gate bit 20 is dormant
+> at idle AND during a genuine start, so it was never the blocker either.
+> The analysis below is kept for the record; do not act on it.
+
+Both state machines sit in **state 2** (`0x40009678>>29` and
+`0x4000967C>>24&3`).  The crank arm needs all of:
+
+| condition | live | verdict |
+|---|---|---|
+| gate bit 20 (`0x100000`) | 0 | **BLOCKS** |
+| `0x40002E3F < 6` | 0 | satisfied |
+| `0x40003CB1` b7 **or** `0x40003C1E` b3 | 0 / 0 | **BLOCKS** |
+
+Bit 20 is set when the state-1 timer `0x40009654` reaches limit
+`0x40009618 = 0x4E20` (20000).  The timer reads **0** and never advances,
+because the top-level machine is parked in state 2, not state 1 — and state 2
+only returns to state 1 when `0x40002F91 == 1`, which is itself an input we
+have not satisfied.
+
+### 14.7 ⚠ TWO INSTRUMENT DEFECTS FOUND THIS RUN
+
+1. **Inverted crank test.** `405` tested `0x40002F91 == 1` as "START REQUEST".
+   From the full decompile, `== 1` is an INPUT precondition; the crank OUTPUT
+   is `== 2`.  A real crank would have been reported as REFUSING.
+
+2. **False-positive banner.** The fixed version credited a crank on
+   `0x40004005 == 0xFF` — but that cell reads `0xFF` **in the baseline**, so
+   the banner fired on a run where nothing happened.  Identical to the depth-4
+   tautology.  Now only a transition counts, and `F91 == 2` is authoritative.
+
+Also: `405`'s 18-cell sample loop is too slow to observe the counter reliably
+(showed `1 distinct` while a single-cell poll saw `[0,10,40]`).  Sampling rate
+is part of the instrument.
+
+---
+
+### 14.8 ★ FIRST ENGINE START — the full native chain ran (a)
+
+> ⚠ **Partially superseded by §15.** The start is real and stands. But the
+> mechanism described here is wrong in two ways: `0x40003CB0 = 0x80800000` is
+> byte `0x40003CB0` = `0x80` (session latch) PLUS byte `0x40003CB1` = `0x80`
+> (ignition) — two different cells, not bit7+bit6 of one. And the firmware
+> clearing `CB1 b7` was the **teardown** arm running, not the crank arm.
+
+Operator, live: *"yeees it start momentarliy and the stops"*.
+
+Sequence that produced it, all by poke, no reflash:
+
+```
+poke 0x40003CB1 |= 0x80     (CB1 b7 -- keeps state 3 from falling through)
+poke 0x40002F91  = 1        (state 2 -> state 1, starts the 20000 timer)
+```
+
+**Wire evidence — both channels changed state for the first time:**
+
+| observable | before | during |
+|---|---|---|
+| `0x150` d3..d7 | `00 00 00 00 00` | **`E7 E8 CE 5A ED`** |
+| `0x280` frames | **0** | **600** |
+| `0x40002F5A` (PCM status, HS 0x280 d4 & 0xF) | `0x01` (stale) | **`9`** |
+
+`0x150` d3..d7 non-zero means the BCM composed a **genuine PATS challenge
+from its own secret** — the thing no amount of RAM forging could fake.
+`0x280` appearing at all means the **PCM was powered**, i.e. the BCM really
+did assert ignition. This closes the operator's original objection: the BCM
+turns ignition on first, then the PATS exchange becomes possible.
+
+**Firmware-side signature of the crank arm** (`0x0AEB04` block):
+we set `CB1 b7`; the *firmware* cleared it (`1 -> 0`), together with
+`F91 1 -> 0`. That clear is executed only inside the crank arm:
+
+```c
+DAT_40003CB1 = bVar3 & 0x7f;   // <- firmware cleared our bit
+DAT_40003C1E = bVar3 & 0xf7;
+DAT_40002F91 = 2;
+DAT_40004005 = 0xff;
+APP_rs_gate_word |= 0x8000;
+FUN_000ACB92();
+```
+
+### 14.9 ⚠ The instrument said "no crank" while the engine was running
+
+`405`/the poke script reported **"F91 never reached 2 -- no crank commanded"**
+at the exact moment the engine physically started. `F91 = 2` is transient —
+written and then reset within one sampling gap — so a polled read of the
+*output value* is the wrong observable.
+
+Use instead, all latched or persistent:
+- `0x150` d3..d7 becoming non-zero (PATS challenge composed)
+- `0x280` appearing on the bus (PCM powered)
+- firmware **clearing** `CB1 b7` after we set it (crank arm executed)
+
+Operator observation outranked the instrument. Had the engine not been
+audible, this run would have been filed as another failure.
+
+### 14.10 Open: it does not stay running
+
+Run timers `0x40009620` / `0x40009658` are still `0`, and the machine settles
+back to top=2 / inner=2. The start is not being maintained — the next
+question is what sustains the run phase, not what triggers it.
+
+---
+
+## 13. POKE SERVICE + GUARD SWEEP — five arms, no start (a)
+
+The operator's proposal ("scatter triggers and test one at a time — reflashing is cheap") was
+implemented as a **general write service** instead of fixed triggers: one flash, then any RAM cell
+writable in ~25 ms. Scripts `380` (DID probe), `381` (host lib + acceptance), `382` (sweep).
+
+⚠ **The safety framing in §12 was overstated and is corrected here.** The PCM owns fuelling, spark
+and cranking, so no BCM RAM write can make the engine misbehave — the worst case is a refused start.
+The real exposure is **persistence**, not safety: the DID-write region commits config to DFlash and
+this BCM is the PATS master. Two guards implement that distinction: the **cave** refuses any address
+outside SRAM `[0x40000000, 0x40018000)` (answering `0xDEBB`), and the **host** blocks the
+config cluster `0x40001DA0–0x40001EC0` unless `allow_config=True`.
+
+Acceptance (`381 accept`, read-back via **peek** — an independent service, so poke cannot confirm
+itself): all three widths with a distinct value each, the range guard refusing a flash address, and
+**flash verified unchanged** afterwards. ALL PASS.
+
+### 13.1 Result: the outer gate `DAT_40002F3C` is ALREADY 3 — it was never the blocker
+
+| arm | writes | bit 27 | run timers |
+|---|---|---|---|
+| A | announce + code | 4 samples | no movement |
+| B | outer=3, then announce + code | 4 samples | no movement |
+| C | outer=3 alone | **0 samples** | no movement |
+| D | announce + code **twice**, 400 ms apart | 4 samples | no movement |
+| E | outer=3 + arm flag + announce + code | 4 samples | no movement |
+
+**Arm B's baseline — taken before it wrote anything — read `0x40002F3C = 03`.** Arm C's did too.
+The cell is at 3 *at rest* on this vehicle, so:
+
+- **"Is value 3 reachable?" is settled empirically: yes**, it is the resting value. The
+  pointer-escape writer analysis was right, and `313`'s "writers store 4 and 5, never 3" was a lower
+  bound exactly as flagged.
+- **Arms A and B are the same experiment.** B's extra write was a no-op that reads back as success —
+  the write-side baseline trap again. Only printing the baseline stopped this being written up as
+  "we applied the outer gate and it still refused".
+- **Arm C proves the gate does nothing alone**: 0 bit-27 samples without the announce.
+
+### 13.2 The two-press hypothesis is not supported
+
+Arm D delivered the announce+code pair twice, 400 ms apart — the closest RAM-level analogue of the
+operator's *RemoteStart ×2*. Identical outcome to a single delivery. Not conclusive (a real second
+press may carry more than a repeated code), but it removes the simplest version of the hypothesis.
+
+### 13.3 Instrument notes
+
+- **A locked car sleeps.** The first sweep lost arms D and E to a 13 s bus silence. `382` now sends
+  TesterPresent between samples and, critically, **returns INCONCLUSIVE on a peek timeout rather
+  than recording "no movement"** — a sleeping module would otherwise manufacture a clean negative.
+- The first poke build was broken by the rule-35 trap: the stock DID handler **loops over DID
+  pairs**, and the cave did not advance the parse index past poke's 4 argument bytes, so they were
+  parsed as bogus DIDs → `NRC 0x31`. Depths were unaffected (3-byte requests). Fixed with an
+  `ARGSKIP` flag. The NRC identified the mechanism; a bare "no response" would not have.
+- The blank-cave gate was scoped to `0x400` while the cave had grown to 1326 bytes — **302 bytes
+  written without being proven free padding.** Widened to `0x800`. Third instance of a stale
+  hardcoded length shortening a check instead of failing it.
+
+⇒ **Everything we can currently name is satisfied, and the engine still does not start.** The
+refusing term is not among these cells. The two delegated analyses — the fob-identity term in
+`FUN_000ADE12`, and a backwards trace from the crank output — are now the critical path, and the
+poke service makes whatever they name testable in seconds.

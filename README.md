@@ -39,6 +39,12 @@ The technical work focuses on its role as a **CAN gateway** between HS-CAN (500k
 - ✅ **Shipped modification `rke-lock`** (on-vehicle proven): lets the remote key **lock the car with
   the ignition ON** (stock BCM blocks it), gated on **key-outside**. TX-mailbox injection on MS-CAN
   `0x3A`, layered into the same caves as acc-fix → **one combined VBF**. **§5.5**, `docs/rke-lock.md`.
+- ✅ **Pseudo-RS retained-run firmware** (core behavior on-vehicle proven): converts a key-running
+  engine into an indefinite retained-run presentation after physical LOCK, keeps the SCL supervisor
+  in its OEM running/unlocked mode, and supports push-button handover without stopping the engine.
+  The clean final image removes all diagnostic telemetry and does not include ACC-FIX. A separately
+  named combined pseudo-RS + ACC-FIX image is in `work/run-takeover-pseudo-rs-acc-fix/`. See
+  `docs/pseudo-rs-retained-run.md`.
 - ✅ **Bench tool `peek`** (hardware proven): **arbitrary memory read over UDS** while the app runs —
   `22 DE AD <addr32>` → 4 bytes from any CFlash/SRAM address, default session, no JTAG. One hook +
   438-byte cave riding the app's own UDS message objects. Retires the "we cannot see this cell

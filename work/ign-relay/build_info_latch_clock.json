@@ -1,0 +1,16 @@
+{
+ "vbf": "/home/gl/Projects/ford/BCM/Research/work/ign-relay/JV6T-14C094-AD_latch-clock-bench.VBF",
+ "sha256": "3927ec720b1e5742cab78370b4728365ac882f1f9fd1602d19c4d3545ed06e41",
+ "sum8": 59384,
+ "crc32": 3971771308,
+ "command": 1073811712,
+ "step": 1073811713,
+ "ack": 1073811714,
+ "commands": {
+  "0": "idle/re-arm",
+  "1": "PG11=0 PC3=0",
+  "2": "PG11=1 PC3=0",
+  "3": "PG11=0 PC3=1",
+  "4": "PG11=1 PC3=1"
+ }
+}

@@ -1,0 +1,28 @@
+WARNING: Final field name in class ghidra.util.charset.CharsetInfo has been mutated reflectively by class com.google.gson.internal.bind.ReflectiveTypeAdapterFactory$2 in unnamed module @28b46423 (file:/opt/ghidra/Ghidra/Framework/Generic/lib/gson-2.13.2.jar)
+WARNING: Use --enable-final-field-mutation=ALL-UNNAMED to avoid a warning
+WARNING: Mutating final fields will be blocked in a future release unless final field mutation is enabled
+
+========== APP_did_did_DD88_read @ 000e1e42  [BCM_OwnerFlash] ==========
+
+/* Reader for diagnostic identifier 0xDD88 (index 221 in APP_did_identifier_array).
+   Reached via APP_did_dispatch_switch. */
+
+undefined8 APP_did_did_DD88_read(undefined1 *param_1,undefined8 param_2)
+
+{
+  undefined4 uVar1;
+  undefined1 local_10;
+  undefined1 uStack_f;
+  undefined1 uStack_e;
+  
+  uVar1 = DAT_40003a98;
+  local_10 = (undefined1)((uint)uVar1 >> 0x18);
+  *param_1 = local_10;
+  uStack_f = (undefined1)((uint)uVar1 >> 0x10);
+  param_1[1] = uStack_f;
+  uStack_e = (undefined1)((uint)uVar1 >> 8);
+  param_1[2] = uStack_e;
+  return param_2;
+}
+
+

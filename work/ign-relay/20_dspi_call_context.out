@@ -1,0 +1,578 @@
+WARNING: Final field name in class ghidra.util.charset.CharsetInfo has been mutated reflectively by class com.google.gson.internal.bind.ReflectiveTypeAdapterFactory$2 in unnamed module @28b46423 (file:/opt/ghidra/Ghidra/Framework/Generic/lib/gson-2.13.2.jar)
+WARNING: Use --enable-final-field-mutation=ALL-UNNAMED to avoid a warning
+WARNING: Mutating final fields will be blocked in a future release unless final field mutation is enabled
+# TRUE DSPI ENTRY CALLERS
+PBL_DSPI1_PCS0_xfer 0x006F70 PBL_pad_pulse@0x006F70
+  call=0x006E2C type=UNCONDITIONAL_CALL from=PBL_pads_bootmode@0x006E00
+  call=0x007776 type=UNCONDITIONAL_CALL from=PBL_hook_G_reentry_filter@0x00773C
+  call=0x0075AE type=UNCONDITIONAL_CALL from=FUN_000075a2@0x0075A2
+  call=0x006F04 type=UNCONDITIONAL_CALL from=FUN_00006ef6@0x006EF6
+  call=0x006F0C type=UNCONDITIONAL_CALL from=FUN_00006ef6@0x006EF6
+  call=0x006F14 type=UNCONDITIONAL_CALL from=FUN_00006ef6@0x006EF6
+  call=0x006F44 type=UNCONDITIONAL_CALL from=FUN_00006ef6@0x006EF6
+  call=0x006F4A type=UNCONDITIONAL_CALL from=FUN_00006ef6@0x006EF6
+  call=0x006F52 type=UNCONDITIONAL_CALL from=FUN_00006ef6@0x006EF6
+  call=0x006F5A type=UNCONDITIONAL_CALL from=FUN_00006ef6@0x006EF6
+  call=0x006F62 type=UNCONDITIONAL_CALL from=FUN_00006ef6@0x006EF6
+PBL_DSPI1_read 0x006F98 PBL_spi_read_reg@0x006F98
+  call=0x0010E6 type=COMPUTED_CALL from=FUN_0000103a@0x00103A
+  call=0x0010C8 type=COMPUTED_CALL from=FUN_0000103a@0x00103A
+  call=0x0010A6 type=COMPUTED_CALL from=FUN_0000103a@0x00103A
+  call=0x001080 type=COMPUTED_CALL from=FUN_0000103a@0x00103A
+  call=0x000FEA type=COMPUTED_CALL from=FUN_00000fae@0x000FAE
+  call=0x000F82 type=COMPUTED_CALL from=FUN_00000f22@0x000F22
+  call=0x000F64 type=COMPUTED_CALL from=FUN_00000f22@0x000F22
+PBL_DSPI0_SBC_cfg 0x006FCC PBL_transceiver_config@0x006FCC
+  call=0x006E36 type=UNCONDITIONAL_CALL from=PBL_pads_bootmode@0x006E00
+APP_DSPI1_PCS0_xfer 0x110EC8 FUN_00110ec8@0x110EC8
+  call=0x111522 type=UNCONDITIONAL_CALL from=FUN_0011144e@0x11144E
+  call=0x110FBE type=UNCONDITIONAL_CALL from=FUN_00110f9c@0x110F9C
+APP_DSPI1_PCS2_seq 0x1112CA FUN_001112ca@0x1112CA
+  call=0x1115D0 type=UNCONDITIONAL_CALL from=FUN_0011144e@0x11144E
+
+# TARGET READER -> TRUE DSPI PATHS depth<=12
+rows=0 computed_call_holes_in_reachable_functions=99
+
+# CONTEXT DECOMPILES
+
+## FUN_00000f22@0x000F22
+
+byte FUN_00000f22(void)
+
+{
+  byte local_8;
+  undefined1 auStack_7 [7];
+  
+  local_8 = 0;
+  if (DAT_00006c68 == 0x50424c45) {
+    (*(code *)((uint)PTR_PBL_pad_PD14_low_00006c6c & 0xfffffffe))();
+  }
+  if (DAT_00006c60 == 0x50424c44) {
+    (*(code *)((uint)PTR_PBL_spi_read_reg_00006c64 & 0xfffffffe))(5,auStack_7);
+  }
+  if (DAT_00006c60 == 0x50424c44) {
+    (*(code *)((uint)PTR_PBL_spi_read_reg_00006c64 & 0xfffffffe))(0xff,&local_8);
+  }
+  if (DAT_00006c70 == 0x50424c46) {
+    (*(code *)((uint)PTR_PBL_pad_PD14_high_00006c74 & 0xfffffffe))();
+  }
+  return local_8 & 1;
+}
+
+
+
+## FUN_00000fae@0x000FAE
+
+void FUN_00000fae(void)
+
+{
+  undefined1 auStack_8 [8];
+  
+  if (DAT_00006c68 == 0x50424c45) {
+    (*(code *)((uint)PTR_PBL_pad_PD14_low_00006c6c & 0xfffffffe))();
+  }
+  if (DAT_00006c60 == 0x50424c44) {
+    (*(code *)((uint)PTR_PBL_spi_read_reg_00006c64 & 0xfffffffe))(4,auStack_8);
+  }
+  if (DAT_00006c70 == 0x50424c46) {
+    (*(code *)((uint)PTR_PBL_pad_PD14_high_00006c74 & 0xfffffffe))();
+  }
+  return;
+}
+
+
+
+## FUN_0000103a@0x00103A
+
+undefined1 FUN_0000103a(uint param_1)
+
+{
+  undefined1 local_8;
+  undefined1 uStack_7;
+  undefined1 uStack_6;
+  undefined1 auStack_5 [5];
+  
+  local_8 = 0;
+  if (DAT_00006c68 == 0x50424c45) {
+    (*(code *)((uint)PTR_PBL_pad_PD14_low_00006c6c & 0xfffffffe))();
+  }
+  if (DAT_00006c60 == 0x50424c44) {
+    (*(code *)((uint)PTR_PBL_spi_read_reg_00006c64 & 0xfffffffe))(3,&uStack_7);
+  }
+  if (DAT_00006c60 == 0x50424c44) {
+    (*(code *)((uint)PTR_PBL_spi_read_reg_00006c64 & 0xfffffffe))((char)(param_1 >> 8),&uStack_6);
+  }
+  if (DAT_00006c60 == 0x50424c44) {
+    (*(code *)((uint)PTR_PBL_spi_read_reg_00006c64 & 0xfffffffe))(param_1 & 0xff,auStack_5);
+  }
+  if (DAT_00006c60 == 0x50424c44) {
+    (*(code *)((uint)PTR_PBL_spi_read_reg_00006c64 & 0xfffffffe))(0xff,&local_8);
+  }
+  if (DAT_00006c70 == 0x50424c46) {
+    (*(code *)((uint)PTR_PBL_pad_PD14_high_00006c74 & 0xfffffffe))();
+  }
+  return local_8;
+}
+
+
+
+## PBL_pads_bootmode@0x006E00
+
+/* 'PBL1' hook: drives the boot/transceiver pads.
+     GPDO[107] PG11 <- 1 ; GPDO[34] PC2 <- 1 ; 20x PBL_pad_pulse(0x2E50)
+     then PBL_transceiver_config(); GPDO[145] PJ1 <- 1;
+     GPDO[133] PI5 <- 1 ; GPDO[34] PC2 <- 0.
+   PG11/PC2/PJ1/PI5 are the UJA1078 SBC control lines (EN/INH/WAKE/STB). */
+
+void PBL_pads_bootmode(void)
+
+{
+  uint uVar1;
+  
+  SIUL_GPDO_PG11 = 1;
+  SIUL_GPDO_PC2 = 1;
+  uVar1 = 0;
+  do {
+    PBL_pad_pulse(0x2e50);
+    uVar1 = uVar1 + 1;
+  } while (uVar1 < 0x14);
+  PBL_transceiver_config();
+  SIUL_GPDO_PJ1 = 1;
+  SIUL_GPDO_PI5 = 1;
+  SIUL_GPDO_PC2 = 0;
+  return;
+}
+
+
+
+## FUN_00006ef6@0x006EF6
+
+void FUN_00006ef6(void)
+
+{
+  undefined4 uVar1;
+  uint uVar2;
+  
+  PBL_pad_pulse(0x4000);
+  PBL_pad_pulse(0x7000);
+  uVar1 = PBL_pad_pulse(0x7000);
+  DAT_40000004 = uVar1;
+  uVar1 = DAT_40000004;
+  DAT_40000008 = uVar1;
+  DAT_40000000 = 0x1a3b5c7d;
+  uVar2 = 0;
+  do {
+    (&DAT_4000000c)[uVar2] = 0;
+    uVar2 = uVar2 + 1;
+  } while (uVar2 < 5);
+  PBL_pad_pulse(0x6fff);
+  PBL_pad_pulse(0x2000);
+  PBL_pad_pulse(0xf00);
+  PBL_pad_pulse(0x2c00);
+  PBL_pad_pulse(&PTR_00004c50);
+  return;
+}
+
+
+
+## PBL_pad_pulse@0x006F70
+
+/* DSPI/serial transaction helper used to talk to the SBC: selects the
+   device (PBL_spi_select(0)) and pushes a 24-bit word. */
+
+undefined2 PBL_pad_pulse(undefined8 param_1)
+
+{
+  undefined2 local_8 [4];
+  
+  FUN_00006e6e(0);
+  FUN_000071ee(0,param_1,local_8);
+  return local_8[0];
+}
+
+
+
+## PBL_spi_read_reg@0x006F98
+
+/* 'PBLD' hook: single-register read over the SBC DSPI channel 1. */
+
+void PBL_spi_read_reg(ulonglong param_1,undefined1 *param_2)
+
+{
+  undefined1 uStack_8;
+  undefined1 local_7;
+  
+  FUN_00006e6e(1);
+  FUN_000071ee(1,param_1 & 0xff,&uStack_8);
+  *param_2 = local_7;
+  return;
+}
+
+
+
+## PBL_transceiver_config@0x006FCC
+
+/* Configures the companion transceiver over DSPI: channel 2 select,
+   two register writes (4,5) and command word 0x777377. */
+
+void PBL_transceiver_config(void)
+
+{
+  FUN_00006e6e(2);
+  FUN_00007014(4);
+  FUN_00007014(5);
+  FUN_00007082(0x777377);
+  return;
+}
+
+
+
+## FUN_000075a2@0x0075A2
+
+void FUN_000075a2(void)
+
+{
+  PBL_pad_pulse(0xf00);
+  return;
+}
+
+
+
+## PBL_hook_G_reentry_filter@0x00773C
+
+/* 'PBLG' hook: accepts exactly three re-entry magics
+     0xAAE01751, 0xAAE01741, 0xAADA0100
+   and on a match pulses the transceiver via PBL_pad_pulse(0x2F50).
+   Anything else is rejected -> the app cannot enter the loader with an
+   arbitrary word. */
+
+undefined8 PBL_hook_G_reentry_filter(int param_1)
+
+{
+  undefined8 uVar1;
+  
+  uVar1 = 0;
+  if (((param_1 == -0x551fe8af) || (param_1 == -0x551fe8bf)) || (param_1 == -0x5525ff00)) {
+    uVar1 = 1;
+    PBL_pad_pulse(0x2f50);
+  }
+  return uVar1;
+}
+
+
+
+## FUN_00110ec8@0x110EC8
+
+void FUN_00110ec8(void)
+
+{
+  ushort uVar1;
+  uint uVar2;
+  undefined4 uVar3;
+  int iVar4;
+  
+  DAT_fff94000 = 0x80053001;
+  DAT_fff94030 = 0;
+  DAT_fff9402c = 0x9a0a0000;
+  DAT_fff9400c = 0x7a011101;
+  uVar2 = DAT_fff94000;
+  DAT_fff94000 = uVar2 & 0xfffffffe;
+  SIUL_PCR_PH0 = 0x100;
+  SIUL_PCR_PH1 = 0xa00;
+  SIUL_PCR_PH2 = 0xa00;
+  SIUL_PCR_PH3 = 0xa00;
+  SIUL_PADSEL8_SIN_1 = 2;
+  SIUL_PCR_PD15 = 0x600;
+  uVar1 = DAT_40000072;
+  DAT_fff94034 = uVar1 | 0x10000;
+  for (iVar4 = 1000000; (uVar2 = DAT_fff9402c, (uVar2 >> 0x11 & 1) == 0 && (iVar4 != 0));
+      iVar4 = iVar4 + -1) {
+  }
+  uVar3 = DAT_fff94038;
+  DAT_fff9402c = 0x9a0a0000;
+  uVar2 = DAT_fff94000;
+  DAT_fff94000 = uVar2 | 1;
+  return;
+}
+
+
+
+## FUN_00110f9c@0x110F9C
+
+void FUN_00110f9c(void)
+
+{
+  char cVar1;
+  int in_r0;
+  int *unaff_r31;
+  
+  *unaff_r31 = in_r0 + 1;
+  cVar1 = DAT_4000006b;
+  if (cVar1 != '\x03') {
+    DAT_c3fdc0c5 = 0x3f;
+    FUN_00110b84(0x40000000);
+    FUN_00110ec8();
+    DAT_c3fdc0c5 = 0;
+    FUN_00110b84(0x40000000);
+  }
+  return;
+}
+
+
+
+## FUN_001112ca@0x1112CA
+
+ulonglong FUN_001112ca(undefined8 param_1,uint param_2)
+
+{
+  undefined4 uVar1;
+  uint uVar2;
+  int iVar4;
+  ulonglong uVar3;
+  int iVar5;
+  int iVar6;
+  
+  iVar4 = FUN_00110956();
+  DAT_fff94000 = 0x80053001;
+  DAT_fff94030 = 0;
+  DAT_fff9402c = 0x9a0a0000;
+  DAT_fff9400c = 0x3e015002;
+  uVar2 = DAT_fff94000;
+  DAT_fff94000 = uVar2 & 0xfffffffe;
+  SIUL_PCR_PH0 = 0x100;
+  SIUL_PCR_PH1 = 0xa00;
+  SIUL_PCR_PH2 = 0xa00;
+  SIUL_PCR_PD15 = 0x600;
+  SIUL_PCR_PH3 = 0xa00;
+  SIUL_PADSEL8_SIN_1 = 2;
+  iVar6 = 1000000;
+  DAT_fff94034 = 0x80040003;
+  for (iVar5 = iVar6; (uVar2 = DAT_fff9402c, (uVar2 >> 0x11 & 1) == 0 && (iVar5 != 0));
+      iVar5 = iVar5 + -1) {
+  }
+  uVar1 = DAT_fff94038;
+  DAT_fff9402c = 0x9a0a0000;
+  if ((param_2 < 0x1e) && (iVar4 != 0)) {
+    uVar2 = 4;
+  }
+  else {
+    uVar2 = 0xa8;
+  }
+  DAT_fff94034 = uVar2 | 0x80040000;
+  for (iVar5 = iVar6; (uVar2 = DAT_fff9402c, (uVar2 >> 0x11 & 1) == 0 && (iVar5 != 0));
+      iVar5 = iVar5 + -1) {
+  }
+  uVar1 = DAT_fff94038;
+  DAT_fff9402c = 0x9a0a0000;
+  DAT_fff94034 = 0x40000;
+  for (; (uVar2 = DAT_fff9402c, (uVar2 >> 0x11 & 1) == 0 && (iVar6 != 0)); iVar6 = iVar6 + -1) {
+  }
+  uVar1 = DAT_fff94038;
+  DAT_fff9402c = 0x9a0a0000;
+  uVar2 = DAT_fff94000;
+  DAT_fff94000 = uVar2 | 1;
+  uVar3 = (ulonglong)(byte)uVar1;
+  if (param_2 < 0x1e) {
+    uVar3 = ~uVar3;
+  }
+  return uVar3;
+}
+
+
+
+## FUN_0011144e@0x11144E
+
+undefined8 FUN_0011144e(void)
+
+{
+  byte bVar1;
+  char cVar2;
+  int iVar3;
+  int iVar4;
+  undefined1 uVar5;
+  uint uVar6;
+  byte bVar7;
+  undefined4 uVar8;
+  int iVar10;
+  undefined8 uVar9;
+  undefined1 uVar12;
+  int iVar11;
+  
+  FUN_00110920();
+  iVar11 = 0;
+  iVar10 = FUN_00111818();
+  if (iVar10 == 1) {
+    uVar6 = DAT_400000b0;
+    DAT_400000b0 = uVar6 | 0x10000;
+    return 1;
+  }
+  DAT_c3fe037c = 0x81808000;
+  DAT_c3fdc008 = 0x400;
+  DAT_c3fdc030 = 0x50000;
+  DAT_c3fdc080 = 0;
+  DAT_c3fdc098 = 0x10;
+  DAT_c3fdc09c = 0x10;
+  DAT_c3fdc0a0 = 0;
+  DAT_c3fdc0b8 = 0x400;
+  DAT_c3fdc0bc = 0x400;
+  DAT_c3fdc11b = 0x3f;
+  DAT_c3fdc104 = 0x3f;
+  DAT_c3fdc105 = 0x3f;
+  DAT_c3fdc11c = 0x36;
+  FUN_00110b84(0x40000000);
+  iVar10 = APP_input_pads_init();
+  if (iVar10 != 0) {
+    return 1;
+  }
+  uVar9 = FUN_00111832();
+  if ((int)uVar9 == 0) {
+    return uVar9;
+  }
+  uVar6 = DAT_4000532c;
+  if (0x23 < uVar6) {
+    DAT_4000532c = 0;
+  }
+  FUN_00110b30();
+  DAT_c3fdc048 = 0x50010;
+  cVar2 = DAT_4000006b;
+  if (cVar2 != '\x03') {
+    DAT_c3fdc0c5 = 0x3f;
+    FUN_00110b84(0x40000000);
+    FUN_00110ec8();
+    DAT_c3fdc0c5 = 0;
+    FUN_00110b84(0x40000000);
+  }
+  uVar6 = DAT_4000532c;
+  if ((uVar6 & 1) == 0) {
+    uVar8 = DAT_c3fec00c;
+    FUN_00111e34(&DAT_40000084,uVar8);
+    iVar10 = DAT_40000088;
+    if (iVar10 == -1) {
+      DAT_40000088 = 0;
+    }
+    cVar2 = DAT_40000074;
+    if (cVar2 != '\0') {
+      iVar4 = DAT_40000088;
+      iVar10 = DAT_40000078;
+      iVar3 = DAT_4000007c;
+      if ((uint)(iVar3 - (iVar4 - iVar10)) < 10) {
+        uVar6 = DAT_400000b0;
+        DAT_400000b0 = uVar6 | 0x10;
+      }
+    }
+    FUN_00110dba();
+  }
+  uVar6 = DAT_4000532c;
+  if ((ulonglong)uVar6 == ((ulonglong)uVar6 / 3) * 3) {
+    cVar2 = DAT_4000006b;
+    if ((cVar2 == '\0') || (cVar2 = DAT_4000006b, cVar2 == '\x05')) {
+      FUN_0011128c(0x7fffffb);
+    }
+    cVar2 = DAT_4000006b;
+    if ((cVar2 != '\x03') && (cVar2 = DAT_40000069, cVar2 == '\0')) {
+      DAT_c3fdc0c5 = 0x3f;
+      FUN_00110b84(0x40000000);
+      uVar5 = DAT_400000a0;
+      uVar12 = DAT_4000006a;
+      uVar12 = FUN_001112ca(uVar12,uVar5);
+      DAT_400000b8 = uVar12;
+      bVar7 = DAT_400000b8;
+      bVar1 = DAT_40000068;
+      if (((bVar1 & bVar7) != 0) || (cVar2 = DAT_400000b8, cVar2 == -1)) {
+        uVar6 = DAT_400000b4;
+        DAT_400000b4 = uVar6 | 0x200;
+      }
+      DAT_c3fdc0c5 = 0;
+      FUN_00110b84(0x40000000);
+    }
+  }
+  iVar10 = DAT_4000532c;
+  if ((iVar10 != 0) || (cVar2 = DAT_4000006b, cVar2 == '\x03')) goto LAB_00111726;
+  uVar8 = DAT_40005314;
+  iVar10 = FUN_001113a8(uVar8,17000000);
+  if (iVar10 != 0) {
+    uVar6 = DAT_400000b0;
+    DAT_400000b0 = uVar6 | 0x80000;
+  }
+  DAT_c3fdc030 = 0x50020;
+  DAT_c3fdc048 = 0x50030;
+  DAT_c3fe0000 = 0x400080;
+  FUN_00110b84(0x40000000);
+  DAT_c3fdc128 = 0x3f;
+  FUN_00110b84(0x40000000);
+  FUN_00111122(0);
+  uVar9 = FUN_00111168();
+  DAT_400000bc = (int)uVar9;
+  if ((int)uVar9 == 0) {
+    iVar10 = DAT_40005318;
+    DAT_40005318 = iVar10 + 1U;
+    if (2 < iVar10 + 1U) {
+LAB_001116c0:
+      uVar6 = DAT_400000b0;
+      DAT_400000b0 = uVar6 | 0x20000;
+    }
+  }
+  else {
+    DAT_40005318 = 0;
+    iVar10 = FUN_00110be8(uVar9,&DAT_40005314);
+    if (iVar10 != 0) goto LAB_001116c0;
+    cVar2 = DAT_4000006c;
+    if (cVar2 == '\0') {
+      uVar6 = DAT_40005314;
+      FUN_00110c32(uVar6 >> 1,&DAT_40005320,&DAT_40005322);
+    }
+  }
+  iVar10 = APP_input_pads_init();
+  if (iVar10 == 0) {
+    FUN_00111122(1);
+    iVar11 = FUN_00111168();
+  }
+  DAT_400000c0 = iVar11;
+  DAT_c3fdc030 = 0x50000;
+  DAT_c3fdc048 = 0x50010;
+  DAT_c3fdc128 = 0;
+  FUN_00110b84(0x40000000);
+  if (iVar11 == 0) {
+    iVar10 = DAT_4000531c;
+    DAT_4000531c = iVar10 + 1U;
+    if (2 < iVar10 + 1U) {
+      uVar6 = DAT_400000b0;
+      DAT_400000b0 = uVar6 | 0x40000;
+    }
+  }
+  else {
+    DAT_4000531c = 0;
+    DAT_40000094 = iVar11;
+  }
+LAB_00111726:
+  uVar6 = DAT_4000532c;
+  if (uVar6 % 0xc == 2) {
+    cVar2 = DAT_4000006b;
+    if ((cVar2 == '\x01') || (cVar2 = DAT_4000006b, cVar2 == '\x03')) {
+      FUN_0011128c(0xd1230);
+    }
+    cVar2 = DAT_4000006b;
+    if ((cVar2 == '\0') && (cVar2 = DAT_4000006c, cVar2 == '\0')) {
+      DAT_c3fdc0f2 = 0x3f;
+      FUN_00110b84(0x40000000);
+      FUN_001111f0();
+      DAT_c3fdc0f2 = 0;
+      FUN_00110b84(0x40000000);
+    }
+  }
+  iVar10 = DAT_4000532c;
+  iVar11 = DAT_40005340;
+  DAT_4000532c = iVar11 + iVar10 + 1;
+  DAT_fff38010 = 0xa602;
+  DAT_fff38010 = 0xb480;
+  FUN_00111b3e();
+  iVar10 = APP_input_pads_init();
+  if (iVar10 != 0) {
+    return 1;
+  }
+  iVar10 = DAT_400000c4;
+  DAT_400000c4 = iVar10 + 1;
+  return 0;
+}
+
+

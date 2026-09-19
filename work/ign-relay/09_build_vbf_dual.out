@@ -1,0 +1,15 @@
+  peek hook        @0x10B764  4B  (guard OK)
+  peek cave        @0x118000  438B  (guard OK)
+  peek->rs chain   @0x1181B2  4B  (guard OK)
+  rs/poke cave     @0x119000  1878B  (guard OK)
+  PE7 hook         @0x042F4C  4B  (guard OK)
+  PH12 hook        @0x042F54  4B  (guard OK)
+  dual cave        @0x11A000  52B  (guard OK)
+
+  sum8 0x7572 -> 0x57F1
+  crc16 block 0x10020 -> 0xE339
+  crc16 block 0x10000 -> 0x52E7
+  crc32 file -> 0x54D770A8
+
+WROTE /home/gl/Projects/ford/BCM/Research/work/ign-relay/JV6T-14C094-AD_dual-actuator-bench.VBF 
+  sha256 533f634eaa8cada5453d1d8e984120aca842d79f95c535be08e86b920bfaa190

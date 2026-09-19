@@ -1,0 +1,64 @@
+WARNING: Final field name in class ghidra.util.charset.CharsetInfo has been mutated reflectively by class com.google.gson.internal.bind.ReflectiveTypeAdapterFactory$2 in unnamed module @28b46423 (file:/opt/ghidra/Ghidra/Framework/Generic/lib/gson-2.13.2.jar)
+WARNING: Use --enable-final-field-mutation=ALL-UNNAMED to avoid a warning
+WARNING: Mutating final fields will be blocked in a future release unless final field mutation is enabled
+TARGET 0x02A0B2
+
+===== FUN_0002a0b2 @0x02A0B2 =====
+
+void FUN_0002a0b2(undefined8 param_1,undefined8 param_2)
+
+{
+  undefined2 uVar1;
+  char cVar2;
+  ushort uVar3;
+  int iVar4;
+  int unaff_r31;
+  
+  FUN_00022ef6(&DAT_40004b88,param_2,&PTR_LAB_0001db88);
+  uVar3 = DAT_40007f7c;
+  if (uVar3 < 0xf) {
+    cVar2 = DAT_40003c67;
+    DAT_40007f7c = uVar3 + 1;
+  }
+  else {
+    cVar2 = DAT_40003c67;
+    DAT_40007f7b = 1;
+  }
+  if ((cVar2 == '\x10') && (iVar4 = VOL_test_and_clear_dirty(&DAT_40003d98,1), iVar4 == 1)) {
+    uVar1 = DAT_40003ad6;
+    DAT_400022bc = uVar1;
+    *(undefined2 *)(unaff_r31 + 4) = uVar1;
+    FUN_0005049c(6);
+  }
+  return;
+}
+
+
+NOFUNC 0x02A16A
+
+===== FUN_00062156 @0x062156 =====
+
+undefined8 FUN_00062156(void)
+
+{
+  byte bVar1;
+  byte bVar2;
+  char cVar3;
+  undefined4 uVar4;
+  undefined8 uVar5;
+  
+  bVar2 = DAT_40003b6f;
+  uVar5 = 0;
+  uVar4 = FUN_000233ee(0x1c);
+  bVar1 = DAT_40001d6f;
+  cVar3 = DAT_40004946;
+  if (cVar3 != '\x01') {
+    if ((bVar2 < 0x43 || (uint)LZCOUNT(uVar4) >> 5 != 0) && ((uint)LZCOUNT(bVar1 ^ 1) >> 5 != 0)) {
+      uVar5 = 1;
+    }
+    DAT_40004946 = 0;
+  }
+  return uVar5;
+}
+
+

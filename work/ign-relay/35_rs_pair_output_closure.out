@@ -1,0 +1,29 @@
+WARNING: Final field name in class ghidra.util.charset.CharsetInfo has been mutated reflectively by class com.google.gson.internal.bind.ReflectiveTypeAdapterFactory$2 in unnamed module @28b46423 (file:/opt/ghidra/Ghidra/Framework/Generic/lib/gson-2.13.2.jar)
+WARNING: Use --enable-final-field-mutation=ALL-UNNAMED to avoid a warning
+WARNING: Mutating final fields will be blocked in a future release unless final field mutation is enabled
+SCOPE project=ghidra_proj_fullflash/BCM_OwnerFlash program=cflash.bin read_only=yes
+BIT_NUMBERING LSB; PPC se_btsti/bseti/bclri 0x18=>LSB7, 0x1c=>LSB3
+CONTROL direct set stores PASS
+
+RS_A cell=0x40003CB1 all_refs=28 reads=20 bit_exact_reads=20
+sites=0x06C0F2,0x06C5C8,0x0A7358,0x0A73B6,0x0ACD7A,0x0ACDAC,0x0ACF8C,0x0AD176,0x0AD198,0x0AD208,0x0AD22E,0x0AD25E,0x0AD264,0x0AD4F0,0x0AEA1A,0x0AEABE,0x0AEAD0,0x0B3262,0x0B34AA,0x0B363C
+unswept=0x0B34AA,0x0B363C,0x0A7358,0x0B3262
+ref_types={'READ': 20, 'WRITE': 8} pointer_escape_refs=0
+
+RS_B cell=0x40003C1E all_refs=61 reads=41 bit_exact_reads=12
+sites=0x059494,0x0ACD84,0x0ACDBA,0x0AD12A,0x0AD17C,0x0AD2CC,0x0AD2D2,0x0AEA26,0x0AEAC8,0x0AEADA,0x0AEC3E,0x0AEC44
+unswept=none
+ref_types={'READ': 41, 'WRITE': 20} pointer_escape_refs=0
+
+CLASSIFICATION complete=32
+RS_A_GPIO_SHADOW=0x06C0F2,0x06C5C8
+RS_A_STATE_REPORT=0x0A7358,0x0A73B6,0x0ACD7A,0x0ACDAC,0x0ACF8C,0x0AD176,0x0AD198,0x0AD208,0x0AD22E,0x0AD25E,0x0AD264,0x0AD4F0,0x0AEA1A,0x0AEABE,0x0AEAD0,0x0B3262,0x0B34AA,0x0B363C
+RS_B_STATE_REPORT=0x059494,0x0ACD84,0x0ACDBA,0x0AD12A,0x0AD17C,0x0AD2CC,0x0AD2D2,0x0AEA26,0x0AEAC8,0x0AEADA,0x0AEC3E,0x0AEC44
+
+GPIO_CHAIN PASS RS_A.b7 -> D12.b7 -> D11.b7 -> D0F.b2
+GPIO_UPDATE 0x452D4..0x452F0: PG11<=D0F.b2; PC3<=D0F.b6; PC2=1
+GPIO_RELEASE next service 0x452F4..0x452FC: PC2=0
+GPIO_INIT_CONTROL 0x4530C PC3=0; 0x45312 PC2=1; 0x45320 PC2=0
+PADS PG11=107 PC3=35 PC2=34; wrappers 0x42F68/0x42F60/0x42F58
+RS_B_TO_GPIO no edge: exact RS_B.b3 readers are wholly in RS_B_STATE_REPORT
+DSPI no edge: use complete PUSHR census 17..23; no target-dependent command

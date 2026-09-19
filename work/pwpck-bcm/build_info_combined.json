@@ -1,0 +1,20 @@
+{
+ "vbf": "/home/gl/Projects/ford/BCM/Research/work/pwpck-bcm/JV6T-14C094-AD_pwpck-bcm+poke.VBF",
+ "sha256": "a7ce765ba15e52b366bca35767b37a8d140a7b19a254e08d0a36977f50a0b7e7",
+ "pwpck_cave1": 1143040,
+ "pwpck_cave2": 1143552,
+ "peek_cave": 1146880,
+ "rs_cave": 1150976,
+ "arm_byte": 1073811456,
+ "poke": {
+  "loadval": 56908,
+  "poke8": 56914,
+  "poke16": 56916,
+  "poke32": 56922,
+  "armseq": 56924,
+  "lo": 1073741824,
+  "hi": 1073840128
+ },
+ "sum8": 51619,
+ "crc32": 2732957505
+}

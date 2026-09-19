@@ -1,0 +1,12 @@
+WARNING: Final field name in class ghidra.util.charset.CharsetInfo has been mutated reflectively by class com.google.gson.internal.bind.ReflectiveTypeAdapterFactory$2 in unnamed module @28b46423 (file:/opt/ghidra/Ghidra/Framework/Generic/lib/gson-2.13.2.jar)
+WARNING: Use --enable-final-field-mutation=ALL-UNNAMED to avoid a warning
+WARNING: Mutating final fields will be blocked in a future release unless final field mutation is enabled
+SCOPE backward CALL/JUMP/fallthrough chain from 0x2A0B2
+depth=0 entry=0x02A0B2 fn=FUN_0002a0b2 refs=[] prev=se_mr r4,r31 fallthrough=True
+depth=1 entry=0x02A0A8 fn=FUN_0002a0a8 refs=[] prev=e_lis r31,0x4000 fallthrough=True
+depth=2 entry=0x02A09E fn=FUN_0002a09e refs=[(141524, 'UNCONDITIONAL_CALL')] prev=se_blr fallthrough=None
+depth=3 entry=0x022856 fn=FUN_00022856 refs=[] prev=e_bl 0x00025ee2 fallthrough=True
+depth=4 entry=0x022820 fn=FUN_00022820 refs=[(358926, 'UNCONDITIONAL_CALL')] prev=se_mr r5,r30 fallthrough=False
+depth=5 entry=0x057A02 fn=FUN_00057a02 refs=[(193156, 'UNCONDITIONAL_CALL')] prev=e_b 0x0010df8c fallthrough=None
+depth=6 entry=0x02F268 fn=FUN_0002f268 refs=[] prev=e_bl 0x0010df84 fallthrough=True
+depth=7 entry=0x02F262 fn=APP_periodic_egress refs=[] prev=e_b 0x0010df8c fallthrough=None

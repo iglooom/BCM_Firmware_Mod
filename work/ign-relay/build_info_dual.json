@@ -1,0 +1,16 @@
+{
+ "vbf": "/home/gl/Projects/ford/BCM/Research/work/ign-relay/JV6T-14C094-AD_dual-actuator-bench.VBF",
+ "sha256": "533f634eaa8cada5453d1d8e984120aca842d79f95c535be08e86b920bfaa190",
+ "relay_arm": 1073811552,
+ "gpdos": [
+  3287877191,
+  3287877244
+ ],
+ "cave": 1155072,
+ "hooks": [
+  274252,
+  274260
+ ],
+ "sum8": 22513,
+ "crc32": 1423405224
+}

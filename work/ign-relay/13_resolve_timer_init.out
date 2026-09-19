@@ -1,0 +1,129 @@
+WARNING: Final field name in class ghidra.util.charset.CharsetInfo has been mutated reflectively by class com.google.gson.internal.bind.ReflectiveTypeAdapterFactory$2 in unnamed module @28b46423 (file:/opt/ghidra/Ghidra/Framework/Generic/lib/gson-2.13.2.jar)
+WARNING: Use --enable-final-field-mutation=ALL-UNNAMED to avoid a warning
+WARNING: Mutating final fields will be blocked in a future release unless final field mutation is enabled
+# CALLERS OF TIMER MANAGER INIT 0x3B542
+call=000323e4 fn=APP_mcu_driver_init
+  0003238e 4B03 se_li      r3 0x30
+  00032390 4874 se_li      r4 0x7
+  00032392 780035BD e_bl       0x0003594e
+  00032396 78003115 e_bl       0x000354aa
+  0003239a 70620302 e_li       r3 0x1302
+  0003239e 70C8E000 e_lis      r6 0x4000
+  000323a2 1CC65493 e_add16i   r6 r6 0x5493
+  000323a6 70E0E011 e_lis      r7 0x11
+  000323aa 1CE770F3 e_add16i   r7 r7 0x70f3
+  000323ae 7000E011 e_lis      r0 0x11
+  000323b2 1C0056C0 e_add16i   r0 r0 0x56c0
+  000323b6 0770 se_subf    r0 r7
+  000323b8 70E8E000 e_lis      r7 0x4000
+  000323bc 1CE73A60 e_add16i   r7 r7 0x3a60
+  000323c0 0767 se_subf    r7 r6
+  000323c2 7C003A78 xor        r0 r0 r7
+  000323c6 7C040034 cntlzw     r4 r0
+  000323ca 6854 se_srwi    r4 0x5
+  000323cc 79FFD16B e_bl       0x0002f536
+  000323d0 7060E001 e_lis      r3 0x1
+  000323d4 1C637374 e_add16i   r3 r3 0x7374
+  000323d8 7800CFDF e_bl       0x0003f3b6
+  000323dc 7060E001 e_lis      r3 0x1
+  000323e0 1C636E68 e_add16i   r3 r3 0x6e68
+  000323e4 7800915F e_bl       0x0003b542
+call=000325a8 fn=FUN_00032556
+  00032554 0004 se_blr     
+  00032556 0080 se_mflr    r0
+  00032558 780DBA2D e_bl       0x0010df84
+  0003255c 7C0000A6 mfmsr      r0
+  00032560 7400045F e_rlwinm   r0 r0 0x0 0x11 0xf
+  00032564 7C000124 mtmsr      r0
+  00032568 78002DCD e_bl       0x00035334
+  0003256c 7C0000A6 mfmsr      r0
+  00032570 6500 se_bseti   r0 0x10
+  00032572 7C000124 mtmsr      r0
+  00032576 7C0000A6 mfmsr      r0
+  0003257a 7400045F e_rlwinm   r0 r0 0x0 0x11 0xf
+  0003257e 7C000124 mtmsr      r0
+  00032582 7060E001 e_lis      r3 0x1
+  00032586 1C637374 e_add16i   r3 r3 0x7374
+  0003258a 7800CE2D e_bl       0x0003f3b6
+  0003258e 4814 se_li      r4 0x1
+  00032590 6383 se_bgeni   r3 0x18
+  00032592 7800CE4D e_bl       0x0003f3de
+  00032596 4814 se_li      r4 0x1
+  00032598 70600082 e_li       r3 0x82
+  0003259c 7800CE43 e_bl       0x0003f3de
+  000325a0 7060E001 e_lis      r3 0x1
+  000325a4 1C636E68 e_add16i   r3 r3 0x6e68
+  000325a8 78008F9B e_bl       0x0003b542
+
+## DECOMP 00032358 APP_mcu_driver_init
+
+/* MCU peripheral driver init -- 20 sub-inits including
+     FUN_000322A2  platform flash controller config (36 FLASH_cfg accesses)
+     FUN_0003594E  INTC setup
+     FUN_0003592E  WKPU setup
+   Pure hardware layer; no CAN, no features. */
+
+void APP_mcu_driver_init(void)
+
+{
+  int iVar1;
+  char local_8 [8];
+  
+  FUN_000322a2();
+  FUN_0003e29c(&DAT_000171d0);
+  FUN_00032204();
+  FUN_0002f3e0();
+  FUN_00032330();
+  FUN_00035334();
+  FUN_0003592e(0x13);
+  FUN_0003594e(0x30,7);
+  FUN_000354aa();
+  FUN_0002f536(0x1302,1);
+  FUN_0003f3b6(&DAT_00017374);
+  FUN_0003b542(&DAT_00016e68);
+  FUN_00039374(&PTR_DAT_00016b28);
+  FUN_0003403a(1);
+  FUN_0003403a(2);
+  FUN_0003403a(3);
+  FUN_0003403a(4);
+  FUN_000412e6();
+  iVar1 = FUN_000434a4();
+  if (iVar1 != 0) {
+    FUN_0002f4a8(0x1303);
+  }
+  FUN_00040f2a();
+  iVar1 = FUN_00043704(local_8);
+  if ((iVar1 == 0) && (local_8[0] != '\0')) {
+    FUN_00040f9a();
+    DAT_4000418c = 1;
+  }
+  return;
+}
+
+
+
+## DECOMP 00032556 FUN_00032556
+
+void FUN_00032556(void)
+
+{
+  FUN_0010df84();
+  FUN_00035334();
+  FUN_0003f3b6(&DAT_00017374);
+  thunk_FUN_0003f4d6(0x80,1);
+  thunk_FUN_0003f4d6(0x82,1);
+  FUN_0003b542(&DAT_00016e68);
+  FUN_000577d4();
+  FUN_0003c4cc(&DAT_00017050);
+  FUN_00039374(&PTR_DAT_00016b28);
+  FUN_0003403a(2);
+  FUN_0003403a(3);
+  FUN_0003403a(4);
+  return;
+}
+
+
+
+# CANDIDATE CONFIG HEADERS
+0x016E68 00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+0x017050 00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000

@@ -1,0 +1,49 @@
+WARNING: Final field name in class ghidra.util.charset.CharsetInfo has been mutated reflectively by class com.google.gson.internal.bind.ReflectiveTypeAdapterFactory$2 in unnamed module @28b46423 (file:/opt/ghidra/Ghidra/Framework/Generic/lib/gson-2.13.2.jar)
+WARNING: Use --enable-final-field-mutation=ALL-UNNAMED to avoid a warning
+WARNING: Mutating final fields will be blocked in a future release unless final field mutation is enabled
+
+========== FUN_0006c98c @ 0006c98c  [BCM_OwnerFlash] ==========
+
+void FUN_0006c98c(undefined8 param_1,undefined8 param_2)
+
+{
+  undefined1 uVar1;
+  undefined8 uVar2;
+  undefined4 uVar3;
+  undefined1 *unaff_r30;
+  undefined4 *unaff_r31;
+  
+  uVar1 = DAT_400054bb;
+  uVar2 = FUN_0010ccca(uVar1);
+  FUN_0010d0ec(uVar2,param_2,0x3fb99999,0xa0000000);
+  uVar3 = FUN_0010cbac();
+  uVar1 = *unaff_r30;
+  *unaff_r31 = uVar3;
+  *(undefined1 *)((int)unaff_r31 + 5) = uVar1;
+  FUN_0006c268();
+  uVar1 = ign_code_status;
+  *unaff_r30 = uVar1;
+  return;
+}
+
+
+
+========== FUN_0006c9c4 @ 0006c9c4  [BCM_OwnerFlash] ==========
+
+void FUN_0006c9c4(void)
+
+{
+  undefined4 *puVar1;
+  
+  FUN_0010df6a();
+  puVar1 = (undefined4 *)DAT_40004d9c;
+  *puVar1 = 0;
+  APP_memset(&DAT_400081fc,0,8);
+  DAT_400081fc = 0;
+  APP_memset(&DAT_400081a4,0,0x58);
+  FUN_0006c202();
+  DAT_40008208 = 0xff;
+  return;
+}
+
+

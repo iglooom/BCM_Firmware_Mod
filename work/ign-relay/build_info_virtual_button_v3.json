@@ -1,0 +1,78 @@
+{
+ "source": "/home/gl/Projects/ford/BCM/Research/JV6T-14C094-AD.VBF",
+ "source_sha256": "1569cde589ec546f801457580ccf6a063f1dc8d832bde020357a522014a13d7d",
+ "vbf": "/home/gl/Projects/ford/BCM/Research/work/ign-relay/JV6T-14C094-AD_ignoff-hold-v3.VBF",
+ "sha256": "f69df63c675f038cb3f72083e24514c23bb7722553c726a17628713731088ca3",
+ "magic": 2774154435,
+ "button_pressed": 2,
+ "press_ticks": 3,
+ "gap_ticks": 18,
+ "total_ticks": 24,
+ "real_button_cell": 1073757100,
+ "button_shadow": 1073811723,
+ "edits": [
+  {
+   "name": "peek hook",
+   "address": 1095524,
+   "length": 4,
+   "old_sha256": "767f8598b92a97f6d5dd5207df2a3325bce77546a8a38fbe4ea42255b7cbf9bb",
+   "new_sha256": "ad907839ae9906f159999e827c8710a38267e12991a47ad241ee33bf62c082e1"
+  },
+  {
+   "name": "peek+chain cave",
+   "address": 1146880,
+   "length": 438,
+   "old_sha256": "42cae07f1fd6ac7b4454533dc517217186adeee792d2310e8391c1a52119ee67",
+   "new_sha256": "87608a9a6e955def3e66c99f4a4a772be24270a7ba85f968ae2b089ce4cbf25a"
+  },
+  {
+   "name": "poke cave",
+   "address": 1150976,
+   "length": 1878,
+   "old_sha256": "1bec8d03c987bb59bc460943daeda88f5f8ff4cd5b41d8ea2680ac0e31f91b86",
+   "new_sha256": "ebfa312d863f3caa5fc8998ca1e027468746b4409232e5d2f1f99d51eae545b4"
+  },
+  {
+   "name": "latch hook",
+   "address": 283304,
+   "length": 4,
+   "old_sha256": "983444250da783bf4c4ca32b17b4f3fd5708fcac469b292b903ac9fc9ffc678b",
+   "new_sha256": "01aa2938cf88121158a445e8eee682b5ab9aca2e502f3f3fa0d40bc674120397"
+  },
+  {
+   "name": "latch cave",
+   "address": 1163264,
+   "length": 72,
+   "old_sha256": "51cfa32fece0135f38198da2529e7c6a0c1f53747984d55705077b7f6920cc76",
+   "new_sha256": "abd5f8bc52d6d202815eb7f3ec9ec4be9a3dcea78016c6be38536955b97f3eb5"
+  },
+  {
+   "name": "pcm hook",
+   "address": 274260,
+   "length": 4,
+   "old_sha256": "cb5edc446594594a3d1e671bfd044de943f09ed18ceef8284b4730f52cb10bc9",
+   "new_sha256": "8e6ff09da427f6daa1814c5f389118be68ce2d90604eb932f26b50aef81f7696"
+  },
+  {
+   "name": "pcm cave",
+   "address": 1163520,
+   "length": 58,
+   "old_sha256": "ddc7f5bf59a86eba35b687edd8c1827fc74e97e8a0482fcb8d3c57b0a13d34d3",
+   "new_sha256": "26b21eab247a5f8aa87fc14afa1d631587e2feda94f1234b25bab833b8cbde01"
+  },
+  {
+   "name": "button hook",
+   "address": 436106,
+   "length": 4,
+   "old_sha256": "4c4225cd5af69e0d2037ef15402028c0a881e80454c3a3dc356cdb11149264eb",
+   "new_sha256": "af87a2b115631378054a3342eded506abfd77275a190ed80d24ecf162ab0b99a"
+  },
+  {
+   "name": "button cave",
+   "address": 1163648,
+   "length": 202,
+   "old_sha256": "343f07cb1d6fd49d3f5006c96f2e30cbc1171f2ea55e2f772040cd62b76134de",
+   "new_sha256": "b79e1cf8f5e350669c4fc3831507c342c6de448e9ac043ad555e1ac76dc50a3d"
+  }
+ ]
+}

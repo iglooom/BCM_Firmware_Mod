@@ -1,0 +1,94 @@
+WARNING: Final field name in class ghidra.util.charset.CharsetInfo has been mutated reflectively by class com.google.gson.internal.bind.ReflectiveTypeAdapterFactory$2 in unnamed module @28b46423 (file:/opt/ghidra/Ghidra/Framework/Generic/lib/gson-2.13.2.jar)
+WARNING: Use --enable-final-field-mutation=ALL-UNNAMED to avoid a warning
+WARNING: Mutating final fields will be blocked in a future release unless final field mutation is enabled
+# DIRECT REFS IN 0xB7000..0xB8000
+0x40003D14 wake shadow A refs_in_window=13
+  000b7a82 READ     fn=FUN_000b7a7e 30E63D14 e_lbz      r7 0x3d14(r6)
+  000b7a8a WRITE    fn=FUN_000b7a7e 34E63D14 e_stb      r7 0x3d14(r6)
+  000b7b7a READ     fn=FUN_000b7b40 8005 se_lbz     r0 0x0(r5)
+  000b7b7e WRITE    fn=FUN_000b7b40 9005 se_stb     r0 0x0(r5)
+  000b7ba2 READ     fn=FUN_000b7b40 8005 se_lbz     r0 0x0(r5)
+  000b7ba6 WRITE    fn=FUN_000b7b40 9005 se_stb     r0 0x0(r5)
+  000b7bc0 PARAM    fn=FUN_000b7bb0 1CC63D14 e_add16i   r6 r6 0x3d14
+  000b7cd6 READ     fn=FUN_000b7c0a 8006 se_lbz     r0 0x0(r6)
+  000b7cdc WRITE    fn=FUN_000b7c0a 9006 se_stb     r0 0x0(r6)
+  000b7cba READ     fn=FUN_000b7c0a 8076 se_lbz     r7 0x0(r6)
+  000b7cbe WRITE    fn=FUN_000b7c0a 9076 se_stb     r7 0x0(r6)
+  000b7d5a READ     fn=UNSWEPT 8006 se_lbz     r0 0x0(r6)
+  000b7d5e WRITE    fn=UNSWEPT 9006 se_stb     r0 0x0(r6)
+0x40003D15 wake shadow B refs_in_window=13
+  000b7a66 READ     fn=FUN_000b7a56 30E63D15 e_lbz      r7 0x3d15(r6)
+  000b7a6e WRITE    fn=FUN_000b7a56 34E63D15 e_stb      r7 0x3d15(r6)
+  000b7b6c READ     fn=FUN_000b7b40 8060 se_lbz     r6 0x0(r0)
+  000b7b70 WRITE    fn=FUN_000b7b40 9060 se_stb     r6 0x0(r0)
+  000b7b96 READ     fn=FUN_000b7b40 8070 se_lbz     r7 0x0(r0)
+  000b7b9a WRITE    fn=FUN_000b7b40 9070 se_stb     r7 0x0(r0)
+  000b7cac READ     fn=FUN_000b7c0a 8070 se_lbz     r7 0x0(r0)
+  000b7cb0 WRITE    fn=FUN_000b7c0a 9070 se_stb     r7 0x0(r0)
+  000b7c94 READ     fn=FUN_000b7c0a 8050 se_lbz     r5 0x0(r0)
+  000b7c9c WRITE    fn=FUN_000b7c0a 9050 se_stb     r5 0x0(r0)
+  000b7cd0 READ     fn=FUN_000b7c0a 8000 se_lbz     r0 0x0(r0)
+  000b7d4c READ     fn=UNSWEPT 8070 se_lbz     r7 0x0(r0)
+  000b7d50 WRITE    fn=UNSWEPT 9070 se_stb     r7 0x0(r0)
+0x40002E3F ign_code refs_in_window=9
+  000b7fc0 READ     fn=FUN_000b7f8c 301D011F e_lbz      r0 0x11f(r29)
+  000b7e5c READ     fn=FUN_000b7e32 8307 se_lbz     r0 0x3(r7)
+  000b7e22 READ     fn=FUN_000b7e00 301D011F e_lbz      r0 0x11f(r29)
+  000b7e9c READ     fn=UNSWEPT 8307 se_lbz     r0 0x3(r7)
+  000b7c0e READ     fn=FUN_000b7c0a 30E72E3F e_lbz      r7 0x2e3f(r7)
+  000b7d0a READ     fn=FUN_000b7d06 30E72E3F e_lbz      r7 0x2e3f(r7)
+  000b705c READ     fn=UNSWEPT 301F011F e_lbz      r0 0x11f(r31)
+  000b724e READ     fn=FUN_000b721e 307F011F e_lbz      r3 0x11f(r31)
+  000b7238 READ     fn=FUN_000b721e 301F011F e_lbz      r0 0x11f(r31)
+0x40003CB1 RS relay A refs_in_window=0
+0x40003C1E RS relay B refs_in_window=0
+
+# ALL WRITES TO WAKE SHADOWS (for hook coverage)
+0x40003D14
+  00028d18 fn=UNSWEPT 34E63D14 e_stb      r7 0x3d14(r6)
+  00028d4e fn=UNSWEPT 34E63D14 e_stb      r7 0x3d14(r6)
+  00028ec8 fn=UNSWEPT 34E63D14 e_stb      r7 0x3d14(r6)
+  00029156 fn=UNSWEPT 34E63D14 e_stb      r7 0x3d14(r6)
+  000291d4 fn=UNSWEPT 34E63D14 e_stb      r7 0x3d14(r6)
+  0002920a fn=UNSWEPT 34E63D14 e_stb      r7 0x3d14(r6)
+  00029318 fn=UNSWEPT 34E63D14 e_stb      r7 0x3d14(r6)
+  0002ad96 fn=UNSWEPT 34E63D14 e_stb      r7 0x3d14(r6)
+  0002ade6 fn=UNSWEPT 34E63D14 e_stb      r7 0x3d14(r6)
+  0002af86 fn=UNSWEPT 34E63D14 e_stb      r7 0x3d14(r6)
+  000f52b4 fn=APP_signal_substitution_run 34FB3D14 e_stb      r7 0x3d14(r27)
+  000f5298 fn=APP_signal_substitution_run 34FB3D14 e_stb      r7 0x3d14(r27)
+  000ef05a fn=FUN_000eefe4 9076 se_stb     r7 0x0(r6)
+  000ef030 fn=FUN_000eefe4 9046 se_stb     r4 0x0(r6)
+  0002d114 fn=FUN_0002d108 34E63D14 e_stb      r7 0x3d14(r6)
+  0002d190 fn=FUN_0002d184 34E63D14 e_stb      r7 0x3d14(r6)
+  0002d1e6 fn=FUN_0002d1da 34E63D14 e_stb      r7 0x3d14(r6)
+  0002d23c fn=FUN_0002d230 34E63D14 e_stb      r7 0x3d14(r6)
+  000b7a8a fn=FUN_000b7a7e 34E63D14 e_stb      r7 0x3d14(r6)
+  000b7b7e fn=FUN_000b7b40 9005 se_stb     r0 0x0(r5)
+  000b7ba6 fn=FUN_000b7b40 9005 se_stb     r0 0x0(r5)
+  000b7cdc fn=FUN_000b7c0a 9006 se_stb     r0 0x0(r6)
+  000b7cbe fn=FUN_000b7c0a 9076 se_stb     r7 0x0(r6)
+  000b7d5e fn=UNSWEPT 9006 se_stb     r0 0x0(r6)
+  000ef08c fn=FUN_000ef07c 34E63D14 e_stb      r7 0x3d14(r6)
+  000f6c30 fn=FUN_000f6c1a 34E63D14 e_stb      r7 0x3d14(r6)
+  000f6c14 fn=FUN_000f6c08 34E63D14 e_stb      r7 0x3d14(r6)
+  000f2a20 fn=FUN_000f2a02 900F se_stb     r0 0x0(r31)
+  000f29ac fn=FUN_000f2770 900F se_stb     r0 0x0(r31)
+  000f291e fn=FUN_000f2770 904F se_stb     r4 0x0(r31)
+  000f284c fn=FUN_000f2770 904F se_stb     r4 0x0(r31)
+0x40003D15
+  000b7a6e fn=FUN_000b7a56 34E63D15 e_stb      r7 0x3d15(r6)
+  000b7b70 fn=FUN_000b7b40 9060 se_stb     r6 0x0(r0)
+  000b7b9a fn=FUN_000b7b40 9070 se_stb     r7 0x0(r0)
+  000b7cb0 fn=FUN_000b7c0a 9070 se_stb     r7 0x0(r0)
+  000b7c9c fn=FUN_000b7c0a 9050 se_stb     r5 0x0(r0)
+  000b7d50 fn=UNSWEPT 9070 se_stb     r7 0x0(r0)
+
+# UNIQUE PAD124 WRAPPER / HAL BYTES
+00042f50 0134 se_mr      r4 r3
+00042f52 4FC3 se_li      r3 0x7c
+00042f54 79FF857E e_b        0x0003b4d2
+0003b4d2 18038106 e_addi     r0 r3 0x600
+0003b4d6 730093F9 e_add2is   r0 -0x3c07
+0003b4da 9040 se_stb     r4 0x0(r0)
+GPDO124 = SIUL_GPDO_PA0 + 0x7C = 0xC3F9067C

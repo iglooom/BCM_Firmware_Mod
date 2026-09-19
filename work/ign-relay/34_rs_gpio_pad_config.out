@@ -1,0 +1,8 @@
+WARNING: Final field name in class ghidra.util.charset.CharsetInfo has been mutated reflectively by class com.google.gson.internal.bind.ReflectiveTypeAdapterFactory$2 in unnamed module @28b46423 (file:/opt/ghidra/Ghidra/Framework/Generic/lib/gson-2.13.2.jar)
+WARNING: Use --enable-final-field-mutation=ALL-UNNAMED to avoid a warning
+WARNING: Mutating final fields will be blocked in a future release unless final field mutation is enabled
+SCOPE app pad table 149 records at 0x17380, stride 4, byte0 pad byte1 control +2 PCR big-endian
+pad=34 PC2 record=0x017408 raw=22D30300 PCR=0x0300 PA=0 OBE=1 IBE=1
+pad=35 PC3 record=0x01740C raw=23D30300 PCR=0x0300 PA=0 OBE=1 IBE=1
+pad=107 PG11 record=0x01752C raw=6B920300 PCR=0x0300 PA=0 OBE=1 IBE=1
+CONTROL all_targets_found PASS [34, 35, 107]

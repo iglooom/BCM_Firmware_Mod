@@ -1,0 +1,81 @@
+WARNING: Final field name in class ghidra.util.charset.CharsetInfo has been mutated reflectively by class com.google.gson.internal.bind.ReflectiveTypeAdapterFactory$2 in unnamed module @28b46423 (file:/opt/ghidra/Ghidra/Framework/Generic/lib/gson-2.13.2.jar)
+WARNING: Use --enable-final-field-mutation=ALL-UNNAMED to avoid a warning
+WARNING: Mutating final fields will be blocked in a future release unless final field mutation is enabled
+
+========== APP_wkpu_pads_init @ 00111b04  [BCM_OwnerFlash] ==========
+
+/* PAD INITIALISATION (layer 17)
+   Configures 2 SIUL pad(s):
+     pad  77  PE[13] PCR=0x0200 PA=0 out = GPIO[77]
+     pad 109  PG[13] PCR=0x0200 PA=0 out = GPIO[109]
+   
+   PA field = PCR bits 11:10 (RM0037 Fig.179, MSB-first numbering).
+   PA muxes OUTPUTS only; peripheral INPUTS are selected in PSMI
+   (SIUL+0x500..0x53C) and just need IBE set here. See docs/owner_flash_layers.md Sec.28. */
+
+void APP_wkpu_pads_init(void)
+
+{
+  uint uVar1;
+  uint in_r0;
+  
+  DAT_4000534c = in_r0 & 0x1ffffffc;
+  uVar1 = DAT_c3f94014;
+  DAT_c3f94014 = uVar1 | in_r0 & 0x1ffffffc;
+  SIUL_PCR_PE13 = 0x200;
+  SIUL_PCR_PG13 = 0x200;
+  return;
+}
+
+
+
+========== FUN_00041350 @ 00041350  [BCM_OwnerFlash] ==========
+
+void FUN_00041350(void)
+
+{
+  ushort uVar1;
+  byte bVar2;
+  byte bVar3;
+  
+  bVar2 = DAT_40003d16;
+  FUN_0003b4d2(9,bVar2 >> 5 & 1);
+  bVar2 = DAT_40003d16;
+  FUN_0003b4d2(0x24,bVar2 >> 1 & 1);
+  uVar1 = DAT_40003b88;
+  FUN_0003b4d2(0x25,uVar1 >> 10 & 1);
+  bVar2 = DAT_40003d14;
+  FUN_0003b4d2(0x2c,bVar2 & 1);
+  bVar2 = APP_switch_bits_3B8C._1_1_;
+  bVar3 = DAT_40003d16;
+  DAT_40004260 = bVar3 >> 2 & 1;
+  FUN_0003b4d2(0x3c,bVar2 >> 3 & 1 ^ 1);
+  bVar2 = DAT_40003d0f;
+  FUN_0003b4d2(0x43,bVar2 >> 4 & 1);
+  bVar2 = DAT_40003d16;
+  FUN_0003b4d2(0x5a,bVar2 >> 7);
+  bVar2 = DAT_40003d16;
+  FUN_0003b4d2(0x62,bVar2 >> 3 & 1);
+  bVar2 = DAT_40003d16;
+  FUN_0003b4d2(0x7e,bVar2 & 1);
+  bVar2 = DAT_40003d14;
+  FUN_0003b4d2(0x84,bVar2 >> 2 & 1);
+  bVar2 = DAT_40003d14;
+  FUN_0003b4d2(0x85,bVar2 >> 3 & 1);
+  bVar2 = DAT_40003d11;
+  FUN_0003b4d2(0x86,bVar2 >> 4 & 1);
+  bVar2 = DAT_40003d16;
+  FUN_0003b4d2(0x89,bVar2 >> 6 & 1);
+  bVar2 = DAT_40003d14;
+  FUN_0003b4d2(0x8a,bVar2 >> 1 & 1);
+  bVar2 = DAT_40003d14;
+  FUN_0003b4d2(0x91,bVar2 >> 6 & 1);
+  bVar2 = DAT_40003d16;
+  FUN_0003b4d2(0x94,bVar2 >> 4 & 1);
+  FUN_00038752();
+  bVar2 = DAT_40003d14;
+  FUN_00043b10(bVar2 >> 5 & 1);
+  return;
+}
+
+

@@ -1,0 +1,365 @@
+WARNING: Final field name in class ghidra.util.charset.CharsetInfo has been mutated reflectively by class com.google.gson.internal.bind.ReflectiveTypeAdapterFactory$2 in unnamed module @28b46423 (file:/opt/ghidra/Ghidra/Framework/Generic/lib/gson-2.13.2.jar)
+WARNING: Use --enable-final-field-mutation=ALL-UNNAMED to avoid a warning
+WARNING: Mutating final fields will be blocked in a future release unless final field mutation is enabled
+# CANDIDATE ENTRY REFERENCES + VLE POINTER BYTE SEARCH
+candidate 0x110EC8 owner=FUN_00110ec8@0x110EC8 refs=[(1118142, 'UNCONDITIONAL_CALL', 'FUN_00110f9c@0x110F9C'), (1119522, 'UNCONDITIONAL_CALL', 'FUN_0011144e@0x11144E')]
+  raw 0x00110EC8 hits=[]
+  raw 0x00110EC9 hits=[]
+candidate 0x110ED2 owner=APP_dspi1_pads_init@0x110ED2 refs=[]
+  raw 0x00110ED2 hits=[]
+  raw 0x00110ED3 hits=[]
+candidate 0x110F22 owner=FUN_00110f22@0x110F22 refs=[]
+  raw 0x00110F22 hits=[]
+  raw 0x00110F23 hits=[]
+candidate 0x1112CA owner=FUN_001112ca@0x1112CA refs=[(1119696, 'UNCONDITIONAL_CALL', 'FUN_0011144e@0x11144E')]
+  raw 0x001112CA hits=[]
+  raw 0x001112CB hits=[]
+candidate 0x1112E0 owner=APP_dspi1_pads_init_full@0x1112E0 refs=[]
+  raw 0x001112E0 hits=[]
+  raw 0x001112E1 hits=[]
+
+# COMMAND BUILDERS
+
+## DECOMP request=0x007014 owner=FUN_00007014@0x007014
+
+void FUN_00007014(ulonglong param_1)
+
+{
+  FUN_00007054(param_1 | 0x80,0);
+  return;
+}
+
+
+
+## DECOMP request=0x007034 owner=FUN_00007034@0x007034
+
+void FUN_00007034(undefined8 param_1,undefined8 param_2)
+
+{
+  FUN_00007054(param_1,param_2);
+  return;
+}
+
+
+
+## DECOMP request=0x007054 owner=FUN_00007054@0x007054
+
+void FUN_00007054(short param_1,ulonglong param_2)
+
+{
+  undefined1 auStack_8 [8];
+  
+  FUN_000071ee(2,(ushort)(param_1 << 8) | param_2,auStack_8);
+  return;
+}
+
+
+
+## DECOMP request=0x007082 owner=FUN_00007082@0x007082
+
+void FUN_00007082(undefined8 param_1)
+
+{
+  byte bVar1;
+  byte bVar2;
+  
+  bVar1 = (byte)((ulonglong)param_1 >> 8);
+  bVar2 = (byte)((ulonglong)param_1 >> 0x10);
+  FUN_00007034(0,bVar1 & 7 | bVar2 & 0x70 | 0x80);
+  FUN_00007034(1,(byte)((int)((byte)param_1 & 0x70) >> 4) | (bVar2 & 7) << 4 | 0x80);
+  FUN_00007034(2,(byte)param_1 & 7 | bVar1 & 0x70);
+  return;
+}
+
+
+
+## DECOMP request=0x006FCC owner=PBL_transceiver_config@0x006FCC
+
+/* Configures the companion transceiver over DSPI: channel 2 select,
+   two register writes (4,5) and command word 0x777377. */
+
+void PBL_transceiver_config(void)
+
+{
+  FUN_00006e6e(2);
+  FUN_00007014(4);
+  FUN_00007014(5);
+  FUN_00007082(0x777377);
+  return;
+}
+
+
+
+## DECOMP request=0x006E00 owner=PBL_pads_bootmode@0x006E00
+
+/* 'PBL1' hook: drives the boot/transceiver pads.
+     GPDO[107] PG11 <- 1 ; GPDO[34] PC2 <- 1 ; 20x PBL_pad_pulse(0x2E50)
+     then PBL_transceiver_config(); GPDO[145] PJ1 <- 1;
+     GPDO[133] PI5 <- 1 ; GPDO[34] PC2 <- 0.
+   PG11/PC2/PJ1/PI5 are the UJA1078 SBC control lines (EN/INH/WAKE/STB). */
+
+void PBL_pads_bootmode(void)
+
+{
+  uint uVar1;
+  
+  SIUL_GPDO_PG11 = 1;
+  SIUL_GPDO_PC2 = 1;
+  uVar1 = 0;
+  do {
+    PBL_pad_pulse(0x2e50);
+    uVar1 = uVar1 + 1;
+  } while (uVar1 < 0x14);
+  PBL_transceiver_config();
+  SIUL_GPDO_PJ1 = 1;
+  SIUL_GPDO_PI5 = 1;
+  SIUL_GPDO_PC2 = 0;
+  return;
+}
+
+
+
+# SPLIT OWNER DECOMPILES
+
+## DECOMP request=0x110EC8 owner=FUN_00110ec8@0x110EC8
+
+void FUN_00110ec8(void)
+
+{
+  ushort uVar1;
+  uint uVar2;
+  undefined4 uVar3;
+  int iVar4;
+  
+  DAT_fff94000 = 0x80053001;
+  DAT_fff94030 = 0;
+  DAT_fff9402c = 0x9a0a0000;
+  DAT_fff9400c = 0x7a011101;
+  uVar2 = DAT_fff94000;
+  DAT_fff94000 = uVar2 & 0xfffffffe;
+  SIUL_PCR_PH0 = 0x100;
+  SIUL_PCR_PH1 = 0xa00;
+  SIUL_PCR_PH2 = 0xa00;
+  SIUL_PCR_PH3 = 0xa00;
+  SIUL_PADSEL8_SIN_1 = 2;
+  SIUL_PCR_PD15 = 0x600;
+  uVar1 = DAT_40000072;
+  DAT_fff94034 = uVar1 | 0x10000;
+  for (iVar4 = 1000000; (uVar2 = DAT_fff9402c, (uVar2 >> 0x11 & 1) == 0 && (iVar4 != 0));
+      iVar4 = iVar4 + -1) {
+  }
+  uVar3 = DAT_fff94038;
+  DAT_fff9402c = 0x9a0a0000;
+  uVar2 = DAT_fff94000;
+  DAT_fff94000 = uVar2 | 1;
+  return;
+}
+
+
+
+## DECOMP request=0x110ED2 owner=APP_dspi1_pads_init@0x110ED2
+
+/* PAD INITIALISATION (layer 17)
+   Configures 5 SIUL pad(s):
+     pad  63  PD[15] PCR=0x0600 PA=1 out = CS2_1
+     pad 112   PH[0] PCR=0x0100 PA=0  in = (input: PSMI)
+     pad 113   PH[1] PCR=0x0A00 PA=2 out = SOUT_1
+     pad 114   PH[2] PCR=0x0A00 PA=2 out = SCK_1
+     pad 115   PH[3] PCR=0x0A00 PA=2 out = CS0_1
+   
+   PA field = PCR bits 11:10 (RM0037 Fig.179, MSB-first numbering).
+   PA muxes OUTPUTS only; peripheral INPUTS are selected in PSMI
+   (SIUL+0x500..0x53C) and just need IBE set here. See docs/owner_flash_layers.md Sec.28. */
+
+void APP_dspi1_pads_init(void)
+
+{
+  ushort uVar1;
+  uint uVar2;
+  undefined4 uVar3;
+  undefined4 in_r0;
+  int iVar4;
+  
+  DAT_fff94000 = in_r0;
+  DAT_fff94030 = 0;
+  DAT_fff9402c = 0x9a0a0000;
+  DAT_fff9400c = 0x7a011101;
+  uVar2 = DAT_fff94000;
+  DAT_fff94000 = uVar2 & 0xfffffffe;
+  SIUL_PCR_PH0 = 0x100;
+  SIUL_PCR_PH1 = 0xa00;
+  SIUL_PCR_PH2 = 0xa00;
+  SIUL_PCR_PH3 = 0xa00;
+  SIUL_PADSEL8_SIN_1 = 2;
+  SIUL_PCR_PD15 = 0x600;
+  uVar1 = DAT_40000072;
+  DAT_fff94034 = uVar1 | 0x10000;
+  for (iVar4 = 1000000; (uVar2 = DAT_fff9402c, (uVar2 >> 0x11 & 1) == 0 && (iVar4 != 0));
+      iVar4 = iVar4 + -1) {
+  }
+  uVar3 = DAT_fff94038;
+  DAT_fff9402c = 0x9a0a0000;
+  uVar2 = DAT_fff94000;
+  DAT_fff94000 = uVar2 | 1;
+  return;
+}
+
+
+
+## DECOMP request=0x110F22 owner=FUN_00110f22@0x110F22
+
+void FUN_00110f22(void)
+
+{
+  ushort uVar1;
+  int iVar2;
+  uint *in_r6;
+  
+  uVar1 = DAT_40000072;
+  in_r6[0xd] = uVar1 | 0x10000;
+  for (iVar2 = 1000000; ((in_r6[0xb] >> 0x11 & 1) == 0 && (iVar2 != 0)); iVar2 = iVar2 + -1) {
+  }
+  in_r6[0xb] = 0x9a0a0000;
+  *in_r6 = *in_r6 | 1;
+  return;
+}
+
+
+
+## DECOMP request=0x1112CA owner=FUN_001112ca@0x1112CA
+
+ulonglong FUN_001112ca(undefined8 param_1,uint param_2)
+
+{
+  undefined4 uVar1;
+  uint uVar2;
+  int iVar4;
+  ulonglong uVar3;
+  int iVar5;
+  int iVar6;
+  
+  iVar4 = FUN_00110956();
+  DAT_fff94000 = 0x80053001;
+  DAT_fff94030 = 0;
+  DAT_fff9402c = 0x9a0a0000;
+  DAT_fff9400c = 0x3e015002;
+  uVar2 = DAT_fff94000;
+  DAT_fff94000 = uVar2 & 0xfffffffe;
+  SIUL_PCR_PH0 = 0x100;
+  SIUL_PCR_PH1 = 0xa00;
+  SIUL_PCR_PH2 = 0xa00;
+  SIUL_PCR_PD15 = 0x600;
+  SIUL_PCR_PH3 = 0xa00;
+  SIUL_PADSEL8_SIN_1 = 2;
+  iVar6 = 1000000;
+  DAT_fff94034 = 0x80040003;
+  for (iVar5 = iVar6; (uVar2 = DAT_fff9402c, (uVar2 >> 0x11 & 1) == 0 && (iVar5 != 0));
+      iVar5 = iVar5 + -1) {
+  }
+  uVar1 = DAT_fff94038;
+  DAT_fff9402c = 0x9a0a0000;
+  if ((param_2 < 0x1e) && (iVar4 != 0)) {
+    uVar2 = 4;
+  }
+  else {
+    uVar2 = 0xa8;
+  }
+  DAT_fff94034 = uVar2 | 0x80040000;
+  for (iVar5 = iVar6; (uVar2 = DAT_fff9402c, (uVar2 >> 0x11 & 1) == 0 && (iVar5 != 0));
+      iVar5 = iVar5 + -1) {
+  }
+  uVar1 = DAT_fff94038;
+  DAT_fff9402c = 0x9a0a0000;
+  DAT_fff94034 = 0x40000;
+  for (; (uVar2 = DAT_fff9402c, (uVar2 >> 0x11 & 1) == 0 && (iVar6 != 0)); iVar6 = iVar6 + -1) {
+  }
+  uVar1 = DAT_fff94038;
+  DAT_fff9402c = 0x9a0a0000;
+  uVar2 = DAT_fff94000;
+  DAT_fff94000 = uVar2 | 1;
+  uVar3 = (ulonglong)(byte)uVar1;
+  if (param_2 < 0x1e) {
+    uVar3 = ~uVar3;
+  }
+  return uVar3;
+}
+
+
+
+## DECOMP request=0x1112E0 owner=APP_dspi1_pads_init_full@0x1112E0
+
+/* PAD INITIALISATION (layer 17)
+   Configures 5 SIUL pad(s):
+     pad  63  PD[15] PCR=0x0600 PA=1 out = CS2_1
+     pad 112   PH[0] PCR=0x0100 PA=0  in = (input: PSMI)
+     pad 113   PH[1] PCR=0x0A00 PA=2 out = SOUT_1
+     pad 114   PH[2] PCR=0x0A00 PA=2 out = SCK_1
+     pad 115   PH[3] PCR=0x0A00 PA=2 out = CS0_1
+   
+   PA field = PCR bits 11:10 (RM0037 Fig.179, MSB-first numbering).
+   PA muxes OUTPUTS only; peripheral INPUTS are selected in PSMI
+   (SIUL+0x500..0x53C) and just need IBE set here. See docs/owner_flash_layers.md Sec.28. */
+
+ulonglong APP_dspi1_pads_init_full(int param_1,uint param_2)
+
+{
+  undefined4 uVar1;
+  undefined4 in_r0;
+  uint uVar2;
+  ulonglong uVar3;
+  int iVar4;
+  int iVar5;
+  undefined4 unaff_r31;
+  
+  DAT_fff94000 = in_r0;
+  DAT_fff94030 = 0;
+  DAT_fff9402c = 0x9a0a0000;
+  DAT_fff9400c = unaff_r31;
+  uVar2 = DAT_fff94000;
+  DAT_fff94000 = uVar2 & 0xfffffffe;
+  SIUL_PCR_PH0 = 0x100;
+  SIUL_PCR_PH1 = 0xa00;
+  SIUL_PCR_PH2 = 0xa00;
+  SIUL_PCR_PD15 = 0x600;
+  SIUL_PCR_PH3 = 0xa00;
+  SIUL_PADSEL8_SIN_1 = 2;
+  iVar5 = 1000000;
+  DAT_fff94034 = 0x80040003;
+  for (iVar4 = iVar5; (uVar2 = DAT_fff9402c, (uVar2 >> 0x11 & 1) == 0 && (iVar4 != 0));
+      iVar4 = iVar4 + -1) {
+  }
+  uVar1 = DAT_fff94038;
+  DAT_fff9402c = 0x9a0a0000;
+  if ((param_2 < 0x1e) && (param_1 != 0)) {
+    uVar2 = 4;
+  }
+  else {
+    uVar2 = 0xa8;
+  }
+  DAT_fff94034 = uVar2 | 0x80040000;
+  for (iVar4 = iVar5; (uVar2 = DAT_fff9402c, (uVar2 >> 0x11 & 1) == 0 && (iVar4 != 0));
+      iVar4 = iVar4 + -1) {
+  }
+  uVar1 = DAT_fff94038;
+  DAT_fff9402c = 0x9a0a0000;
+  DAT_fff94034 = 0x40000;
+  for (; (uVar2 = DAT_fff9402c, (uVar2 >> 0x11 & 1) == 0 && (iVar5 != 0)); iVar5 = iVar5 + -1) {
+  }
+  uVar1 = DAT_fff94038;
+  DAT_fff9402c = 0x9a0a0000;
+  uVar2 = DAT_fff94000;
+  DAT_fff94000 = uVar2 | 1;
+  uVar3 = (ulonglong)(byte)uVar1;
+  if (param_2 < 0x1e) {
+    uVar3 = ~uVar3;
+  }
+  return uVar3;
+}
+
+
+
+# CALLERS/REFS TO COMMAND BUILDERS
+0x007014 FUN_00007014@0x007014 refs=[(28636, 'UNCONDITIONAL_CALL', 'PBL_transceiver_config@0x006FCC'), (28642, 'UNCONDITIONAL_CALL', 'PBL_transceiver_config@0x006FCC')]
+0x007034 FUN_00007034@0x007034 refs=[(28900, 'UNCONDITIONAL_CALL', 'FUN_00007082@0x007082'), (28940, 'UNCONDITIONAL_CALL', 'FUN_00007082@0x007082'), (28968, 'UNCONDITIONAL_CALL', 'FUN_00007082@0x007082')]
+0x007054 FUN_00007054@0x007054 refs=[(28712, 'UNCONDITIONAL_CALL', 'FUN_00007014@0x007014'), (28744, 'UNCONDITIONAL_CALL', 'FUN_00007034@0x007034')]
+0x007082 FUN_00007082@0x007082 refs=[(28680, 'UNCONDITIONAL_CALL', 'PBL_transceiver_config@0x006FCC')]

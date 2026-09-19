@@ -1,0 +1,14 @@
+  peek hook        @0x10B764  4B  (guard OK)
+  peek cave        @0x118000  438B  (guard OK)
+  peek->rs chain   @0x1181B2  4B  (guard OK)
+  rs/poke cave     @0x119000  1878B  (guard OK)
+  latch hook       @0x04135C  4B  (guard OK)
+  latch cave       @0x11A000  208B  (guard OK)
+
+  sum8 0x7572 -> 0xE7F8
+  crc16 block 0x10020 -> 0x7CBD
+  crc16 block 0x10000 -> 0x52E7
+  crc32 file -> 0xECBC6BAC
+
+WROTE /home/gl/Projects/ford/BCM/Research/work/ign-relay/JV6T-14C094-AD_latch-clock-bench.VBF 
+  sha256 3927ec720b1e5742cab78370b4728365ac882f1f9fd1602d19c4d3545ed06e41

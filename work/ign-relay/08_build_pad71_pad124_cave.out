@@ -1,0 +1,27 @@
+WARNING: Final field name in class ghidra.util.charset.CharsetInfo has been mutated reflectively by class com.google.gson.internal.bind.ReflectiveTypeAdapterFactory$2 in unnamed module @28b46423 (file:/opt/ghidra/Ghidra/Framework/Generic/lib/gson-2.13.2.jar)
+WARNING: Use --enable-final-field-mutation=ALL-UNNAMED to avoid a warning
+WARNING: Mutating final fields will be blocked in a future release unless final field mutation is enabled
+cave len=52 end=0x11A034
+PE7 hook=780D70B4 OEM=79FF8586
+PH12 hook=780D70AC OEM=79FF857E
+
+=== dual-actuator CAVE ===
+  0011a000 18 21 06 F0  e_stwu r1,-0x10(r1)
+  0011a004 54 A1 00 08  e_stw r5,0x8(r1)
+  0011a008 70 A8 E0 01  e_lis r5,0x4001
+  0011a00c 1C A5 10 60  e_add16i r5,r5,0x1060
+  0011a010 30 A5 00 00  e_lbz r5,0x0(r5)
+  0011a014 2A 15        se_cmpi r5,0x1
+  0011a016 7A 12 00 10  e_beq cr0,0x0011a026
+  0011a01a 2A 25        se_cmpi r5,0x2
+  0011a01c 7A 02 00 0C  e_bne cr0,0x0011a028
+  0011a020 48 04        se_li r4,0x0
+  0011a022 78 00 00 06  e_b 0x0011a028
+  0011a026 48 14        se_li r4,0x1
+  0011a028 50 A1 00 08  e_lwz r5,0x8(r1)
+  0011a02c 1C 21 00 10  e_add16i r1,r1,0x10
+  0011a030 79 F2 14 A2  e_b 0x0003b4d2
+=== PE7 HOOK 0x042F4C -> e_b 0x0011a000 ===
+=== PH12 HOOK 0x042F54 -> e_b 0x0011a000 ===
+
+saved dual_actuator_blobs.json

@@ -1,0 +1,524 @@
+WARNING: Final field name in class ghidra.util.charset.CharsetInfo has been mutated reflectively by class com.google.gson.internal.bind.ReflectiveTypeAdapterFactory$2 in unnamed module @28b46423 (file:/opt/ghidra/Ghidra/Framework/Generic/lib/gson-2.13.2.jar)
+WARNING: Use --enable-final-field-mutation=ALL-UNNAMED to avoid a warning
+WARNING: Mutating final fields will be blocked in a future release unless final field mutation is enabled
+# PBL DSPI CONFIG TABLE @0x6C80 stride 0x14
+rec0 @0x006C80 010000008001300000000000fa03000200010000 u32=['0x01000000', '0x80013000', '0x00000000', '0xFA030002', '0x00010000']
+rec1 @0x006C94 010000008001300001000000b803000210000000 u32=['0x01000000', '0x80013000', '0x01000000', '0xB8030002', '0x10000000']
+rec2 @0x006CA8 00000000800e30000100000078ac112410080000 u32=['0x00000000', '0x800E3000', '0x01000000', '0x78AC1124', '0x10080000']
+rec3 @0x006CBC 0213182106e80080780000590093000519618018 u32=['0x02131821', '0x06E80080', '0x78000059', '0x00930005', '0x19618018']
+
+# ENTRY PREDECESSORS / POINTER REFS
+entry=0x006E6E FUN_00006e6e@0x006E6E prev=006E6C  se_blr      refs=3
+  0x006F7C UNCONDITIONAL_CALL     PBL_pad_pulse@0x006F70                 006F7C  e_bl       0x00006e6e
+  0x006FA8 UNCONDITIONAL_CALL     PBL_spi_read_reg@0x006F98              006FA8  e_bl       0x00006e6e
+  0x006FD6 UNCONDITIONAL_CALL     PBL_transceiver_config@0x006FCC        006FD6  e_bl       0x00006e6e
+entry=0x0071EE FUN_000071ee@0x0071EE prev=0071EC  se_blr      refs=3
+  0x006F88 UNCONDITIONAL_CALL     PBL_pad_pulse@0x006F70                 006F88  e_bl       0x000071ee
+  0x006FBA UNCONDITIONAL_CALL     PBL_spi_read_reg@0x006F98              006FBA  e_bl       0x000071ee
+  0x007076 UNCONDITIONAL_CALL     FUN_00007054@0x007054                  007076  e_bl       0x000071ee
+entry=0x110ED2 APP_dspi1_pads_init@0x110ED2 prev=110ECE  e_add16i   r0 r0 0x3001 refs=0
+entry=0x110F22 FUN_00110f22@0x110F22 prev=110F20  se_sth     r3 0x0(r7) refs=0
+entry=0x1112E0 APP_dspi1_pads_init_full@0x1112E0 prev=1112DC  e_add16i   r0 r0 0x3001 refs=0
+
+# PAYLOAD CELL 0x40000072 REFS
+refs=2
+  0x0349E2 WRITE                  FUN_000349d2@0x0349D2                  0349E2  e_sth      r0 0x52(r31)
+  0x110F26 READ                   FUN_00110f22@0x110F22                  110F26  e_lhz      r7 0x72(r7)
+
+# TARGET-READER -> PAYLOAD-REF FUNCTION PATHS depth<=8
+rows=0
+
+## LIST 0x006F60..0x0070A0
+7800000F  006F62  e_bl       0x00006f70
+C3F1  006F66  se_lwz     r31 0xc(r1)
+C501  006F68  se_lwz     r0 0x14(r1)
+20F1  006F6A  se_addi    r1 0x10
+0090  006F6C  se_mtlr    r0
+0004  006F6E  se_blr     
+0080  006F70  se_mflr    r0
+D101  006F72  se_stw     r0 0x4(r1)
+182106F0  006F74  e_stwu     r1 -0x10(r1)
+0234  006F78  se_mtar    r12 r3
+4803  006F7A  se_li      r3 0x0
+79FFFEF3  006F7C  e_bl       0x00006e6e
+0344  006F80  se_mfar    r4 r12
+4803  006F82  se_li      r3 0x0
+18A18008  006F84  e_addi     r5 r1 0x8
+78000267  006F88  e_bl       0x000071ee
+A471  006F8C  se_lhz     r7 0x8(r1)
+0173  006F8E  se_mr      r3 r7
+C501  006F90  se_lwz     r0 0x14(r1)
+20F1  006F92  se_addi    r1 0x10
+0090  006F94  se_mtlr    r0
+0004  006F96  se_blr     
+0080  006F98  se_mflr    r0
+182106F0  006F9A  e_stwu     r1 -0x10(r1)
+D3F1  006F9E  se_stw     r31 0xc(r1)
+D501  006FA0  se_stw     r0 0x14(r1)
+0234  006FA2  se_mtar    r12 r3
+014F  006FA4  se_mr      r31 r4
+4813  006FA6  se_li      r3 0x1
+79FFFEC7  006FA8  e_bl       0x00006e6e
+1987C0FF  006FAC  e_andi     r7 r12 0xff
+00E7  006FB0  se_extzh   r7
+0174  006FB2  se_mr      r4 r7
+4813  006FB4  se_li      r3 0x1
+18A18008  006FB6  e_addi     r5 r1 0x8
+78000235  006FBA  e_bl       0x000071ee
+8971  006FBE  se_lbz     r7 0x9(r1)
+907F  006FC0  se_stb     r7 0x0(r31)
+C3F1  006FC2  se_lwz     r31 0xc(r1)
+C501  006FC4  se_lwz     r0 0x14(r1)
+20F1  006FC6  se_addi    r1 0x10
+0090  006FC8  se_mtlr    r0
+0004  006FCA  se_blr     
+0080  006FCC  se_mflr    r0
+D101  006FCE  se_stw     r0 0x4(r1)
+182106F8  006FD0  e_stwu     r1 -0x8(r1)
+4823  006FD4  se_li      r3 0x2
+79FFFE99  006FD6  e_bl       0x00006e6e
+4843  006FDA  se_li      r3 0x4
+78000039  006FDC  e_bl       0x00007014
+4853  006FE0  se_li      r3 0x5
+78000033  006FE2  e_bl       0x00007014
+4877  006FE6  se_li      r7 0x7
+6C47  006FE8  se_slwi    r7 0x4
+70E0C007  006FEA  e_or2i     r7 0x7
+6C47  006FEE  se_slwi    r7 0x4
+70E0C007  006FF0  e_or2i     r7 0x7
+6C47  006FF4  se_slwi    r7 0x4
+70E0C003  006FF6  e_or2i     r7 0x3
+6C47  006FFA  se_slwi    r7 0x4
+70E0C007  006FFC  e_or2i     r7 0x7
+6C47  007000  se_slwi    r7 0x4
+70E0C007  007002  e_or2i     r7 0x7
+0173  007006  se_mr      r3 r7
+7800007B  007008  e_bl       0x00007082
+C301  00700C  se_lwz     r0 0xc(r1)
+2071  00700E  se_addi    r1 0x8
+0090  007010  se_mtlr    r0
+0004  007012  se_blr     
+0080  007014  se_mflr    r0
+D101  007016  se_stw     r0 0x4(r1)
+182106F8  007018  e_stwu     r1 -0x8(r1)
+0135  00701C  se_mr      r5 r3
+6386  00701E  se_bgeni   r6 0x18
+4807  007020  se_li      r7 0x0
+4456  007022  se_or      r6 r5
+0163  007024  se_mr      r3 r6
+0174  007026  se_mr      r4 r7
+7800002D  007028  e_bl       0x00007054
+C301  00702C  se_lwz     r0 0xc(r1)
+2071  00702E  se_addi    r1 0x8
+0090  007030  se_mtlr    r0
+0004  007032  se_blr     
+0080  007034  se_mflr    r0
+D101  007036  se_stw     r0 0x4(r1)
+182106F8  007038  e_stwu     r1 -0x8(r1)
+0135  00703C  se_mr      r5 r3
+0146  00703E  se_mr      r6 r4
+4807  007040  se_li      r7 0x0
+4457  007042  se_or      r7 r5
+0173  007044  se_mr      r3 r7
+0164  007046  se_mr      r4 r6
+7800000D  007048  e_bl       0x00007054
+C301  00704C  se_lwz     r0 0xc(r1)
+2071  00704E  se_addi    r1 0x8
+0090  007050  se_mtlr    r0
+0004  007052  se_blr     
+0080  007054  se_mflr    r0
+D101  007056  se_stw     r0 0x4(r1)
+182106F0  007058  e_stwu     r1 -0x10(r1)
+0137  00705C  se_mr      r7 r3
+0146  00705E  se_mr      r6 r4
+4805  007060  se_li      r5 0x0
+0175  007062  se_mr      r5 r7
+7CA74070  007064  e_slwi     r7 r5 0x8
+00E7  007068  se_extzh   r7
+0175  00706A  se_mr      r5 r7
+4465  00706C  se_or      r5 r6
+0154  00706E  se_mr      r4 r5
+4823  007070  se_li      r3 0x2
+18A18008  007072  e_addi     r5 r1 0x8
+78000179  007076  e_bl       0x000071ee
+C501  00707A  se_lwz     r0 0x14(r1)
+20F1  00707C  se_addi    r1 0x10
+0090  00707E  se_mtlr    r0
+0004  007080  se_blr     
+0080  007082  se_mflr    r0
+D101  007084  se_stw     r0 0x4(r1)
+182106F0  007086  e_stwu     r1 -0x10(r1)
+0135  00708A  se_mr      r5 r3
+74A7063F  00708C  e_rlwinm   r7 r5 0x0 0x18 0x1f
+9871  007090  se_stb     r7 0x8(r1)
+18E18008  007092  e_addi     r7 r1 0x8
+18C78001  007096  e_addi     r6 r7 0x1
+7CA74470  00709A  e_srwi     r7 r5 0x8
+00C7  00709E  se_extzb   r7
+
+## LIST 0x0071EE..0x007288
+0136  0071EE  se_mr      r6 r3
+7CC71070  0071F0  e_slwi     r7 r6 0x2
+0476  0071F4  se_add     r6 r7
+6C26  0071F6  se_slwi    r6 0x2
+70E0E000  0071F8  e_lis      r7 0x0
+1CE76C80  0071FC  e_add16i   r7 r7 0x6c80
+0467  007200  se_add     r7 r6
+8077  007202  se_lbz     r7 0x0(r7)
+2A07  007204  se_cmpi    r7 0x0
+E204  007206  se_bne     cr0 0x0000720e
+71804800  007208  e_li       r12 -0x70000
+E803  00720C  se_b       0x00007212
+71884800  00720E  e_li       r12 -0x6c000
+2C86  007212  se_bmaski  r6 0x8
+E803  007214  se_b       0x0000721a
+2406  007216  se_subi    r6 0x1
+00C6  007218  se_extzb   r6
+50EC002C  00721A  e_lwz      r7 0x2c(r12)
+70E0EA00  00721E  e_and2is.  r7 0x200
+E602  007222  se_beq     cr0 0x00007226
+E804  007224  se_b       0x0000722c
+1886A800  007226  e_cmpli    cr0 r6 0x0
+E5F6  00722A  se_bgt     cr0 0x00007216
+2A06  00722C  se_cmpi    r6 0x0
+E62C  00722E  se_beq     cr0 0x00007286
+0136  007230  se_mr      r6 r3
+7CC71070  007232  e_slwi     r7 r6 0x2
+0476  007236  se_add     r6 r7
+6C26  007238  se_slwi    r6 0x2
+70E0E000  00723A  e_lis      r7 0x0
+1CE76C80  00723E  e_add16i   r7 r7 0x6c80
+0467  007242  se_add     r7 r6
+C477  007244  se_lwz     r7 0x10(r7)
+4447  007246  se_or      r7 r4
+54EC0034  007248  e_stw      r7 0x34(r12)
+50EC002C  00724C  e_lwz      r7 0x2c(r12)
+6467  007250  se_bseti   r7 0x6
+54EC002C  007252  e_stw      r7 0x2c(r12)
+2C86  007256  se_bmaski  r6 0x8
+E803  007258  se_b       0x0000725e
+2406  00725A  se_subi    r6 0x1
+00C6  00725C  se_extzb   r6
+50EC002C  00725E  e_lwz      r7 0x2c(r12)
+70E0E802  007262  e_and2is.  r7 0x2
+E602  007266  se_beq     cr0 0x0000726a
+E804  007268  se_b       0x00007270
+1886A800  00726A  e_cmpli    cr0 r6 0x0
+E5F6  00726E  se_bgt     cr0 0x0000725a
+2A06  007270  se_cmpi    r6 0x0
+E60A  007272  se_beq     cr0 0x00007286
+50EC0038  007274  e_lwz      r7 0x38(r12)
+00E7  007278  se_extzh   r7
+B075  00727A  se_sth     r7 0x0(r5)
+50EC002C  00727C  e_lwz      r7 0x2c(r12)
+64E7  007280  se_bseti   r7 0xe
+54EC002C  007282  e_stw      r7 0x2c(r12)
+0004  007286  se_blr     
+
+## LIST 0x110EA0..0x110F60
+50070090  110EA0  e_lwz      r0 0x90(r7)
+6550  110EA4  se_bseti   r0 0x15
+54070090  110EA6  e_stw      r0 0x90(r7)
+50C70068  110EAA  e_lwz      r6 0x68(r7)
+50070040  110EAE  e_lwz      r0 0x40(r7)
+0760  110EB2  se_subf    r0 r6
+50C70044  110EB4  e_lwz      r6 0x44(r7)
+0D60  110EB8  se_cmpl    r0 r6
+E106  110EBA  se_ble     cr0 0x00110ec6
+50070090  110EBC  e_lwz      r0 0x90(r7)
+6540  110EC0  se_bseti   r0 0x14
+54070090  110EC2  e_stw      r0 0x90(r7)
+0004  110EC6  se_blr     
+2D00  110EC8  se_bmaski  r0 0x10
+7010E005  110ECA  e_lis      r0 0x8005
+1C003001  110ECE  e_add16i   r0 r0 0x3001
+70C84800  110ED2  e_li       r6 -0x6c000
+D006  110ED6  se_stw     r0 0x0(r6)
+4800  110ED8  se_li      r0 0x0
+DC06  110EDA  se_stw     r0 0x30(r6)
+7013E20A  110EDC  e_lis      r0 0x9a0a
+DB06  110EE0  se_stw     r0 0x2c(r6)
+70EFE201  110EE2  e_lis      r7 0x7a01
+1CE71101  110EE6  e_add16i   r7 r7 0x1101
+D376  110EEA  se_stw     r7 0xc(r6)
+C006  110EEC  se_lwz     r0 0x0(r6)
+70F8E3F9  110EEE  e_lis      r7 0xc3f9
+7098E3F9  110EF2  e_lis      r4 0xc3f9
+61F0  110EF6  se_bclri   r0 0x1f
+D006  110EF8  se_stw     r0 0x0(r6)
+6370  110EFA  se_bgeni   r0 0x17
+5C070120  110EFC  e_sth      r0 0x120(r7)
+70010200  110F00  e_li       r0 0xa00
+5C070122  110F04  e_sth      r0 0x122(r7)
+5C070124  110F08  e_sth      r0 0x124(r7)
+5C070126  110F0C  e_sth      r0 0x126(r7)
+1C840508  110F10  e_add16i   r4 r4 0x508
+4820  110F14  se_li      r0 0x2
+9004  110F16  se_stb     r0 0x0(r4)
+70600600  110F18  e_li       r3 0x600
+18E780BE  110F1C  e_addi     r7 r7 0xbe
+B037  110F20  se_sth     r3 0x0(r7)
+70E8E000  110F22  e_lis      r7 0x4000
+58E70072  110F26  e_lhz      r7 0x72(r7)
+70A0E00F  110F2A  e_lis      r5 0xf
+64F7  110F2E  se_bseti   r7 0xf
+DD76  110F30  se_stw     r7 0x34(r6)
+1CA54240  110F32  e_add16i   r5 r5 0x4240
+E802  110F36  se_b       0x00110f3a
+2405  110F38  se_subi    r5 0x1
+CB06  110F3A  se_lwz     r0 0x2c(r6)
+66E0  110F3C  se_btsti   r0 0xe
+E203  110F3E  se_bne     cr0 0x00110f44
+2A05  110F40  se_cmpi    r5 0x0
+E2FB  110F42  se_bne     cr0 0x00110f38
+CE06  110F44  se_lwz     r0 0x38(r6)
+7013E20A  110F46  e_lis      r0 0x9a0a
+DB06  110F4A  se_stw     r0 0x2c(r6)
+C006  110F4C  se_lwz     r0 0x0(r6)
+65F0  110F4E  se_bseti   r0 0x1f
+D006  110F50  se_stw     r0 0x0(r6)
+0004  110F52  se_blr     
+0080  110F54  se_mflr    r0
+79FFFA1B  110F56  e_bl       0x00110970
+7018E3FF  110F5A  e_lis      r0 0xc3ff
+1C00C008  110F5E  e_add16i   r0 r0 -0x3ff8
+
+## LIST 0x1112C0..0x1113A8
+1CE7064D  1112C0  e_add16i   r7 r7 0x64d
+9007  1112C4  se_stb     r0 0x0(r7)
+79FFF6B8  1112C6  e_b        0x0011097e
+0080  1112CA  se_mflr    r0
+79FFF68B  1112CC  e_bl       0x00110956
+73E7E601  1112D0  e_lis      r31 0x3e01
+1FFF5002  1112D4  e_add16i   r31 r31 0x5002
+7010E005  1112D8  e_lis      r0 0x8005
+1C003001  1112DC  e_add16i   r0 r0 0x3001
+70C84800  1112E0  e_li       r6 -0x6c000
+D006  1112E4  se_stw     r0 0x0(r6)
+4800  1112E6  se_li      r0 0x0
+DC06  1112E8  se_stw     r0 0x30(r6)
+70B3E20A  1112EA  e_lis      r5 0x9a0a
+DB56  1112EE  se_stw     r5 0x2c(r6)
+D3F6  1112F0  se_stw     r31 0xc(r6)
+C006  1112F2  se_lwz     r0 0x0(r6)
+637F  1112F4  se_bgeni   r31 0x17
+61F0  1112F6  se_bclri   r0 0x1f
+D006  1112F8  se_stw     r0 0x0(r6)
+7018E3F9  1112FA  e_lis      r0 0xc3f9
+180080BE  1112FE  e_addi     r0 r0 0xbe
+1BA08062  111302  e_addi     r29 r0 0x62
+B0FD  111306  se_sth     r31 0x0(r29)
+1B808064  111308  e_addi     r28 r0 0x64
+73E10200  11130C  e_li       r31 0xa00
+B0FC  111310  se_sth     r31 0x0(r28)
+1B808066  111312  e_addi     r28 r0 0x66
+B0FC  111316  se_sth     r31 0x0(r28)
+73A00600  111318  e_li       r29 0x600
+B0D0  11131C  se_sth     r29 0x0(r0)
+18008068  11131E  e_addi     r0 r0 0x68
+B0F0  111322  se_sth     r31 0x0(r0)
+73F8E3F9  111324  e_lis      r31 0xc3f9
+4820  111328  se_li      r0 0x2
+1FFF0508  11132A  e_add16i   r31 r31 0x508
+900F  11132E  se_stb     r0 0x0(r31)
+73C0E00F  111330  e_lis      r30 0xf
+7010E004  111334  e_lis      r0 0x8004
+1FDE4240  111338  e_add16i   r30 r30 0x4240
+2020  11133C  se_addi    r0 0x3
+DD06  11133E  se_stw     r0 0x34(r6)
+01E7  111340  se_mr      r7 r30
+E802  111342  se_b       0x00111346
+2407  111344  se_subi    r7 0x1
+CB06  111346  se_lwz     r0 0x2c(r6)
+66E0  111348  se_btsti   r0 0xe
+E203  11134A  se_bne     cr0 0x00111350
+2A07  11134C  se_cmpi    r7 0x0
+E2FB  11134E  se_bne     cr0 0x00111344
+CE06  111350  se_lwz     r0 0x38(r6)
+DB56  111352  se_stw     r5 0x2c(r6)
+23D4  111354  se_cmpli   r4 0x1e
+E005  111356  se_bge     cr0 0x00111360
+2A03  111358  se_cmpi    r3 0x0
+E603  11135A  se_beq     cr0 0x00111360
+4840  11135C  se_li      r0 0x4
+E803  11135E  se_b       0x00111364
+700000A8  111360  e_li       r0 0xa8
+70F0E004  111364  e_lis      r7 0x8004
+4407  111368  se_or      r7 r0
+DD76  11136A  se_stw     r7 0x34(r6)
+01E7  11136C  se_mr      r7 r30
+E802  11136E  se_b       0x00111372
+2407  111370  se_subi    r7 0x1
+CB06  111372  se_lwz     r0 0x2c(r6)
+66E0  111374  se_btsti   r0 0xe
+E203  111376  se_bne     cr0 0x0011137c
+2A07  111378  se_cmpi    r7 0x0
+E2FB  11137A  se_bne     cr0 0x00111370
+CE06  11137C  se_lwz     r0 0x38(r6)
+DB56  11137E  se_stw     r5 0x2c(r6)
+62D0  111380  se_bgeni   r0 0xd
+DD06  111382  se_stw     r0 0x34(r6)
+01E7  111384  se_mr      r7 r30
+E802  111386  se_b       0x0011138a
+2407  111388  se_subi    r7 0x1
+CB06  11138A  se_lwz     r0 0x2c(r6)
+66E0  11138C  se_btsti   r0 0xe
+E203  11138E  se_bne     cr0 0x00111394
+2A07  111390  se_cmpi    r7 0x0
+E2FB  111392  se_bne     cr0 0x00111388
+CE36  111394  se_lwz     r3 0x38(r6)
+DB56  111396  se_stw     r5 0x2c(r6)
+C006  111398  se_lwz     r0 0x0(r6)
+23D4  11139A  se_cmpli   r4 0x1e
+65F0  11139C  se_bseti   r0 0x1f
+D006  11139E  se_stw     r0 0x0(r6)
+00C3  1113A0  se_extzb   r3
+E002  1113A2  se_bge     cr0 0x001113a6
+0023  1113A4  se_not     r3
+0004  1113A6  se_blr     
+
+# DECOMPILES PBL CALLERS + PAYLOAD REFS
+
+## PBL_pads_bootmode@0x006E00
+
+/* 'PBL1' hook: drives the boot/transceiver pads.
+     GPDO[107] PG11 <- 1 ; GPDO[34] PC2 <- 1 ; 20x PBL_pad_pulse(0x2E50)
+     then PBL_transceiver_config(); GPDO[145] PJ1 <- 1;
+     GPDO[133] PI5 <- 1 ; GPDO[34] PC2 <- 0.
+   PG11/PC2/PJ1/PI5 are the UJA1078 SBC control lines (EN/INH/WAKE/STB). */
+
+void PBL_pads_bootmode(void)
+
+{
+  uint uVar1;
+  
+  SIUL_GPDO_PG11 = 1;
+  SIUL_GPDO_PC2 = 1;
+  uVar1 = 0;
+  do {
+    PBL_pad_pulse(0x2e50);
+    uVar1 = uVar1 + 1;
+  } while (uVar1 < 0x14);
+  PBL_transceiver_config();
+  SIUL_GPDO_PJ1 = 1;
+  SIUL_GPDO_PI5 = 1;
+  SIUL_GPDO_PC2 = 0;
+  return;
+}
+
+
+
+## PBL_pad_pulse@0x006F70
+
+/* DSPI/serial transaction helper used to talk to the SBC: selects the
+   device (PBL_spi_select(0)) and pushes a 24-bit word. */
+
+undefined2 PBL_pad_pulse(undefined8 param_1)
+
+{
+  undefined2 local_8 [4];
+  
+  FUN_00006e6e(0);
+  FUN_000071ee(0,param_1,local_8);
+  return local_8[0];
+}
+
+
+
+## PBL_spi_read_reg@0x006F98
+
+/* 'PBLD' hook: single-register read over the SBC DSPI channel 1. */
+
+void PBL_spi_read_reg(ulonglong param_1,undefined1 *param_2)
+
+{
+  undefined1 uStack_8;
+  undefined1 local_7;
+  
+  FUN_00006e6e(1);
+  FUN_000071ee(1,param_1 & 0xff,&uStack_8);
+  *param_2 = local_7;
+  return;
+}
+
+
+
+## PBL_transceiver_config@0x006FCC
+
+/* Configures the companion transceiver over DSPI: channel 2 select,
+   two register writes (4,5) and command word 0x777377. */
+
+void PBL_transceiver_config(void)
+
+{
+  FUN_00006e6e(2);
+  FUN_00007014(4);
+  FUN_00007014(5);
+  FUN_00007082(0x777377);
+  return;
+}
+
+
+
+## FUN_00007054@0x007054
+
+void FUN_00007054(short param_1,ulonglong param_2)
+
+{
+  undefined1 auStack_8 [8];
+  
+  FUN_000071ee(2,(ushort)(param_1 << 8) | param_2,auStack_8);
+  return;
+}
+
+
+
+## FUN_000349d2@0x0349D2
+
+void FUN_000349d2(void)
+
+{
+  undefined4 uVar1;
+  undefined2 in_r0;
+  undefined1 uVar2;
+  int unaff_r29;
+  undefined4 *unaff_r30;
+  int unaff_r31;
+  
+  uVar2 = DAT_40007bdc;
+  *(undefined2 *)(unaff_r31 + 0x50) = in_r0;
+  *(undefined2 *)(unaff_r31 + 0x52) = 0x300;
+  *(undefined1 *)(unaff_r31 + 0x54) = uVar2;
+  uVar1 = DAT_40007bd8;
+  *(undefined4 *)(unaff_r31 + 0x58) = uVar1;
+  uVar1 = DAT_40003a7c;
+  *(undefined4 *)(unaff_r31 + 0x5c) = uVar1;
+  uVar2 = FUN_00048354();
+  uVar1 = *unaff_r30;
+  *(undefined1 *)(unaff_r31 + 0x60) = uVar2;
+  *(undefined4 *)(unaff_r31 + 0x68) = uVar1;
+  *(undefined1 *)(unaff_r31 + 0x80) = *(undefined1 *)(unaff_r29 + 2);
+  return;
+}
+
+
+
+## FUN_00110f22@0x110F22
+
+void FUN_00110f22(void)
+
+{
+  ushort uVar1;
+  int iVar2;
+  uint *in_r6;
+  
+  uVar1 = DAT_40000072;
+  in_r6[0xd] = uVar1 | 0x10000;
+  for (iVar2 = 1000000; ((in_r6[0xb] >> 0x11 & 1) == 0 && (iVar2 != 0)); iVar2 = iVar2 + -1) {
+  }
+  in_r6[0xb] = 0x9a0a0000;
+  *in_r6 = *in_r6 | 1;
+  return;
+}
+
+

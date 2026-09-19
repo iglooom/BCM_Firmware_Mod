@@ -1,0 +1,68 @@
+WARNING: Final field name in class ghidra.util.charset.CharsetInfo has been mutated reflectively by class com.google.gson.internal.bind.ReflectiveTypeAdapterFactory$2 in unnamed module @28b46423 (file:/opt/ghidra/Ghidra/Framework/Generic/lib/gson-2.13.2.jar)
+WARNING: Use --enable-final-field-mutation=ALL-UNNAMED to avoid a warning
+WARNING: Mutating final fields will be blocked in a future release unless final field mutation is enabled
+cave len=208 end=0x11A0D0 hook=780D8CA4
+scratch 0x40011100 refs=0
+scratch 0x40011101 refs=0
+scratch 0x40011102 refs=0
+=== LATCH CLOCK CAVE ===
+  0011a000 18 21 06 E0  e_stwu r1,-0x20(r1)
+  0011a004 54 01 00 08  e_stw r0,0x8(r1)
+  0011a008 54 A1 00 0C  e_stw r5,0xc(r1)
+  0011a00c 54 C1 00 10  e_stw r6,0x10(r1)
+  0011a010 54 E1 00 14  e_stw r7,0x14(r1)
+  0011a014 70 C8 E0 01  e_lis r6,0x4001
+  0011a018 1C C6 11 00  e_add16i r6,r6,0x1100
+  0011a01c 30 A6 00 00  e_lbz r5,0x0(r6)
+  0011a020 2A 05        se_cmpi r5,0x0
+  0011a022 7A 12 00 88  e_beq cr0,0x0011a0aa
+  0011a026 2A 45        se_cmpi r5,0x4
+  0011a028 7A 11 00 8C  e_bgt cr0,0x0011a0b4
+  0011a02c 30 06 00 02  e_lbz r0,0x2(r6)
+  0011a030 7C 05 00 40  cmplw r5,r0
+  0011a034 7A 12 00 80  e_beq cr0,0x0011a0b4
+  0011a038 30 E6 00 01  e_lbz r7,0x1(r6)
+  0011a03c 2A 07        se_cmpi r7,0x0
+  0011a03e 7A 12 00 3C  e_beq cr0,0x0011a07a
+  0011a042 2A 17        se_cmpi r7,0x1
+  0011a044 7A 12 00 1E  e_beq cr0,0x0011a062
+  0011a048 70 F8 E3 F9  e_lis r7,0xc3f9
+  0011a04c 70 E0 C6 00  e_or2i r7,0x600
+  0011a050 48 00        se_li r0,0x0
+  0011a052 34 07 00 22  e_stb r0,0x22(r7)
+  0011a056 34 A6 00 02  e_stb r5,0x2(r6)
+  0011a05a 34 06 00 01  e_stb r0,0x1(r6)
+  0011a05e 78 00 00 56  e_b 0x0011a0b4
+  0011a062 70 F8 E3 F9  e_lis r7,0xc3f9
+  0011a066 70 E0 C6 00  e_or2i r7,0x600
+  0011a06a 48 10        se_li r0,0x1
+  0011a06c 34 07 00 22  e_stb r0,0x22(r7)
+  0011a070 48 20        se_li r0,0x2
+  0011a072 34 06 00 01  e_stb r0,0x1(r6)
+  0011a076 78 00 00 3E  e_b 0x0011a0b4
+  0011a07a 70 F8 E3 F9  e_lis r7,0xc3f9
+  0011a07e 70 E0 C6 00  e_or2i r7,0x600
+  0011a082 48 00        se_li r0,0x0
+  0011a084 34 07 00 22  e_stb r0,0x22(r7)
+  0011a088 18 05 84 FF  e_addi r0,r5,-0x1
+  0011a08c 01 05        se_mr r5,r0
+  0011a08e 18 A5 C8 01  e_andi. r5,r5,0x1
+  0011a092 34 A7 00 6B  e_stb r5,0x6b(r7)
+  0011a096 68 10        se_srwi r0,0x1
+  0011a098 18 00 C8 01  e_andi. r0,r0,0x1
+  0011a09c 34 07 00 23  e_stb r0,0x23(r7)
+  0011a0a0 48 10        se_li r0,0x1
+  0011a0a2 34 06 00 01  e_stb r0,0x1(r6)
+  0011a0a6 78 00 00 0E  e_b 0x0011a0b4
+  0011a0aa 48 00        se_li r0,0x0
+  0011a0ac 34 06 00 01  e_stb r0,0x1(r6)
+  0011a0b0 34 06 00 02  e_stb r0,0x2(r6)
+  0011a0b4 50 01 00 08  e_lwz r0,0x8(r1)
+  0011a0b8 50 A1 00 0C  e_lwz r5,0xc(r1)
+  0011a0bc 50 C1 00 10  e_lwz r6,0x10(r1)
+  0011a0c0 50 E1 00 14  e_lwz r7,0x14(r1)
+  0011a0c4 1C 21 00 20  e_add16i r1,r1,0x20
+  0011a0c8 73 E8 E0 00  e_lis r31,0x4000
+  0011a0cc 79 F2 72 94  e_b 0x00041360
+HOOK e_b 0x0011a000
+saved latch_clock_blobs.json

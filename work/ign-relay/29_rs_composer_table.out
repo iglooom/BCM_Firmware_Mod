@@ -1,0 +1,488 @@
+WARNING: Final field name in class ghidra.util.charset.CharsetInfo has been mutated reflectively by class com.google.gson.internal.bind.ReflectiveTypeAdapterFactory$2 in unnamed module @28b46423 (file:/opt/ghidra/Ghidra/Framework/Generic/lib/gson-2.13.2.jar)
+WARNING: Use --enable-final-field-mutation=ALL-UNNAMED to avoid a warning
+WARNING: Mutating final fields will be blocked in a future release unless final field mutation is enabled
+SCOPE table/computed-call edge for function pointer stored at flash 0x1DBB0 -> 0x2A16A
+CONTROL pointer ref PASS
+TABLE_HEX 0x1DB60..0x1DC5F 00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+
+TARGET 0x01DBA0
+
+TARGET 0x01DBA4
+
+TARGET 0x01DBA8
+
+TARGET 0x01DBAC
+
+TARGET 0x01DBB0
+
+TARGET 0x01DBB4
+
+TARGET 0x01DBB8
+
+TARGET 0x01DBBC
+
+TARGET 0x0233EE
+ from=0x0234E0 type=UNCONDITIONAL_CALL fn=UNSWEPT ins=se_bl 0x000233ee
+ from=0x0236D6 type=UNCONDITIONAL_CALL fn=UNSWEPT ins=e_bl 0x000233ee
+ from=0x023906 type=UNCONDITIONAL_CALL fn=UNSWEPT ins=e_bl 0x000233ee
+ from=0x023B96 type=UNCONDITIONAL_CALL fn=UNSWEPT ins=e_bl 0x000233ee
+ from=0x023E7A type=UNCONDITIONAL_CALL fn=UNSWEPT ins=e_bl 0x000233ee
+ from=0x0241AC type=UNCONDITIONAL_CALL fn=UNSWEPT ins=e_bl 0x000233ee
+ from=0x024502 type=UNCONDITIONAL_CALL fn=UNSWEPT ins=e_bl 0x000233ee
+ from=0x024888 type=UNCONDITIONAL_CALL fn=UNSWEPT ins=e_bl 0x000233ee
+ from=0x024C28 type=UNCONDITIONAL_CALL fn=UNSWEPT ins=e_bl 0x000233ee
+ from=0x024F88 type=UNCONDITIONAL_CALL fn=UNSWEPT ins=e_bl 0x000233ee
+ from=0x0252E8 type=UNCONDITIONAL_CALL fn=UNSWEPT ins=e_bl 0x000233ee
+ from=0x025688 type=UNCONDITIONAL_CALL fn=UNSWEPT ins=e_bl 0x000233ee
+ from=0x025B5C type=UNCONDITIONAL_CALL fn=UNSWEPT ins=e_bl 0x000233ee
+ from=0x025FEE type=UNCONDITIONAL_CALL fn=UNSWEPT ins=e_bl 0x000233ee
+ from=0x02639A type=UNCONDITIONAL_CALL fn=UNSWEPT ins=e_bl 0x000233ee
+ from=0x02674A type=UNCONDITIONAL_CALL fn=UNSWEPT ins=e_bl 0x000233ee
+ from=0x026B1C type=UNCONDITIONAL_CALL fn=UNSWEPT ins=e_bl 0x000233ee
+ from=0x026F66 type=UNCONDITIONAL_CALL fn=UNSWEPT ins=e_bl 0x000233ee
+ from=0x0273BC type=UNCONDITIONAL_CALL fn=UNSWEPT ins=e_bl 0x000233ee
+ from=0x0278A0 type=UNCONDITIONAL_CALL fn=UNSWEPT ins=e_bl 0x000233ee
+ from=0x027F42 type=UNCONDITIONAL_CALL fn=UNSWEPT ins=e_bl 0x000233ee
+ from=0x02846A type=UNCONDITIONAL_CALL fn=UNSWEPT ins=e_bl 0x000233ee
+ from=0x028754 type=UNCONDITIONAL_CALL fn=UNSWEPT ins=e_bl 0x000233ee
+ from=0x028A1E type=UNCONDITIONAL_CALL fn=UNSWEPT ins=e_bl 0x000233ee
+ from=0x028D26 type=UNCONDITIONAL_CALL fn=UNSWEPT ins=e_bl 0x000233ee
+ from=0x028FC2 type=UNCONDITIONAL_CALL fn=UNSWEPT ins=e_bl 0x000233ee
+ from=0x0291E2 type=UNCONDITIONAL_CALL fn=UNSWEPT ins=e_bl 0x000233ee
+ from=0x029406 type=UNCONDITIONAL_CALL fn=UNSWEPT ins=e_bl 0x000233ee
+ from=0x029714 type=UNCONDITIONAL_CALL fn=UNSWEPT ins=e_bl 0x000233ee
+ from=0x029A12 type=UNCONDITIONAL_CALL fn=UNSWEPT ins=e_bl 0x000233ee
+ from=0x029DB6 type=UNCONDITIONAL_CALL fn=UNSWEPT ins=e_bl 0x000233ee
+ from=0x02A174 type=UNCONDITIONAL_CALL fn=UNSWEPT ins=e_bl 0x000233ee
+ from=0x02A514 type=UNCONDITIONAL_CALL fn=UNSWEPT ins=e_bl 0x000233ee
+ from=0x02A7AC type=UNCONDITIONAL_CALL fn=UNSWEPT ins=e_bl 0x000233ee
+ from=0x02A9DC type=UNCONDITIONAL_CALL fn=UNSWEPT ins=e_bl 0x000233ee
+ from=0x02ADA4 type=UNCONDITIONAL_CALL fn=UNSWEPT ins=e_bl 0x000233ee
+ from=0x02B014 type=UNCONDITIONAL_CALL fn=UNSWEPT ins=e_bl 0x000233ee
+ from=0x02B2AA type=UNCONDITIONAL_CALL fn=UNSWEPT ins=e_bl 0x000233ee
+ from=0x02B580 type=UNCONDITIONAL_CALL fn=UNSWEPT ins=e_bl 0x000233ee
+ from=0x02B8BC type=UNCONDITIONAL_CALL fn=UNSWEPT ins=e_bl 0x000233ee
+ from=0x02BC08 type=UNCONDITIONAL_CALL fn=UNSWEPT ins=e_bl 0x000233ee
+ from=0x02BF44 type=UNCONDITIONAL_CALL fn=UNSWEPT ins=e_bl 0x000233ee
+ from=0x02C292 type=UNCONDITIONAL_CALL fn=UNSWEPT ins=e_bl 0x000233ee
+ from=0x02C5D6 type=UNCONDITIONAL_CALL fn=UNSWEPT ins=e_bl 0x000233ee
+ from=0x02C8BA type=UNCONDITIONAL_CALL fn=UNSWEPT ins=e_bl 0x000233ee
+ from=0x02CBEA type=UNCONDITIONAL_CALL fn=UNSWEPT ins=e_bl 0x000233ee
+ from=0x02CEDC type=UNCONDITIONAL_CALL fn=UNSWEPT ins=e_bl 0x000233ee
+ from=0x02D4E6 type=UNCONDITIONAL_CALL fn=UNSWEPT ins=e_bl 0x000233ee
+ from=0x02D7E2 type=UNCONDITIONAL_CALL fn=UNSWEPT ins=e_bl 0x000233ee
+ from=0x02D16E type=UNCONDITIONAL_CALL fn=FUN_0002d15e@02D15E ins=e_bl 0x000233ee
+ from=0x02D1AE type=UNCONDITIONAL_CALL fn=FUN_0002d1a6@02D1A6 ins=e_bl 0x000233ee
+ from=0x02D204 type=UNCONDITIONAL_CALL fn=FUN_0002d1fc@02D1FC ins=e_bl 0x000233ee
+ from=0x02D25A type=UNCONDITIONAL_CALL fn=FUN_0002d252@02D252 ins=e_bl 0x000233ee
+ from=0x02D2B0 type=UNCONDITIONAL_CALL fn=FUN_0002d2a8@02D2A8 ins=e_bl 0x000233ee
+ from=0x02D306 type=UNCONDITIONAL_CALL fn=FUN_0002d2fe@02D2FE ins=e_bl 0x000233ee
+ from=0x02D35C type=UNCONDITIONAL_CALL fn=FUN_0002d354@02D354 ins=e_bl 0x000233ee
+ from=0x02D3B2 type=UNCONDITIONAL_CALL fn=FUN_0002d3aa@02D3AA ins=e_bl 0x000233ee
+ from=0x02D426 type=UNCONDITIONAL_CALL fn=FUN_0002d41e@02D41E ins=e_bl 0x000233ee
+ from=0x02D6A8 type=UNCONDITIONAL_CALL fn=FUN_0002d6a0@02D6A0 ins=e_bl 0x000233ee
+ from=0x02D6FE type=UNCONDITIONAL_CALL fn=FUN_0002d6f6@02D6F6 ins=e_bl 0x000233ee
+ from=0x06216E type=UNCONDITIONAL_CALL fn=FUN_00062156@062156 ins=e_bl 0x000233ee
+
+TARGET 0x02A16A
+ from=0x01DBB0 type=DATA fn=UNSWEPT ins=None
+
+TARGET 0x045274
+ from=0x044A0C type=UNCONDITIONAL_CALL fn=FUN_00044a04@044A04 ins=e_bl 0x00045274
+
+LISTING 0x0233D0..0x023430
+0x0233DC se_lbz r3,0x1(r7)
+0x0233DE se_blr
+0x0233E0 se_lbz r3,0x0(r7)
+0x0233E2 se_blr
+0x0233E4 e_lis r7,0x4000
+0x0233E8 e_lbz r3,0x3d0d(r7)
+0x0233EC se_blr
+0x0233EE se_mflr r0
+0x0233F0 e_bl 0x0010df84
+0x0233F4 e_rlwinm r7,r3,0x1,0x17,0x1e
+0x0233F8 e_add16i r0,r7,-0x3288
+0x0233FC e_add2is r0,0x2
+0x023400 se_lhz r6,0x0(r0)
+0x023402 se_bl 0x0002333e
+0x023404 se_cmpli r3,0x6
+0x023406 se_bgt cr0,0x00023454
+0x023408 se_slwi r3,0x1
+0x02340A e_add16i r3,r3,0x341a
+0x02340E e_add2is r3,0x2
+0x023412 se_lhz r0,0x0(r3)
+0x023414 se_add r3,r0
+0x023416 se_mtctr r3
+0x023418 se_bctr
+0x02342A e_rlwinm r3,r6,0x12,0x1e,0x1f
+0x02342E se_b 0x00023458
+0x023430 e_rlwinm r3,r6,0x14,0x1e,0x1f
+
+LISTING 0x01DB80..0x01DBD0
+
+===== FUN_000233ee @0x0233EE =====
+
+uint FUN_000233ee(void)
+
+{
+  uint uVar1;
+  undefined4 uVar2;
+  
+  uVar1 = FUN_0010df84();
+  uVar1 = (uint)*(ushort *)(&DAT_0001cd78 + (uVar1 & 0xff) * 2);
+  uVar2 = FUN_0002333e();
+  switch(uVar2) {
+  case 0:
+    uVar1 = uVar1 >> 0xe & 3;
+    break;
+  case 1:
+    uVar1 = uVar1 >> 0xc & 3;
+    break;
+  case 2:
+    uVar1 = uVar1 >> 10 & 3;
+    break;
+  case 3:
+    uVar1 = uVar1 >> 8 & 3;
+    break;
+  case 4:
+    uVar1 = uVar1 >> 6 & 3;
+    break;
+  case 5:
+    uVar1 = uVar1 >> 4 & 3;
+    break;
+  case 6:
+    uVar1 = uVar1 >> 2 & 3;
+    break;
+  default:
+    uVar1 = uVar1 & 3;
+  }
+  return uVar1;
+}
+
+
+NOFUNC 0x02A16A
+
+===== FUN_0002d15e @0x02D15E =====
+
+void FUN_0002d15e(void)
+
+{
+  char cVar1;
+  undefined8 uVar2;
+  
+  cVar1 = DAT_40001d6e;
+  uVar2 = 0;
+  if (cVar1 != '\x01') {
+    uVar2 = FUN_000233ee(0x1c,0);
+  }
+  FUN_00022a6c(&DAT_40004cb0,uVar2);
+  return;
+}
+
+
+
+===== FUN_0002d1a6 @0x02D1A6 =====
+
+void FUN_0002d1a6(void)
+
+{
+  byte bVar1;
+  ulonglong uVar2;
+  
+  FUN_0010df84();
+  uVar2 = FUN_000233ee(0x28);
+  if ((int)uVar2 == 1) {
+    bVar1 = DAT_40003bff;
+    uVar2 = (ulonglong)(bVar1 >> 5 & 1 ^ 1);
+  }
+  FUN_00022a6c(&DAT_40004cbc,uVar2);
+  return;
+}
+
+
+
+===== FUN_0002d1fc @0x02D1FC =====
+
+void FUN_0002d1fc(void)
+
+{
+  byte bVar1;
+  ulonglong uVar2;
+  
+  FUN_0010df84();
+  uVar2 = FUN_000233ee(6);
+  if ((int)uVar2 == 1) {
+    bVar1 = DAT_40003bff;
+    uVar2 = (ulonglong)(bVar1 >> 5 & 1 ^ 1);
+  }
+  FUN_00022a6c(&DAT_40004cc8,uVar2);
+  return;
+}
+
+
+
+===== FUN_0002d252 @0x02D252 =====
+
+void FUN_0002d252(void)
+
+{
+  byte bVar1;
+  ulonglong uVar2;
+  
+  FUN_0010df84();
+  uVar2 = FUN_000233ee(1);
+  if ((int)uVar2 == 1) {
+    bVar1 = DAT_40003bff;
+    uVar2 = (ulonglong)(bVar1 >> 5 & 1 ^ 1);
+  }
+  FUN_00022a6c(&DAT_40004cd4,uVar2);
+  return;
+}
+
+
+
+===== FUN_0002d2a8 @0x02D2A8 =====
+
+void FUN_0002d2a8(void)
+
+{
+  byte bVar1;
+  ulonglong uVar2;
+  
+  FUN_0010df84();
+  uVar2 = FUN_000233ee(4);
+  if ((int)uVar2 == 1) {
+    bVar1 = DAT_40003bff;
+    uVar2 = (ulonglong)(bVar1 >> 5 & 1 ^ 1);
+  }
+  FUN_00022a6c(&DAT_40004ce0,uVar2);
+  return;
+}
+
+
+
+===== FUN_0002d2fe @0x02D2FE =====
+
+void FUN_0002d2fe(void)
+
+{
+  byte bVar1;
+  ulonglong uVar2;
+  
+  FUN_0010df84();
+  uVar2 = FUN_000233ee(2);
+  if ((int)uVar2 == 1) {
+    bVar1 = DAT_40003bff;
+    uVar2 = (ulonglong)(bVar1 >> 5 & 1 ^ 1);
+  }
+  FUN_00022a6c(&DAT_40004cec,uVar2);
+  return;
+}
+
+
+
+===== FUN_0002d354 @0x02D354 =====
+
+void FUN_0002d354(void)
+
+{
+  byte bVar1;
+  ulonglong uVar2;
+  
+  FUN_0010df84();
+  uVar2 = FUN_000233ee(0x34);
+  if ((int)uVar2 == 1) {
+    bVar1 = DAT_40003bff;
+    uVar2 = (ulonglong)(bVar1 >> 5 & 1 ^ 1);
+  }
+  FUN_00022a6c(&DAT_40004cf8,uVar2);
+  return;
+}
+
+
+
+===== FUN_0002d3aa @0x02D3AA =====
+
+void FUN_0002d3aa(void)
+
+{
+  char cVar1;
+  byte bVar2;
+  undefined8 uVar3;
+  int iVar4;
+  
+  FUN_0010df84();
+  uVar3 = FUN_000233ee(0x1f);
+  if ((int)uVar3 == 2) {
+    cVar1 = ign_code_status;
+    if ((cVar1 == '\a') || (iVar4 = FUN_0002333e(0x1f), iVar4 != 3)) {
+      uVar3 = 2;
+      goto LAB_0002d3ea;
+    }
+  }
+  else {
+    if ((int)uVar3 != 1) goto LAB_0002d3ea;
+    bVar2 = DAT_40003bff;
+    if ((bVar2 >> 5 & 1) == 0) {
+      uVar3 = 1;
+      goto LAB_0002d3ea;
+    }
+  }
+  uVar3 = 0;
+LAB_0002d3ea:
+  FUN_00022a6c(&DAT_40004d04,uVar3);
+  return;
+}
+
+
+
+===== FUN_0002d41e @0x02D41E =====
+
+void FUN_0002d41e(void)
+
+{
+  byte bVar1;
+  ulonglong uVar2;
+  
+  FUN_0010df84();
+  uVar2 = FUN_000233ee(0x10);
+  if ((int)uVar2 == 1) {
+    bVar1 = DAT_40003bff;
+    uVar2 = (ulonglong)(bVar1 >> 5 & 1 ^ 1);
+  }
+  FUN_00022a6c(&DAT_40004d10,uVar2);
+  return;
+}
+
+
+
+===== FUN_0002d6a0 @0x02D6A0 =====
+
+void FUN_0002d6a0(void)
+
+{
+  byte bVar1;
+  ulonglong uVar2;
+  
+  FUN_0010df84();
+  uVar2 = FUN_000233ee(0x24);
+  if ((int)uVar2 == 1) {
+    bVar1 = DAT_40003bff;
+    uVar2 = (ulonglong)(bVar1 >> 5 & 1 ^ 1);
+  }
+  FUN_00022a6c(&DAT_40004d30,uVar2);
+  return;
+}
+
+
+
+===== FUN_0002d6f6 @0x02D6F6 =====
+
+void FUN_0002d6f6(void)
+
+{
+  byte bVar1;
+  ulonglong uVar2;
+  
+  FUN_0010df84();
+  uVar2 = FUN_000233ee(0x12);
+  if ((int)uVar2 == 1) {
+    bVar1 = DAT_40003bff;
+    uVar2 = (ulonglong)(bVar1 >> 5 & 1 ^ 1);
+  }
+  FUN_00022a6c(&DAT_40004d3c,uVar2);
+  return;
+}
+
+
+
+===== FUN_00044a04 @0x044A04 =====
+
+void FUN_00044a04(void)
+
+{
+  FUN_0010df84();
+  APP_tx_egress();
+  FUN_00045274();
+  FUN_00041350();
+  FUN_0004315a();
+  FUN_000485cc();
+  return;
+}
+
+
+
+===== FUN_00045274 @0x045274 =====
+
+void FUN_00045274(void)
+
+{
+  byte bVar1;
+  byte bVar2;
+  uint uVar3;
+  char cVar4;
+  byte bVar5;
+  undefined1 uVar6;
+  
+  FUN_0010df50();
+  cVar4 = DAT_400043f4;
+  if (cVar4 == '\0') {
+    uVar3 = DAT_400043f0;
+    if (uVar3 < 10) {
+      DAT_400043f0 = uVar3 + 1;
+      return;
+    }
+    bVar2 = DAT_40003d0f;
+    bVar5 = DAT_400043f5;
+    bVar1 = bVar2 >> 2 & 1;
+    if (((bVar5 == bVar1) && (bVar5 = DAT_400043f6, bVar5 == (bVar2 >> 6 & 1))) && (uVar3 != 10)) {
+      return;
+    }
+    DAT_400043f0 = 0xb;
+    DAT_400043f6 = bVar2 >> 6 & 1;
+    DAT_400043f5 = bVar1;
+    FUN_00042f68();
+    uVar6 = DAT_400043f6;
+    FUN_00042f60(uVar6);
+    FUN_00042f58(1);
+    uVar6 = 2;
+  }
+  else {
+    if (cVar4 != '\x02') {
+      return;
+    }
+    FUN_00042f58(0);
+    uVar6 = 0;
+  }
+  DAT_400043f4 = uVar6;
+  return;
+}
+
+
+
+===== FUN_00062156 @0x062156 =====
+
+undefined8 FUN_00062156(void)
+
+{
+  byte bVar1;
+  byte bVar2;
+  char cVar3;
+  undefined4 uVar4;
+  undefined8 uVar5;
+  
+  bVar2 = DAT_40003b6f;
+  uVar5 = 0;
+  uVar4 = FUN_000233ee(0x1c);
+  bVar1 = DAT_40001d6f;
+  cVar3 = DAT_40004946;
+  if (cVar3 != '\x01') {
+    if ((bVar2 < 0x43 || (uint)LZCOUNT(uVar4) >> 5 != 0) && ((uint)LZCOUNT(bVar1 ^ 1) >> 5 != 0)) {
+      uVar5 = 1;
+    }
+    DAT_40004946 = 0;
+  }
+  return uVar5;
+}
+
+

@@ -1,0 +1,362 @@
+WARNING: Final field name in class ghidra.util.charset.CharsetInfo has been mutated reflectively by class com.google.gson.internal.bind.ReflectiveTypeAdapterFactory$2 in unnamed module @28b46423 (file:/opt/ghidra/Ghidra/Framework/Generic/lib/gson-2.13.2.jar)
+WARNING: Use --enable-final-field-mutation=ALL-UNNAMED to avoid a warning
+WARNING: Mutating final fields will be blocked in a future release unless final field mutation is enabled
+
+========== FUN_000eefe4 @ 000eefe4  [BCM_OwnerFlash] ==========
+
+undefined8 FUN_000eefe4(int param_1,byte *param_2)
+
+{
+  byte bVar1;
+  byte bVar2;
+  char cVar3;
+  
+  if (param_1 == 0) {
+    if ((*param_2 & 1) == 0) {
+      return 0;
+    }
+    bVar1 = DAT_40006415;
+    DAT_40006415 = bVar1 & 0x7f;
+    bVar1 = DAT_40003d15;
+  }
+  else {
+    if (param_1 != 3) {
+      return 0x31;
+    }
+    if ((param_2[4] & 1) == 0) {
+      return 0;
+    }
+    bVar1 = DAT_40006446;
+    DAT_40006446 = *param_2 << 7 | bVar1 & 0x7f;
+    cVar3 = DAT_40006415;
+    if (cVar3 < '\0') {
+      bVar2 = DAT_40006446;
+      bVar1 = DAT_40003d14;
+      DAT_40003d14 = bVar2 & 0x80 | bVar1 & 0x7f;
+    }
+    bVar1 = DAT_40006415;
+    DAT_40006415 = bVar1 | 0x80;
+    bVar1 = DAT_40006446;
+  }
+  bVar2 = DAT_40003d14;
+  DAT_40003d14 = bVar1 & 0x80 | bVar2 & 0x7f;
+  return 0;
+}
+
+
+
+========== FUN_000f6c08 @ 000f6c08  [BCM_OwnerFlash] ==========
+
+void FUN_000f6c08(void)
+
+{
+  byte bVar1;
+  byte bVar2;
+  byte bVar3;
+  ushort uVar4;
+  byte *unaff_r26;
+  byte *unaff_r27;
+  int unaff_r28;
+  int unaff_r29;
+  undefined1 *unaff_r30;
+  undefined1 *unaff_r31;
+  
+  bVar1 = DAT_40003d14;
+  DAT_40003d14 = bVar1 & 0x7f;
+  *(byte *)(unaff_r29 + 3) = *(byte *)(unaff_r29 + 3) | 0x80;
+  bVar1 = DAT_40003d14;
+  DAT_40003d14 = *(byte *)(unaff_r28 + 4) & 0x80 | bVar1 & 0x7f;
+  *(undefined1 *)(unaff_r28 + 5) = 0;
+  *(undefined1 *)(unaff_r29 + 4) = 1;
+  *(undefined1 *)(unaff_r28 + 6) = 0;
+  *(undefined1 *)(unaff_r29 + 5) = 1;
+  *(undefined1 *)(unaff_r29 + 6) = 1;
+  *(undefined1 *)(unaff_r29 + 7) = 1;
+  *(undefined1 *)(unaff_r29 + 8) = 1;
+  *(undefined1 *)(unaff_r29 + 9) = 1;
+  *(undefined1 *)(unaff_r29 + 10) = 1;
+  *(undefined1 *)(unaff_r29 + 0xb) = 1;
+  *(undefined1 *)(unaff_r29 + 0xc) = 1;
+  *(undefined1 *)(unaff_r28 + 7) = 0;
+  *(undefined1 *)(unaff_r28 + 8) = 0;
+  *(undefined1 *)(unaff_r28 + 9) = 0;
+  *(undefined1 *)(unaff_r28 + 10) = 0;
+  *(undefined1 *)(unaff_r28 + 0xb) = 0;
+  *(undefined1 *)(unaff_r28 + 0xc) = 0;
+  *(undefined1 *)(unaff_r28 + 0xd) = 0;
+  DAT_40003d17 = 0;
+  DAT_40003d1a = 0;
+  DAT_40003d1d = 0;
+  DAT_40003d20 = 0;
+  DAT_40003d23 = 0;
+  DAT_40003d26 = 0;
+  DAT_40003d29 = 0;
+  DAT_40003d2c = 0;
+  DAT_40003d2f = 0;
+  DAT_40003d32 = 0;
+  DAT_40003d35 = 0;
+  DAT_40003d39 = 0;
+  DAT_40003d3c = 0;
+  DAT_40003d3f = 0;
+  DAT_40003d45 = 0;
+  DAT_40003d48 = 0;
+  DAT_40003d4b = 0;
+  DAT_40003d4e = 0;
+  APP_turn_left_duty = 0;
+  APP_turn_right_duty = 0;
+  unaff_r30[9] = 1;
+  unaff_r31[10] = 0;
+  unaff_r30[8] = 1;
+  unaff_r31[9] = 0;
+  unaff_r30[7] = 1;
+  unaff_r31[8] = 0;
+  unaff_r30[6] = 1;
+  unaff_r31[7] = 0;
+  *(undefined1 *)(unaff_r28 + 0xe) = 0;
+  *(undefined1 *)(unaff_r28 + 0xf) = 0;
+  *unaff_r31 = 0;
+  unaff_r31[1] = 0;
+  *(undefined1 *)(unaff_r29 + 0xd) = 1;
+  *(undefined1 *)(unaff_r29 + 0xe) = 1;
+  *(undefined1 *)(unaff_r29 + 0xf) = 1;
+  *unaff_r30 = 1;
+  unaff_r31[2] = 0;
+  unaff_r30[1] = 1;
+  unaff_r31[4] = 0;
+  unaff_r30[3] = 1;
+  unaff_r31[5] = 0;
+  unaff_r30[4] = 1;
+  unaff_r31[6] = 0;
+  unaff_r30[5] = 1;
+  DAT_40003d57 = 0;
+  unaff_r31[0xb] = 0;
+  unaff_r30[10] = 1;
+  DAT_40003d64 = 0;
+  unaff_r31[0xc] = 0;
+  unaff_r30[0xb] = 1;
+  DAT_40003d67 = 0;
+  unaff_r31[0xf] = unaff_r31[0xf] & 0xbf;
+  if (((byte)unaff_r30[0xd] >> 6 & 1) != 0) {
+    bVar1 = DAT_40003b80._1_1_;
+    DAT_40003b80._1_1_ = bVar1 & 0xbf;
+  }
+  unaff_r30[0xd] = unaff_r30[0xd] | 0x40;
+  bVar1 = DAT_40003b80._1_1_;
+  DAT_40003b80._1_1_ = ((byte)unaff_r31[0xf] >> 6 & 1) << 6 | bVar1 & 0xbf;
+  FUN_00042f60(0);
+  unaff_r31[0x12] = unaff_r31[0x12] & 0xf7;
+  if (((byte)unaff_r30[0x10] >> 3 & 1) != 0) {
+    uVar4 = DAT_40003b88;
+    DAT_40003b88 = uVar4 & 0xf7ff;
+  }
+  bVar1 = unaff_r31[0x12];
+  bVar2 = unaff_r30[0x10];
+  bVar3 = DAT_40003b88._0_1_;
+  unaff_r30[0x10] = bVar2 | 8;
+  DAT_40003b88._0_1_ = (bVar1 >> 3 & 1) << 3 | bVar3 & 0xf7;
+  unaff_r31[0x12] = bVar1 & 0xfb;
+  if ((bVar2 & 4) != 0) {
+    bVar1 = DAT_40003b88._0_1_;
+    DAT_40003b88._0_1_ = bVar1 & 0xfb;
+  }
+  unaff_r30[0x10] = unaff_r30[0x10] | 4;
+  bVar1 = DAT_40003b88._0_1_;
+  DAT_40003b88._0_1_ = ((byte)unaff_r31[0x12] >> 2 & 1) << 2 | bVar1 & 0xfb;
+  unaff_r31[0x13] = unaff_r31[0x13] & 0xf7;
+  if (((byte)unaff_r30[0x11] >> 3 & 1) != 0) {
+    bVar1 = DAT_40003b88._1_1_;
+    DAT_40003b88._1_1_ = bVar1 & 0xf7;
+  }
+  bVar1 = unaff_r31[0x13];
+  bVar2 = unaff_r30[0x11];
+  bVar3 = DAT_40003b88._1_1_;
+  unaff_r30[0x11] = bVar2 | 8;
+  DAT_40003b88._1_1_ = (bVar1 >> 3 & 1) << 3 | bVar3 & 0xf7;
+  unaff_r31[0x13] = bVar1 & 0xfb;
+  if ((bVar2 & 4) != 0) {
+    bVar1 = DAT_40003b88._1_1_;
+    DAT_40003b88._1_1_ = bVar1 & 0xfb;
+  }
+  unaff_r30[0x11] = unaff_r30[0x11] | 4;
+  bVar1 = DAT_40003b88._1_1_;
+  DAT_40003b88._1_1_ = ((byte)unaff_r31[0x13] >> 2 & 1) << 2 | bVar1 & 0xfb;
+  unaff_r31[0x14] = unaff_r31[0x14] & 0xef;
+  if (((byte)unaff_r30[0x12] >> 4 & 1) != 0) {
+    uVar4 = DAT_40003b8e;
+    DAT_40003b8e = uVar4 & 0xefff;
+  }
+  unaff_r30[0x12] = unaff_r30[0x12] | 0x10;
+  uVar4 = DAT_40003b8e;
+  DAT_40003b8e = ((byte)unaff_r31[0x14] >> 4 & 1) << 0xc | uVar4 & 0xefff;
+  unaff_r31[0x17] = unaff_r31[0x17] & 0xdf;
+  if (((byte)unaff_r30[0x15] >> 5 & 1) != 0) {
+    bVar1 = APP_switch_bits_3B93;
+    APP_switch_bits_3B93 = bVar1 & 0xdf;
+  }
+  unaff_r30[0x15] = unaff_r30[0x15] | 0x20;
+  bVar1 = APP_switch_bits_3B93;
+  APP_switch_bits_3B93 = ((byte)unaff_r31[0x17] >> 5 & 1) << 5 | bVar1 & 0xdf;
+  bVar1 = unaff_r30[0x16];
+  unaff_r31[0x18] = unaff_r31[0x18] & 0xdf;
+  if ((bVar1 >> 5 & 1) != 0) {
+    bVar1 = APP_switch_bits_3B96._0_1_;
+    APP_switch_bits_3B96._0_1_ = bVar1 & 0xdf;
+  }
+  unaff_r30[0x16] = unaff_r30[0x16] | 0x20;
+  bVar1 = APP_switch_bits_3B96._0_1_;
+  APP_switch_bits_3B96._0_1_ = ((byte)unaff_r31[0x18] >> 5 & 1) << 5 | bVar1 & 0xdf;
+  unaff_r31[0x1b] = unaff_r31[0x1b] & 0xfd;
+  if (((byte)unaff_r30[0x19] >> 1 & 1) != 0) {
+    bVar1 = DAT_40003b9b;
+    DAT_40003b9b = bVar1 & 0xfd;
+  }
+  unaff_r30[0x19] = unaff_r30[0x19] | 2;
+  bVar1 = DAT_40003b9b;
+  DAT_40003b9b = ((byte)unaff_r31[0x1b] >> 1 & 1) << 1 | bVar1 & 0xfd;
+  unaff_r31[0x1c] = unaff_r31[0x1c] & 0xf7;
+  if (((byte)unaff_r30[0x1a] >> 3 & 1) != 0) {
+    bVar1 = DAT_40003b9e._0_1_;
+    DAT_40003b9e._0_1_ = bVar1 & 0xf7;
+  }
+  bVar1 = unaff_r31[0x1c];
+  bVar2 = unaff_r30[0x1a];
+  bVar3 = DAT_40003b9e._0_1_;
+  unaff_r30[0x1a] = bVar2 | 8;
+  DAT_40003b9e._0_1_ = (bVar1 >> 3 & 1) << 3 | bVar3 & 0xf7;
+  unaff_r31[0x1c] = bVar1 & 0xfb;
+  if ((bVar2 & 4) != 0) {
+    bVar1 = DAT_40003b9e._0_1_;
+    DAT_40003b9e._0_1_ = bVar1 & 0xfb;
+  }
+  unaff_r30[0x1a] = unaff_r30[0x1a] | 4;
+  bVar1 = DAT_40003b9e._0_1_;
+  DAT_40003b9e._0_1_ = ((byte)unaff_r31[0x1c] >> 2 & 1) << 2 | bVar1 & 0xfb;
+  unaff_r31[0x1d] = unaff_r31[0x1d] & 0xbf;
+  if (((byte)unaff_r30[0x1b] >> 6 & 1) != 0) {
+    bVar1 = DAT_40003b9e._1_1_;
+    DAT_40003b9e._1_1_ = bVar1 & 0xbf;
+  }
+  bVar1 = unaff_r31[0x1d];
+  bVar2 = unaff_r30[0x1b];
+  bVar3 = DAT_40003b9e._1_1_;
+  unaff_r30[0x1b] = bVar2 | 0x40;
+  DAT_40003b9e._1_1_ = (bVar1 >> 6 & 1) << 6 | bVar3 & 0xbf;
+  unaff_r31[0x1d] = bVar1 & 0xdf;
+  if ((bVar2 & 0x20) != 0) {
+    bVar1 = DAT_40003b9e._1_1_;
+    DAT_40003b9e._1_1_ = bVar1 & 0xdf;
+  }
+  unaff_r30[0x1b] = unaff_r30[0x1b] | 0x20;
+  bVar1 = DAT_40003b9e._1_1_;
+  DAT_40003b9e._1_1_ = ((byte)unaff_r31[0x1d] >> 5 & 1) << 5 | bVar1 & 0xdf;
+  bVar1 = unaff_r30[0x1c];
+  unaff_r31[0x1e] = unaff_r31[0x1e] & 0xf7;
+  if ((bVar1 >> 3 & 1) != 0) {
+    bVar1 = DAT_40003d69;
+    DAT_40003d69 = bVar1 & 0xf7;
+  }
+  unaff_r30[0x1c] = unaff_r30[0x1c] | 8;
+  bVar1 = DAT_40003d69;
+  DAT_40003d69 = ((byte)unaff_r31[0x1e] >> 3 & 1) << 3 | bVar1 & 0xf7;
+  *(byte *)(unaff_r28 + 2) = *(byte *)(unaff_r28 + 2) & 0xfe;
+  if ((*(byte *)(unaff_r29 + 1) & 1) != 0) {
+    *unaff_r27 = *unaff_r27 & 0xfe;
+  }
+  *(byte *)(unaff_r29 + 1) = *(byte *)(unaff_r29 + 1) | 1;
+  *unaff_r27 = *(byte *)(unaff_r28 + 2) & 1 | *unaff_r27 & 0xfe;
+  unaff_r31[0x20] = unaff_r31[0x20] & 0xf7;
+  if (((byte)unaff_r30[0x1e] >> 3 & 1) != 0) {
+    *unaff_r26 = *unaff_r26 & 0xf7;
+  }
+  bVar1 = unaff_r31[0x20];
+  bVar2 = unaff_r30[0x1e];
+  bVar3 = *unaff_r26;
+  unaff_r30[0x1e] = bVar2 | 8;
+  *unaff_r26 = (bVar1 >> 3 & 1) << 3 | bVar3 & 0xf7;
+  unaff_r31[0x20] = bVar1 & 0xfb;
+  if ((bVar2 & 4) != 0) {
+    *unaff_r26 = *unaff_r26 & 0xfb;
+  }
+  bVar1 = unaff_r31[0x20];
+  bVar2 = unaff_r30[0x1e];
+  bVar3 = *unaff_r26;
+  unaff_r30[0x1e] = bVar2 | 4;
+  *unaff_r26 = (bVar1 >> 2 & 1) << 2 | bVar3 & 0xfb;
+  unaff_r31[0x20] = bVar1 & 0xfd;
+  if ((bVar2 & 2) != 0) {
+    *unaff_r26 = *unaff_r26 & 0xfd;
+  }
+  bVar1 = unaff_r31[0x20];
+  bVar2 = unaff_r30[0x1e];
+  bVar3 = *unaff_r26;
+  unaff_r30[0x1e] = bVar2 | 2;
+  *unaff_r26 = (bVar1 >> 1 & 1) << 1 | bVar3 & 0xfd;
+  unaff_r31[0x20] = bVar1 & 0xfe;
+  if ((bVar2 & 1) != 0) {
+    *unaff_r26 = *unaff_r26 & 0xfe;
+  }
+  unaff_r30[0x1e] = unaff_r30[0x1e] | 1;
+  *unaff_r26 = unaff_r31[0x20] & 1 | *unaff_r26 & 0xfe;
+  bVar1 = unaff_r30[0x1f];
+  unaff_r31[0x21] = unaff_r31[0x21] & 0xbf;
+  if ((bVar1 >> 6 & 1) != 0) {
+    bVar1 = DAT_40003d70;
+    DAT_40003d70 = bVar1 & 0xbf;
+  }
+  bVar1 = unaff_r31[0x21];
+  bVar2 = unaff_r30[0x1f];
+  bVar3 = DAT_40003d70;
+  unaff_r30[0x1f] = bVar2 | 0x40;
+  DAT_40003d70 = (bVar1 >> 6 & 1) << 6 | bVar3 & 0xbf;
+  unaff_r31[0x21] = bVar1 & 0xdf;
+  if ((bVar2 & 0x20) != 0) {
+    bVar1 = DAT_40003d70;
+    DAT_40003d70 = bVar1 & 0xdf;
+  }
+  bVar1 = unaff_r31[0x21];
+  bVar2 = unaff_r30[0x1f];
+  bVar3 = DAT_40003d70;
+  unaff_r30[0x1f] = bVar2 | 0x20;
+  DAT_40003d70 = (bVar1 >> 5 & 1) << 5 | bVar3 & 0xdf;
+  unaff_r31[0x21] = bVar1 & 0xf7;
+  if ((bVar2 & 8) != 0) {
+    bVar1 = DAT_40003d70;
+    DAT_40003d70 = bVar1 & 0xf7;
+  }
+  bVar1 = unaff_r31[0x21];
+  bVar2 = unaff_r30[0x1f];
+  bVar3 = DAT_40003d70;
+  unaff_r30[0x1f] = bVar2 | 8;
+  DAT_40003d70 = (bVar1 >> 3 & 1) << 3 | bVar3 & 0xf7;
+  unaff_r31[0x21] = bVar1 & 0xfb;
+  if ((bVar2 & 4) != 0) {
+    bVar1 = DAT_40003d70;
+    DAT_40003d70 = bVar1 & 0xfb;
+  }
+  bVar1 = unaff_r31[0x21];
+  bVar2 = unaff_r30[0x1f];
+  bVar3 = DAT_40003d70;
+  unaff_r30[0x1f] = bVar2 | 4;
+  DAT_40003d70 = (bVar1 >> 2 & 1) << 2 | bVar3 & 0xfb;
+  unaff_r31[0x21] = bVar1 & 0xfd;
+  if ((bVar2 & 2) != 0) {
+    bVar1 = DAT_40003d70;
+    DAT_40003d70 = bVar1 & 0xfd;
+  }
+  bVar1 = unaff_r31[0x21];
+  bVar2 = unaff_r30[0x1f];
+  bVar3 = DAT_40003d70;
+  unaff_r30[0x1f] = bVar2 | 2;
+  DAT_40003d70 = (bVar1 >> 1 & 1) << 1 | bVar3 & 0xfd;
+  unaff_r31[0x21] = bVar1 & 0xfe;
+  if ((bVar2 & 1) != 0) {
+    bVar1 = DAT_40003d70;
+    DAT_40003d70 = bVar1 & 0xfe;
+  }
+  unaff_r30[0x1f] = unaff_r30[0x1f] | 1;
+  bVar1 = DAT_40003d70;
+  DAT_40003d70 = unaff_r31[0x21] & 1 | bVar1 & 0xfe;
+  return;
+}
+
+

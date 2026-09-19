@@ -1,6 +1,32 @@
 # Remote start — MS-CAN trigger, mode cell, and the firmware writers
 
-> ## ⚠ READ THIS FIRST — the mechanism is SOLVED, and parts of this document are SUPERSEDED
+> ## ⚠ READ THIS FIRST — the engine now STARTS; see `vehicle_session_1.md` §15
+>
+> **Latest state (2026-09-13): a firmware injection genuinely starts the engine.**
+> Operator-confirmed, dash shows "remote start", PATS passes — HS `0x150` d3..d7
+> carries a real challenge payload composed by the BCM from its own secret, and
+> the PCM powers up and transmits `0x280`. It then **starves in 1–2 s** because
+> the fuel-pump relay is never armed.
+>
+> **The full 13-stage sequence is mapped in `vehicle_session_1.md` §15.** The key
+> discovery is **machine A = `FUN_000ACCD4`**, entered by fallthrough from
+> `0x0ACCC8` with ZERO references — a sweep-split block that every
+> reference-based scan missed. It owns ignition, the prime dwell and the crank.
+>
+> **Corrections that invalidate earlier text here and in §14:**
+> - The arm at `0x0AEAA6` is a **teardown** (clears the relay pair, writes
+>   `0x40002F91 = 2` = abort), *not* the crank. The real crank is
+>   `0x40002F91 = 1` at `0x0ACE68`.
+> - `0x40003CB0` word `0x80800000` is **two cells** — byte `CB0` = session latch,
+>   byte `CB1` = ignition — not two bits of one.
+> - Ignition asserts `0x40003CB1 b7` **and** `0x40003C1E b3` as an inseparable
+>   pair. Our path sets only the first; `0x40003C1E` b3 is the leading
+>   fuel-pump-relay candidate.
+>
+> **Still open:** machine A will not leave state 2, so prime-before-crank and
+> sustained running are unachieved.
+
+> ## Earlier header — the announce mechanism (still valid)
 >
 > **The trigger is the ANNOUNCE byte, not the command value.** Injecting RKE enum 8 into
 > `0x40002DA2` leaves it resident indefinitely and nothing happens, because no consumer is told it
