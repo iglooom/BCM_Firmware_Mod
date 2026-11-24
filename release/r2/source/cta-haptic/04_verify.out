@@ -1,0 +1,40 @@
+artifact sha256 6fabdb4472b92d28a74856a1e70bb3b65da05b2fc1617fd8c69e79c82daa60af
+  [PASS] V1 block CRC-16 x2, file CRC-32, internal sum8
+  [PASS] V2 same length and header size as r1
+  [PASS] V2 body diff vs r1: 785 bytes, all inside caves/sum8/CRC16 (stray=0)
+  [PASS] V2 header diff: 8 hex digits (file_checksum only)
+  [PASS] V2 cave1 bytes in artifact == patch_blobs
+  [PASS] V2 hook1 = e_b cave1 (unchanged from r1)
+  [PASS] V2 cave2 bytes in artifact == patch_blobs
+  [PASS] V2 hook2 = e_b cave2 (unchanged from r1)
+  [PASS] V3 cave1: 299 r1 instructions preserved; 6 DONE branches retargeted, 1 -> CTA, tpms close = e_b DONE (bad=[])
+  [PASS] V3 cave2: 299 r1 instructions preserved; 6 DONE branches retargeted, 1 -> CTA, tpms close = e_b DONE (bad=[])
+ cave1 (single-frame r10)
+  [PASS] V4 idle: 100 frames, intensity untouched, model mismatches=0
+  [PASS] V4 R alert 2 s, user Medium: [[32, 10], [16, 5], [32, 70], [16, 5], [32, 190]] (blip value 0x10), mismatches=0
+  [PASS] V4 R alert 2 s, user Low: [[16, 10], [32, 5], [16, 70], [32, 5], [16, 190]] (blip value 0x20), mismatches=0
+  [PASS] V4 R alert 2 s, user High: [[48, 10], [32, 5], [48, 70], [32, 5], [48, 190]] (blip value 0x20), mismatches=0
+  [PASS] V4 L alert: [[16, 5], [32, 65]], mismatches=0
+  [PASS] V4 0x2A7 echo hold: active EF, hold-1 EF, after HOLD CF (OEM CF)
+  [PASS] V4 alert bit without update bit: ignored, mismatches=0
+  [PASS] V4 0x361 stops after 1 frame: stale after AGE=50 frames, phase/run reset; [[16, 5], [32, 121]], mismatches=0
+  [PASS] V4 no valid user setting (bits 0): untouched, mismatches=0
+  [PASS] V4 RUNMAX cap: 4 blips, last at frame 229 (< 250), mismatches=0
+  [PASS] V4 control: ungated mailbox 0xFFFC00B0 untouched
+  [PASS] V4 control: acc-fix still maps RES+ -> Set+ on 0x030 (0000000000800000)
+    emulated cave runs (last scenario + controls): 499, steps 30924
+ cave2 (walker r29)
+  [PASS] V4 idle: 100 frames, intensity untouched, model mismatches=0
+  [PASS] V4 R alert 2 s, user Medium: [[32, 10], [16, 5], [32, 70], [16, 5], [32, 190]] (blip value 0x10), mismatches=0
+  [PASS] V4 R alert 2 s, user Low: [[16, 10], [32, 5], [16, 70], [32, 5], [16, 190]] (blip value 0x20), mismatches=0
+  [PASS] V4 R alert 2 s, user High: [[48, 10], [32, 5], [48, 70], [32, 5], [48, 190]] (blip value 0x20), mismatches=0
+  [PASS] V4 L alert: [[16, 5], [32, 65]], mismatches=0
+  [PASS] V4 0x2A7 echo hold: active EF, hold-1 EF, after HOLD CF (OEM CF)
+  [PASS] V4 alert bit without update bit: ignored, mismatches=0
+  [PASS] V4 0x361 stops after 1 frame: stale after AGE=50 frames, phase/run reset; [[16, 5], [32, 121]], mismatches=0
+  [PASS] V4 no valid user setting (bits 0): untouched, mismatches=0
+  [PASS] V4 RUNMAX cap: 4 blips, last at frame 229 (< 250), mismatches=0
+  [PASS] V4 control: ungated mailbox 0xFFFC00B0 untouched
+  [PASS] V4 control: acc-fix still maps RES+ -> Set+ on 0x030 (0000000000800000)
+    emulated cave runs (last scenario + controls): 499, steps 31423
+RESULT: ALL PASS

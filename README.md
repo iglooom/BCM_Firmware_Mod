@@ -39,6 +39,17 @@ The technical work focuses on its role as a **CAN gateway** between HS-CAN (500k
 - ✅ **Shipped modification `rke-lock`** (on-vehicle proven): lets the remote key **lock the car with
   the ignition ON** (stock BCM blocks it), gated on **key-outside**. TX-mailbox injection on MS-CAN
   `0x3A`, layered into the same caves as acc-fix → **one combined VBF**. **§5.5**, `docs/rke-lock.md`.
+- ✅ **Shipped modification `tpms-raw-ms`** (on-vehicle proven): transmits the **RAW,
+  pre-barometric-compensation** TPMS pressure **and sensor temperature** for all four corners on
+  MS-CAN `0x281` — data that stock firmware exposes only one-corner-at-a-time over UDS DIDs
+  `FD30`..`FD33`, never on the bus (`0x340` carries only compensated whole-psi pressure).
+  TX-mailbox injection, stateless cave. `docs/tpms-raw-ms.md`; IPC decode contract in
+  `../../IPC/RE/config/IPC_MSCAN_TPMS_RAW.md`.
+- ✅ **Releases** (flashable, reproducible, sha-pinned): **`release/r1`** = acc-fix + rke-lock +
+  bscurrent-ms + tpms-raw-ms + lockless native remote start; **`release/r2`** = r1 + CTA haptic
+  (steering-wheel vibration on a reverse cross-traffic alert) + heated-wheel status on MS `0x280`
+  d0 b6. Each folder has a README (behaviour, flashing, rollback, rebuild), `reproduce.py` and
+  `SHA256SUMS`.
 - ✅ **Pseudo-RS retained-run firmware** (core behavior on-vehicle proven): converts a key-running
   engine into an indefinite retained-run presentation after physical LOCK, keeps the SCL supervisor
   in its OEM running/unlocked mode, and supports push-button handover without stopping the engine.
@@ -447,6 +458,10 @@ Operator guide: **`docs/peek_tool.md`**. Design + evidence: `docs/uds_peek_desig
 |---|---|
 | **`acc-fix.md`** | SWM cruise-button remap (§5.4): bit map, RES+ context gate, verified cave disassembly, integrity, rebuild steps. Porting guide: **`../AGENTS.md`**. |
 | **`rke-lock.md`** | RKE lock-with-ignition-on (§5.5): signals, one-shot strobe, combined VBF, on-vehicle design history. |
+| **`bscurrent-ms.md`** | Battery current mirrored from HS `0x150` onto MS-CAN `0x280` d0/d1: carrier chosen by frame-image `present_mask` (unbacked bytes), mailbox derivation, cave, verification. |
+| **`tpms-raw-ms.md`** | **RAW (pre-barometric-compensation) TPMS pressure + temperature on MS-CAN `0x281`** (on-vehicle proven): where the raw banks live vs the compensated ones, the `FUN_000d1ac8` compensation, carrier selection, kPa/°C wire format. |
+| **`combined-accfix-rkelock-bscurrent.md`** | Combined image: acc-fix + rke-lock + bscurrent-ms chained behind the one shared packer hook pair; gate/scratch/register budget and cross-feature verification. **Superseded by the four-mod build below.** |
+| **`combined-accfix-rkelock-bscurrent-tpmsraw.md`** | **CURRENT combined image** (on-vehicle proven): the above **plus tpms-raw-ms**, four bodies behind one hook pair. Relocated caves, the r5/r6 exception to the shared register budget, and the relocation-aware proof that the proven acc-fix/rke-lock bodies are unchanged. |
 
 **Bench debugging tools**
 
@@ -467,6 +482,13 @@ Operator guide: **`docs/peek_tool.md`**. Design + evidence: `docs/uds_peek_desig
 | `key_outside_gate.md` | rke-lock — key-outside gate + full v1→v5 capture-driven debug history |
 | `clockcmd_0x3a.md` | rke-lock — `0x3A` d3 lock command + RKE→lock chain |
 | `ign_powermode_0x80.md` | rke-lock — ignition/power state (`0x80` d2; the shipped gate uses `0x3A0`). ⚠ Its §2 "signal-accessor route" is now partly answered: the intersection is `APP_lock_request_dispatch` `0x87A0E` (`tx_pack_stage.md` §7.5), but **whether a gate exists at all** is open — see `owner_flash_layers.md` open item 30. |
+
+**Comfort features**
+
+| Document | What it is |
+|---|---|
+| **`heated_steering_wheel.md`** | **Heated steering wheel.** BCM HSW chart `0x64B4A..0x64EEE` (remote-start-only gate), LIN `0x21` command / LIN `0x32` module status+faults, DE00 fields, DTCs; §7 the `hsw` status mod (r1 + MS `0x280` d0 bit 6 heater status; SYNC control attempts R4..R8 failed, documented). Shipped in **`release/r2`**. |
+| **`cta_haptic.md`** | **Steering-wheel vibration on a cross-traffic alert in reverse.** The PSCM's intensity-preview vibration, triggered by a 100 ms blip of the BCM's `0x0C8` intensity field while MS `0x361` carries an alert; evidence, caves, emulation-verified. Shipped in **`release/r2`** (with the HSW status; `release/r2/README.md`). |
 
 **Hardware / recovery**
 

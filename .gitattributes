@@ -1,0 +1,3 @@
+# Firmware images must stay byte-exact: no text diff, no EOL conversion
+*.bin binary
+*.VBF binary

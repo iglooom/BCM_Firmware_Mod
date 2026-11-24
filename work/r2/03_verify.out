@@ -1,0 +1,50 @@
+artifact sha256 f5c435b363ba2881d983162684e060b316b0fe549fb2a5a41a847a8fef0cf0c0
+  [PASS] V1 block CRC-16 x2, file CRC-32, internal sum8
+  [PASS] V2 same length and header size as r1
+  [PASS] V2 body diff vs r1: 1895 bytes, all inside caves/sum8/CRC16 (stray=0)
+  [PASS] V2 header diff: 8 hex digits (file_checksum only)
+  [PASS] V2 reference HSW build: sha pinned (acd9f0b51f44...), its blobs are the caves in that VBF
+  [PASS] V2 reference CTA build: sha pinned (6fabdb4472b9...), its blobs are the caves in that VBF
+  [PASS] V2 cave1 bytes in artifact == patch_blobs
+  [PASS] V2 hook1 = e_b cave1 (unchanged from r1)
+  [PASS] V2 cave2 bytes in artifact == patch_blobs
+  [PASS] V2 hook2 = e_b cave2 (unchanged from r1)
+  [PASS] V3a cave1: 307 r1+HSW instructions preserved; 6 DONE branches retargeted, 1 -> CTA, tpms close = e_b DONE (bad=[])
+  [PASS] V3a cave1 CTA label = HSW DONE + 4
+  [PASS] V3b cave1: CTA block + tail = 99 instructions identical to the CTA test build (relative branch targets) except the one RUNMAX compare e_cmpli cr0,r0,0xf9 -> e_cmpli cr0,r0,0x63
+  [PASS] V3a cave2: 307 r1+HSW instructions preserved; 6 DONE branches retargeted, 1 -> CTA, tpms close = e_b DONE (bad=[])
+  [PASS] V3a cave2 CTA label = HSW DONE + 4
+  [PASS] V3b cave2: CTA block + tail = 100 instructions identical to the CTA test build (relative branch targets) except the one RUNMAX compare e_cmpli cr0,r0,0xf9 -> e_cmpli cr0,r0,0x63
+ cave1 (single-frame r10)
+  [PASS] V4 idle: 100 frames, intensity untouched, model mismatches=0
+  [PASS] V4 R alert 2 s, user Medium: [[32, 10], [16, 5], [32, 70], [16, 5], [32, 190]] (blip value 0x10), mismatches=0
+  [PASS] V4 R alert 2 s, user Low: [[16, 10], [32, 5], [16, 70], [32, 5], [16, 190]] (blip value 0x20), mismatches=0
+  [PASS] V4 R alert 2 s, user High: [[48, 10], [32, 5], [48, 70], [32, 5], [48, 190]] (blip value 0x20), mismatches=0
+  [PASS] V4 L alert: [[16, 5], [32, 65]], mismatches=0
+  [PASS] V4 0x2A7 echo hold: active EF, hold-1 EF, after HOLD CF (OEM CF)
+  [PASS] V4 alert bit without update bit: ignored, mismatches=0
+  [PASS] V4 0x361 stops after 1 frame: stale after AGE=50 frames, phase/run reset; [[16, 5], [32, 121]], mismatches=0
+  [PASS] V4 no valid user setting (bits 0): untouched, mismatches=0
+  [PASS] V4 RUNMAX cap: 2 blips, last at frame 79 (< 100), mismatches=0
+  [PASS] V4 two per event: 10 s R alert -> 2 dips, then 10 s L alert -> 2 dips, dip starts [0, 75, 510, 585], mismatches=0
+  [PASS] V4 HSW: 0x280 d0 b6 = (LIN 0x32 d2 & 0x0F) != 0, bscurrent d0/d1 copied (5/5 cases)
+  [PASS] V4 control: ungated mailbox 0xFFFC00B0 untouched
+  [PASS] V4 control: acc-fix still maps RES+ -> Set+ on 0x030 (0000000000800000)
+    emulated cave runs (last scenario + controls): 1464, steps 84097
+ cave2 (walker r29)
+  [PASS] V4 idle: 100 frames, intensity untouched, model mismatches=0
+  [PASS] V4 R alert 2 s, user Medium: [[32, 10], [16, 5], [32, 70], [16, 5], [32, 190]] (blip value 0x10), mismatches=0
+  [PASS] V4 R alert 2 s, user Low: [[16, 10], [32, 5], [16, 70], [32, 5], [16, 190]] (blip value 0x20), mismatches=0
+  [PASS] V4 R alert 2 s, user High: [[48, 10], [32, 5], [48, 70], [32, 5], [48, 190]] (blip value 0x20), mismatches=0
+  [PASS] V4 L alert: [[16, 5], [32, 65]], mismatches=0
+  [PASS] V4 0x2A7 echo hold: active EF, hold-1 EF, after HOLD CF (OEM CF)
+  [PASS] V4 alert bit without update bit: ignored, mismatches=0
+  [PASS] V4 0x361 stops after 1 frame: stale after AGE=50 frames, phase/run reset; [[16, 5], [32, 121]], mismatches=0
+  [PASS] V4 no valid user setting (bits 0): untouched, mismatches=0
+  [PASS] V4 RUNMAX cap: 2 blips, last at frame 79 (< 100), mismatches=0
+  [PASS] V4 two per event: 10 s R alert -> 2 dips, then 10 s L alert -> 2 dips, dip starts [0, 75, 510, 585], mismatches=0
+  [PASS] V4 HSW: 0x280 d0 b6 = (LIN 0x32 d2 & 0x0F) != 0, bscurrent d0/d1 copied (5/5 cases)
+  [PASS] V4 control: ungated mailbox 0xFFFC00B0 untouched
+  [PASS] V4 control: acc-fix still maps RES+ -> Set+ on 0x030 (0000000000800000)
+    emulated cave runs (last scenario + controls): 1464, steps 85561
+RESULT: ALL PASS

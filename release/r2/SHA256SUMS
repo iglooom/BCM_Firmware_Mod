@@ -1,0 +1,15 @@
+7fe22496a59b18adc414c8e247935b22f727b78b467f58cc405cc80b2526e348  ./inputs/combined_patch_blobs.json
+bd6f37f388910acf509bf32be3c00b5db78f342e3fae0c1bada1ce3474f1adb2  ./inputs/r2_patch_blobs.json
+c92cddbc613b2146e8c2b35d01c0db271042dd5263b0df79c5a50e9b683a528f  ./JV6T-14C094-AD_r2_merged.bin
+f5c435b363ba2881d983162684e060b316b0fe549fb2a5a41a847a8fef0cf0c0  ./JV6T-14C094-AD_r2.VBF
+99bddffe202dc45cc4bbe72d20591644f455915d7d31e5df32550e1af8412b5d  ./README.md
+ec918ced99de482c278d4e05c97379d7eccfbcbee964218a5c7b10f77bdbd79f  ./reproduce.py
+c8c94f363f1e68b6bf8ecf7e1b598febd3ed46bc14b4fa6487dae30fbc2cbc50  ./source/cta-haptic/01_evidence.py
+5387c3054e4c69db64713055b80d90001d72c261529bc364bb6893d8f9a7260a  ./source/cta-haptic/02_build_caves.py
+37adcf427188f6ee468106c6da709892c9d5181b87ff877c6a944ca4637cc2e1  ./source/cta-haptic/04_verify.out
+ffe5732c8831a62612c9cc9aa23f73d6a66b4194490c054feb9539f9754f0237  ./source/cta-haptic/04_verify.py
+d3f9f3235bfd040a03d365e03c1ffceb468d583cd7884a730fede99880e1be94  ./source/hsw/01_build_caves.py
+5014f9f0cdd797344ee58086952c6407924ddb2b401ddcabf3883a3fb4919fc2  ./source/r2/01_build_caves.py
+42d249bb0a9b6b18733e1645398c9112d7f6b18cfecb73acb625961ac10f74d3  ./source/r2/02_build_vbf.py
+5176adb5a3086e4f76466938f487c23a8c05351d4c1819d39672f77211f35124  ./source/r2/03_verify.out
+d77663eee4b3f3af6c5ac235bdfb8a08ac64935321a66bf4c5e5539ed46176c3  ./source/r2/03_verify.py

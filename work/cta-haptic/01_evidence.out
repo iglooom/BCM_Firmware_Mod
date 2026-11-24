@@ -1,0 +1,28 @@
+== A. LDW intensity change -> PSCM vibration (hscan/mscan_pscm_testwarn) ==
+  precondition: reverse {0: 750}  ABS speed kph {0.0: 750}
+    4.998  MS 255 IPC  intensity request d7&0x18 2 -> 1
+    5.000  HS 0C8 BCM  intensity request (gw) 2 -> 1
+    5.017  HS 0A5 IPMA intensity to PSCM      2 -> 1
+    7.639  MS 255 IPC  intensity request d7&0x18 1 -> 2
+    7.660  HS 0C8 BCM  intensity request (gw) 1 -> 2
+    7.688  HS 0A5 IPMA intensity to PSCM      1 -> 2
+   10.362  MS 255 IPC  intensity request d7&0x18 2 -> 3
+   10.381  HS 0C8 BCM  intensity request (gw) 2 -> 3
+   10.423  HS 0A5 IPMA intensity to PSCM      2 -> 3
+  0x0A5 LDW warning-state field value set: {7: 746} (7 = suppressed L+R: no real LDW warning)
+  PSCM torsion-bar torque oscillation windows (100 ms bins with p-p > 0.30 Nm):
+    0A5 edge  5.017: first 0.10 s after, last bin ends 1.40 s after, peak p-p 0.84 Nm
+    0A5 edge  7.688: first 0.10 s after, last bin ends 1.40 s after, peak p-p 1.02 Nm
+    0A5 edge 10.423: first 0.10 s after, last bin ends 2.20 s after, peak p-p 1.36 Nm
+  null control, 100 ms bins before the first edge (0..5.0 s): worst p-p 0.06 Nm
+
+== B. Cross-traffic alerts on BCM MS 0x361, reverse state ==
+  IPC/mscan_drive.log: 9681 frames, median period 121 ms, UB invariant OK (8951 live frames)
+    alert -R  start 1793468799.517  duration 1.92 s reverse=[1]
+    alert -R  start 1793468806.717  duration 2.28 s reverse=[1]
+    alert -R  start 1793468809.598  duration 2.40 s reverse=[1]
+    alert -R  start 1793468816.438  duration 2.16 s reverse=[1]
+  ABS/mscan_acc_drive_dbg3.log: 15328 frames, median period 121 ms, UB invariant OK (15328 live frames)
+    alert -R  start 1791305081.351  duration 2.04 s
+  PCM/PCM_Research/mscan_acc_10.log: 5374 frames, median period 121 ms, UB invariant OK (5374 live frames)
+    alert L-  start 1791365916.802  duration 2.76 s

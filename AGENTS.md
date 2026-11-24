@@ -27,6 +27,25 @@ There are four separate Ghidra projects. Their addresses and purposes are not in
 - `ghidra_proj_accfix_rkelock/`: built modified image.
 - `ghidra_proj_sbl/` / `SBL`: secondary bootloader.
 
+`ghidra_proj` is deliberately thin (~2.2k functions): it is the writable scratch substrate the
+builders and verifiers patch and re-disassemble, not an analysis database. `ghidra_proj_fullflash`
+holds ~13.6k functions over byte-identical application code, already named from prior analysis.
+Neither replaces the other, and `ghidra_proj` must not be deleted to "avoid the trap" — 108 scripts
+open it.
+
+**Analysis goes in `ghidra_proj_fullflash`.** Querying the thin project returns
+`getFunctionContaining() -> None`, which reads like "unswept, all reference scans are blind here"
+but is a wrong-project artifact. Before concluding a region is unswept, and before writing any
+custom instruction decoder, run:
+
+```bash
+python3 work/which_proj.py 0xADDR [0xADDR ...]   # prints which project resolves them
+```
+
+Then use that project's decompile wrapper (`work/gw_dec.py` vs `work/owner/gw_dec_owner.py`); do not
+point ad-hoc pyghidra scripts at a project directly, which is how the wrappers' own warnings get
+bypassed.
+
 Hardware identity matters too. Read the ECU identity before using version-specific addresses.
 `F188` is the application software part number, `F124` is calibration and `F111` is the hardware or
 assembly part. A module reflashed with only one block is a hybrid: code addresses may match the new
@@ -408,7 +427,9 @@ work:
 | `work/acc-fix/build_vbf.py` | Patch APP VBF with byte guards and repair integrity |
 | `work/acc-fix/verify.py` | CRC, sum8, disassembly, simulation and OEM-diff checks |
 | `work/acc-fix/annotate_ghidra.py` | Add labels, comments and bookmarks |
-| `work/gw_dec.py` | Decompile by entry address |
+| `work/which_proj.py` | **Run first:** which Ghidra project resolves these addresses |
+| `work/gw_dec.py` | Decompile by entry address (`ghidra_proj`, build/verify only) |
+| `work/owner/gw_dec_owner.py` | Decompile by entry address (`ghidra_proj_fullflash`, analysis) |
 | `work/gw_mbfull.py` | Dump mailbox/filter lists |
 | `work/gw_rxdesc.py` | Inspect reception descriptors |
 | `work/find_algo.py`, `work/check_internal.py` | Find and verify internal integrity algorithm |
